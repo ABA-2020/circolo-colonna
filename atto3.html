@@ -1,1668 +1,624 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mistero al Circolo Colonna — Atto 3: Il Maresciallo in Ferie</title>
-  <style>
-    :root {
-      --bg-outer: #0c191d;
-      --paper: #f6efe0;
-      --paper-card: #fffaf0;
-      --navy: #132938;
-      --navy-deep: #0b1c24;
-      --bordeaux: #b53a2a;
-      --bordeaux-dark: #872518;
-      --gold: #c99738;
-      --gold-light: #f2d283;
-      --ink: #162e34;
-      --ink-soft: #4e6368;
-      --emerald: #1b4d3e;
-      --emerald-light: #e9f4ee;
-      --shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
-      --radius: 18px;
-      --radius-sm: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(201, 151, 62, 0.16), transparent 44%),
-        radial-gradient(circle at 82% 88%, rgba(139, 38, 53, 0.18), transparent 44%),
-        var(--bg-outer);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-    }
-
-    /* Frame verticale mobile-first coordinato agli Atti 1 e 2 */
-    .app-frame {
-      width: 100%;
-      max-width: 460px;
-      min-height: 580px;
-      max-height: 95vh;
-      background: var(--paper);
-      border-radius: 22px;
-      box-shadow: var(--shadow), 0 0 0 2px rgba(201, 151, 56, 0.44);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .serif {
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    /* TESTATA INFORMATIVA COMPATTA */
-    .hud {
-      background: var(--navy);
-      color: #fffdf8;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      border-bottom: 2px solid var(--gold);
-      flex-shrink: 0;
-      z-index: 6;
-    }
-
-    .hud-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hud-pills {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .pill {
-      background: rgba(255, 253, 248, 0.12);
-      border: 1px solid rgba(255, 253, 248, 0.24);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .progress-track {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.14);
-      width: 100%;
-      flex-shrink: 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--bordeaux));
-      transition: width 0.35s ease;
-    }
-
-    /* CORPO PRINCIPALE (STANZA VIVA) */
-    .main-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-      gap: 10px;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    /* SCENA PRINCIPALE SVG MULTILIVELLO */
-    .stage-wrap {
-      position: relative;
-      width: 100%;
-      height: 240px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 2px solid var(--navy);
-      background: #2c211b;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
-      flex-shrink: 0;
-    }
-
-    .stage-svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Stati espressivi dinamici di Presciutto nella Stanza Viva */
-    #presciuttoFace {
-      transition: fill 0.3s ease;
-    }
-
-    /* Respiro sagome nella Stanza Viva */
-    .puppet-idle {
-      transform-origin: center bottom;
-      animation: idleBob 3.4s ease-in-out infinite;
-    }
-
-    .puppet-idle.d1 {
-      animation-delay: 0.9s;
-    }
-
-    @keyframes idleBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2.5px); }
-    }
-
-    #presciuttoGroup.shaking {
-      animation: shakeHard 0.22s ease-in-out infinite;
-      transform-origin: 205px 135px;
-    }
-
-    @keyframes shakeHard {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-2px); }
-      75% { transform: translateX(2px); }
-    }
-
-    /* Animazione vibrazione smartphone */
-    .phone-buzz {
-      transform-origin: 278px 156px;
-      animation: buzzPhone 1.7s ease-in-out infinite;
-    }
-
-    @keyframes buzzPhone {
-      0%, 70%, 100% { transform: rotate(0deg); }
-      74% { transform: rotate(-7deg); }
-      78% { transform: rotate(7deg); }
-      82% { transform: rotate(-5deg); }
-      86% { transform: rotate(5deg); }
-      90% { transform: rotate(0deg); }
-    }
-
-    /* Fumetto comic animato dell'Appuntato Alighieri */
-    #callerBubbleGroup {
-      transform-origin: 278px 148px;
-      opacity: 0;
-      transform: translateY(12px) scale(0.72);
-      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    #callerBubbleGroup.active-call {
-      opacity: 1;
-      transform: translateY(0px) scale(1);
-      animation: bubbleFloat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes bubbleFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-3px) scale(1.02); }
-    }
-
-    /* HOTSPOT INTERATTIVI */
-    .hotspot-btn {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      z-index: 8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-width: 52px;
-      min-height: 52px;
-      padding: 4px;
-    }
-
-    .hs-top-slot {
-      min-height: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hs-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 2px solid #fffdf8;
-      background: rgba(30, 41, 59, 0.92);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.36);
-      transition: transform 0.16s ease, background 0.2s ease;
-    }
-
-    .hotspot-btn.recommended .hs-dot {
-      background: var(--bordeaux);
-      color: #fffdf8;
-      animation: pulseGold 1.7s infinite;
-    }
-
-    .hotspot-btn.done .hs-dot {
-      background: var(--emerald);
-      border-color: #d6f3e8;
-      color: #fffdf8;
-      animation: none;
-    }
-
-    .hotspot-btn.locked .hs-dot {
-      background: rgba(79, 93, 115, 0.85);
-      color: #e2e8f0;
-    }
-
-    @keyframes pulseGold {
-      0% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0.92), 0 4px 10px rgba(0, 0, 0, 0.36); }
-      70% { box-shadow: 0 0 0 10px rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.36); }
-      100% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.36); }
-    }
-
-    .hs-pill {
-      font-size: 8px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: var(--gold-light);
-      color: var(--navy-deep);
-      padding: 2px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
-    }
-
-    /* CARD HOTSPOT COMPATTE */
-    .hotspot-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .hs-chip {
-      background: var(--paper-card);
-      border: 1.5px solid rgba(30, 41, 59, 0.16);
-      border-radius: 10px;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .hs-chip.recommended {
-      border-color: var(--gold);
-      background: #fff6df;
-    }
-
-    .hs-chip.done {
-      background: var(--emerald-light);
-      border-color: rgba(27, 77, 62, 0.45);
-    }
-
-    .hs-chip.locked {
-      opacity: 0.72;
-    }
-
-    .hs-chip-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-
-    .hs-chip-sub {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .hs-chip.done .hs-chip-sub {
-      color: var(--emerald);
-    }
-
-    /* CARD INTRODUCTIVA NELLA STANZA VIVA */
-    .room-note-card {
-      background: var(--paper-card);
-      border: 2px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 13px 13px 11px;
-      box-shadow: 0 8px 20px rgba(15, 48, 40, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .room-note-tag {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--bordeaux);
-      color: #fffdf8;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .room-note-text {
-      font-size: 13px;
-      line-height: 1.44;
-      color: var(--ink);
-    }
-
-    .final-hook {
-      background: var(--navy);
-      color: #fffdf8;
-      border: 1.5px solid var(--gold);
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 12.5px;
-      line-height: 1.4;
-    }
-
-    .final-hook strong {
-      color: var(--gold-light);
-    }
-
-    /* PULSANTI */
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--bordeaux), var(--bordeaux-dark));
-      color: #fffdf8;
-      box-shadow: 0 5px 14px rgba(135, 37, 24, 0.34);
-    }
-
-    .btn-ghost {
-      background: rgba(19, 41, 56, 0.08);
-      color: var(--navy);
-      border: 1px solid rgba(19, 41, 56, 0.22);
-      padding: 6px 12px;
-      font-size: 10.5px;
-    }
-
-    /* BARRA INFERIORE */
-    .bottom-bar {
-      background: #efe6d3;
-      border-top: 1px solid rgba(19, 41, 56, 0.14);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .bottom-note {
-      font-size: 10.5px;
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
-
-    /* OVERLAY VISUAL NOVEL — IDENTICO AGLI ATTI 1 E 2 */
-    .vn-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 36, 44, 0.92) 0%, rgba(11, 24, 30, 0.97) 100%);
-      backdrop-filter: blur(5px);
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 30;
-      animation: fadeCutscene 0.22s ease;
-    }
-
-    .vn-overlay.open {
-      display: flex;
-    }
-
-    @keyframes fadeCutscene {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .vn-topbar {
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(242, 210, 131, 0.26);
-      color: var(--gold-light);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .vn-close {
-      background: rgba(255, 250, 240, 0.14);
-      border: 1px solid rgba(255, 250, 240, 0.28);
-      color: #fffaf0;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .vn-stage {
-      flex: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 10px 12px 0;
-      gap: 8px;
-      overflow: hidden;
-      min-height: 150px;
-    }
-
-    .portrait-slot {
-      width: 48%;
-      max-width: 185px;
-      max-height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      transition: opacity 0.26s ease, filter 0.26s ease, transform 0.28s ease;
-      opacity: 0.45;
-      filter: brightness(0.72) saturate(0.78);
-      transform: translateY(6px) scale(0.93);
-      transform-origin: bottom center;
-    }
-
-    .portrait-slot.empty {
-      visibility: hidden;
-    }
-
-    .portrait-slot svg {
-      width: 100%;
-      height: auto;
-      max-height: 190px;
-      display: block;
-      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
-    }
-
-    .portrait-slot.speaking {
-      opacity: 1;
-      filter: brightness(1.06) saturate(1.08);
-      transform: translateY(0) scale(1.03);
-      z-index: 2;
-      animation: speakingBob 2.2s ease-in-out infinite;
-    }
-
-    @keyframes speakingBob {
-      0%, 100% { transform: scale(1.03) translateY(0px); }
-      50% { transform: scale(1.04) translateY(-4px); }
-    }
-
-    .portrait-slot.enter-left {
-      animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .portrait-slot.enter-right {
-      animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .portrait-slot.speaking.enter-left {
-      animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both, speakingBob 2.2s ease-in-out 0.34s infinite;
-    }
-
-    .portrait-slot.speaking.enter-right {
-      animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both, speakingBob 2.2s ease-in-out 0.34s infinite;
-    }
-
-    @keyframes slideInLeft {
-      from { transform: translateX(-30px) translateY(8px) scale(0.95); opacity: 0; }
-      to { transform: translateX(0) translateY(0) scale(1.03); opacity: 1; }
-    }
-
-    @keyframes slideInRight {
-      from { transform: translateX(30px) translateY(8px) scale(0.95); opacity: 0; }
-      to { transform: translateX(0) translateY(0) scale(1.03); opacity: 1; }
-    }
-
-    .portrait-slot.shake {
-      animation: portraitShake 0.24s ease-in-out infinite;
-    }
-
-    @keyframes portraitShake {
-      0%, 100% { transform: scale(1.03) translate(0, 0); }
-      25% { transform: scale(1.03) translate(-3px, 0); }
-      75% { transform: scale(1.03) translate(3px, 0); }
-    }
-
-    /* BOX DIALOGO E SCELTE IN BASSO (MAI TAGLIATO) */
-    .vn-box-wrap {
-      padding: 14px 12px 14px;
-      background: linear-gradient(180deg, rgba(11, 24, 30, 0) 0%, rgba(11, 24, 30, 0.94) 24%);
-      flex-shrink: 0;
-    }
-
-    .vn-dialogue-box {
-      background: var(--paper-card);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px 13px 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 295px;
-      overflow-y: auto;
-    }
-
-    .vn-speaker-tag {
-      align-self: flex-start;
-      background: var(--bordeaux);
-      color: #fffdf8;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold-light);
-    }
-
-    .dialogue-stage-note {
-      font-size: 11px;
-      font-style: italic;
-      color: var(--ink-soft);
-      line-height: 1.3;
-    }
-
-    .vn-text {
-      font-size: 13.5px;
-      line-height: 1.44;
-      color: var(--ink);
-    }
-
-    .pop-in {
-      animation: popIn 0.22s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* SCELTE RAPIDE STILE BANDERSNATCH */
-    .b-timer-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 2px 0;
-    }
-
-    .b-timer-label {
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--bordeaux);
-      white-space: nowrap;
-    }
-
-    .b-timer-track {
-      flex: 1;
-      height: 5px;
-      background: rgba(19, 41, 56, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .b-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--emerald), var(--gold), var(--bordeaux));
-      transition: width 0.08s linear;
-    }
-
-    .choices-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .choice-btn {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1.5px solid rgba(19, 41, 56, 0.2);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11.5px;
-      line-height: 1.32;
-      color: var(--ink);
-      cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .choice-btn:hover {
-      border-color: var(--gold);
-      background: #fff8e6;
-    }
-
-    .choice-btn.canon {
-      border-color: var(--gold);
-      background: #fff6df;
-    }
-
-    .choice-badge {
-      display: inline-block;
-      font-size: 8.5px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 1px 6px;
-      border-radius: 999px;
-      margin-bottom: 2px;
-      background: rgba(181, 58, 42, 0.12);
-      color: var(--bordeaux-dark);
-    }
-
-    .choice-btn.canon .choice-badge {
-      background: var(--emerald);
-      color: #fffdf8;
-    }
-
-    .feedback-banner {
-      background: #fff1ee;
-      border-left: 4px solid var(--bordeaux);
-      border-radius: 0 8px 8px 0;
-      padding: 7px 10px;
-      font-size: 11.5px;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .vn-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 4px;
-      gap: 8px;
-    }
-
-    .vn-step {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--ink-soft);
-      letter-spacing: 0.05em;
-    }
-
-    .vn-next-btn {
-      background: linear-gradient(135deg, var(--bordeaux), var(--bordeaux-dark));
-      color: #fffdf8;
-      border: 1.5px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    @media (max-height: 650px) {
-      .stage-wrap { height: 215px; }
-      .portrait-slot svg { max-height: 145px; }
-      .vn-dialogue-box { max-height: 260px; padding: 11px 11px 10px; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mistero al Circolo Colonna</title>
+<style>
+:root { --notte:#0c191d; --carta:#f6efe0; --carta2:#fffaf0; --ink:#162e34; --ink2:#4e6368; --navy:#132938; --rosso:#b53a2a; --rosso2:#872518; --oro:#c99738; --oro2:#f2d283; --verde:#1b4d3e; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--notte); color:var(--ink); min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:8px; }
+button { font:inherit; color:inherit; cursor:pointer; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--oro); outline-offset:2px; }
+[hidden] { display:none !important; }
+.serif { font-family:Georgia,"Times New Roman",serif; }
+.telaio { width:100%; max-width:460px; height:calc(100vh - 16px); height:calc(100dvh - 16px); max-height:800px; background:var(--carta); border-radius:20px; box-shadow:0 0 0 2px rgba(201,151,56,.5),0 22px 50px rgba(0,0,0,.5); overflow:hidden; display:flex; flex-direction:column; position:relative; }
+
+.testata { background:var(--navy); color:var(--carta2); padding:6px 8px; display:flex; align-items:center; gap:8px; flex-shrink:0; z-index:40; position:relative; }
+.nav { min-height:40px; padding:0 12px; border-radius:999px; border:1px solid rgba(255,250,240,.32); background:rgba(255,250,240,.12); font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; text-decoration:none; white-space:nowrap; color:var(--carta2); }
+.testata .titolo { flex:1; min-width:0; text-align:center; font-size:12px; font-weight:800; color:var(--oro2); line-height:1.25; }
+.testata .titolo small { display:block; font-size:11px; font-weight:600; color:#d5dfe0; }
+.avanzamento { height:4px; background:#2a4250; flex-shrink:0; z-index:40; position:relative; }
+.avanzamento div { height:100%; width:0; background:var(--oro); transition:width .35s; }
+
+.schermata { display:none; flex:1; min-height:0; flex-direction:column; overflow-y:auto; padding:12px; gap:10px; }
+.schermata.attiva { display:flex; }
+.spinta { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
+h1 { font-size:27px; line-height:1.1; color:var(--navy); }
+h2 { font-size:21px; line-height:1.18; color:var(--navy); }
+p { font-size:14px; line-height:1.48; }
+.sotto { font-size:13px; font-weight:700; color:var(--rosso2); margin-top:4px; }
+.nota { font-size:12.5px; color:var(--ink2); line-height:1.4; }
+.centro { text-align:center; }
+
+.btn { width:100%; min-height:46px; border:none; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; text-align:center; }
+.btn:active { transform:scale(.98); }
+.btn-1 { background:var(--rosso); color:#fffdf8; }
+.btn-2 { background:var(--verde); color:#fffdf8; }
+.btn-oro { background:var(--oro); color:#132227; }
+.btn-vuoto { background:transparent; color:var(--navy); border:1.5px solid rgba(19,41,56,.3); }
+.riga { display:flex; gap:8px; }
+
+.palco { position:relative; width:100%; aspect-ratio:440/300; border-radius:14px; overflow:hidden; border:2px solid var(--navy); background:var(--navy); flex-shrink:0; }
+.palco svg.scena { display:block; width:100%; height:100%; }
+.respiro { animation:respiro 3.6s ease-in-out infinite; }
+.respiro.b { animation-delay:1.1s; } .respiro.c { animation-delay:2s; }
+@keyframes respiro { 50% { transform:translateY(-1.6px); } }
+.vibra { transform-box:fill-box; transform-origin:center; animation:vibra 1.6s infinite; }
+@keyframes vibra { 0%,64%,100% { transform:none; } 70%,82% { transform:rotate(-9deg); } 76%,88% { transform:rotate(9deg); } }
+.dissolve { transition:opacity 1.8s; }
+.sparito { opacity:0; }
+
+.punto { position:absolute; transform:translate(-50%,-50%); width:50px; height:50px; border:none; background:none; z-index:5; display:flex; align-items:center; justify-content:center; transition:left .6s,top .6s,opacity .3s; }
+.punto b { width:30px; height:30px; border-radius:50%; border:2px solid #fffdf8; background:var(--navy); color:var(--oro2); font-size:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,.45); }
+.punto span { position:absolute; bottom:42px; left:50%; transform:translateX(-50%); background:var(--oro2); color:#162e34; font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap; box-shadow:0 2px 5px rgba(0,0,0,.35); }
+.punto span:empty { display:none; }
+.punto.adesso b { background:var(--rosso); color:#fff; animation:pulsa 1.7s infinite; }
+.punto.fatto b { background:var(--verde); color:#fff; }
+.punto.chiuso b { background:#5a6b72; color:#eef2f2; }
+@keyframes pulsa { 0% { box-shadow:0 0 0 0 rgba(242,210,131,.95); } 70%,100% { box-shadow:0 0 0 12px rgba(242,210,131,0); } }
+
+.scheda { width:100%; min-height:50px; background:var(--carta2); border:1.5px solid rgba(19,41,56,.18); border-radius:11px; padding:7px 10px; display:flex; align-items:center; gap:10px; text-align:left; }
+.scheda i { flex:0 0 28px; height:28px; border-radius:50%; background:var(--navy); color:var(--oro2); font-style:normal; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.scheda div { flex:1; min-width:0; }
+.scheda strong { display:block; font-size:14px; color:var(--navy); line-height:1.2; }
+.scheda small { display:block; font-size:12px; color:var(--ink2); line-height:1.3; }
+.scheda em { font-style:normal; font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:#e6e2d6; color:#3d5157; white-space:nowrap; }
+.scheda.adesso { border-color:var(--oro); background:#fff4d9; } .scheda.adesso i { background:var(--rosso); color:#fff; } .scheda.adesso em { background:var(--oro2); color:#162e34; }
+.scheda.fatto { background:#e9f4ee; border-color:#7ba593; } .scheda.fatto i { background:var(--verde); color:#fff; } .scheda.fatto em { background:#c8e8da; color:#0f3028; }
+.elenco { display:flex; flex-direction:column; gap:7px; flex:1 0 auto; max-height:270px; }
+.elenco .scheda { flex:1 0 auto; }
+
+.dialogo { position:absolute; inset:0; padding-top:56px; background:radial-gradient(circle at 50% 38%,#4b6a72,#1d3a45 55%,#0f242c); display:none; flex-direction:column; justify-content:flex-end; z-index:30; overflow:hidden; }
+.dialogo.aperto { display:flex; }
+.dialogo .fondo { position:absolute; inset:0; filter:blur(3px) brightness(.62); transform:scale(1.06); }
+.dialogo .fondo .respiro, .dialogo .fondo .corpo { display:none; }
+.dialogo .fondo svg { width:100%; height:100%; }
+.dialogo .luogo { position:absolute; top:64px; left:12px; right:12px; color:var(--oro2); font-size:13px; font-weight:800; text-shadow:0 1px 4px #000; }
+.ritratti { position:relative; flex:1; min-height:110px; display:flex; align-items:flex-end; justify-content:space-between; padding:28px 4px 0; }
+.ritratti > div { width:49%; height:100%; display:flex; align-items:flex-end; justify-content:center; filter:brightness(.62) saturate(.8); transform:scale(.92); transform-origin:bottom center; transition:filter .25s,transform .25s; }
+.ritratti > div.parla { filter:none; transform:none; z-index:2; }
+.ritratti svg { width:100%; height:auto; max-height:100%; display:block; }
+.ritratti > div.trema svg { animation:trema .34s 5; }
+@keyframes trema { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
+.fumetto { position:relative; margin:0 10px 10px; background:var(--carta2); border:2px solid var(--oro); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:7px; max-height:66%; overflow-y:auto; flex-shrink:0; }
+.nome { align-self:flex-start; background:var(--rosso2); color:#fff; font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; }
+.nome.narra { background:var(--navy); color:var(--oro2); }
+.regia { font-size:12.5px; font-style:italic; color:var(--ink2); line-height:1.35; }
+.battuta { font-size:15.5px; line-height:1.42; }
+.scelte { display:flex; flex-direction:column; gap:7px; }
+.scelta { width:100%; min-height:46px; text-align:left; background:#fff; border:1.5px solid rgba(19,41,56,.28); border-radius:10px; padding:8px 11px; font-size:14px; line-height:1.35; }
+.scelta:hover { border-color:var(--oro); background:#fff8e6; }
+.scelta.no { background:#fff1ee; border-color:var(--rosso); } .scelta.si { background:#e9f5ef; border-color:var(--verde); font-weight:700; }
+.tempo { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--rosso2); }
+.tempo div { flex:1; height:5px; border-radius:9px; background:#ddd6c6; overflow:hidden; } .tempo div div { background:var(--rosso); width:100%; }
+.pensiero { background:#fff4d9; border-left:4px solid var(--oro); border-radius:0 8px 8px 0; padding:8px 10px; font-size:13.5px; line-height:1.4; }
+.comandi { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.comandi button { min-height:42px; padding:0 16px; border-radius:999px; font-size:13.5px; font-weight:800; }
+.comandi .ind { background:transparent; border:1.5px solid rgba(19,41,56,.3); } .comandi .ava { background:var(--rosso); border:none; color:#fff; } .comandi span { font-size:12px; font-weight:700; color:var(--ink2); }
+
+.avviso { position:absolute; inset:0; background:rgba(12,25,29,.74); display:none; align-items:center; justify-content:center; padding:18px; z-index:35; }
+.avviso.aperto { display:flex; }
+.avviso > div { width:100%; background:var(--carta2); border:2px solid var(--oro); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.riquadro { background:var(--carta2); border:1.5px solid rgba(19,41,56,.18); border-radius:12px; padding:11px 13px; font-size:14px; line-height:1.48; }
+.riquadro ul { padding-left:18px; margin-top:4px; }
+.gancio { background:var(--navy); color:var(--carta2); border:2px solid var(--oro); border-radius:14px; padding:13px; font-size:15px; line-height:1.46; } .gancio strong { color:var(--oro2); }
+.libro { display:flex; gap:12px; align-items:center; background:var(--carta2); border:1.5px solid var(--oro); border-radius:12px; padding:10px; text-decoration:none; }
+.libro img { width:62px; height:auto; border-radius:3px; box-shadow:0 3px 8px rgba(0,0,0,.35); flex-shrink:0; }
+.libro strong { display:block; font-size:15px; color:var(--navy); } .libro small { font-size:12.5px; color:var(--ink2); line-height:1.35; display:block; } .libro u { font-size:13.5px; font-weight:800; color:var(--rosso2); }
+@media (max-height:660px) { .scheda { min-height:44px; padding:5px 9px; } .schermata { padding:9px; gap:7px; } .battuta { font-size:14.5px; } .palco { width:88%; align-self:center; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+</style>
 </head>
 <body>
-  <div class="app-frame" role="application" aria-label="Mistero al Circolo Colonna - Atto 3">
-    <!-- TESTATA INFORMATIVA COMPATTA -->
-    <header class="hud">
-      <div class="hud-title">Atto 3 — Il Maresciallo in Ferie</div>
-      <div class="hud-pills">
-        <span class="pill">Ven 30 ott, 08:00</span>
-        <span class="pill">🔎 <span id="goalCount">0/3</span></span>
-      </div>
-    </header>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
+<main class="telaio" id="telaio"></main>
+<script>
+/* Ritratti vettoriali dei personaggi. Luce da sinistra, contorno a inchiostro. */
+const INK = "#1d2430";
+let idDisegno = 0;
+
+const BOCCHE = {
+  neutra: `<path d="M86 131 Q100 134 114 130"/>`,
+  sorriso: `<path d="M83 128 Q100 142 117 127"/><path d="M81 126 l3 3 M119 125 l-3 3" stroke-width="1.6"/>`,
+  ironica: `<path d="M86 132 Q102 136 117 125"/><path d="M118 122 q2 3 0 6" stroke-width="1.6"/>`,
+  contrariata: `<path d="M85 134 Q100 126 115 134"/>`,
+  grida: `<path d="M84 128 Q100 121 116 128 Q114 145 100 145 Q86 145 84 128Z" fill="#6d1a1a"/><path d="M88 128 Q100 123 112 128 L111 131 Q100 128 89 131Z" fill="#fff" stroke="none"/>`
+};
+/* rotazione delle sopracciglia per espressione */
+const CIGLIA = { neutra: 0, sorriso: -4, ironica: 3, contrariata: 11, grida: 15, preoccupata: -12 };
+
+const P = {
+  urbino: {
+    pelle: "#e9bd95", capelli: "#8b9196", ciglia: "#62686d", eta: 2, barba: .5,
+    ciuffo: `<path d="M60 82 C54 44 82 26 112 32 C138 34 146 56 140 84 C137 72 133 66 126 62 C108 66 84 62 74 54 C70 62 64 70 60 82Z"/>`,
+    ciocche: `<path d="M74 54 C90 42 112 40 130 52 M70 60 C78 44 100 34 122 40 M126 62 C132 60 136 66 138 72"/>`,
+    abito: "giacca", colore: "#1f3a63", camicia: "#f7f4ec",
+    extra: `<path d="M112 133 L142 139 L141 145 L111 138Z" fill="#6b3f22" stroke="${INK}" stroke-width="1.6"/><path d="M137 138 L142 139 L141 145 L136 144Z" fill="#e8662c"/><path d="M144 136 C152 126 142 120 150 108 C156 100 148 94 153 84" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>`
+  },
+  catia: {
+    donna: 1, pelle: "#f0c9a8", capelli: "#6b4029", ciglia: "#4b2c1d", eta: 1, labbra: "#a83a3c",
+    dietro: `<path d="M52 96 C44 40 76 22 102 24 C134 22 158 46 149 100 C150 128 146 146 134 152 L66 152 C52 146 50 126 52 96Z"/>`,
+    ciuffo: `<path d="M59 98 C54 62 70 40 96 38 C130 34 146 58 141 98 C138 82 130 66 112 54 C98 70 72 74 59 98Z"/>`,
+    ciocche: `<path d="M112 54 C92 60 74 64 64 84 M116 46 C132 52 140 68 142 84 M54 104 C52 124 56 138 66 148 M146 104 C148 124 144 138 136 148"/>`,
+    abito: "giacca", colore: "#7b3355", camicia: "#f4e9dc",
+    extra: `<g fill="#fbf6ea" stroke="#b9a98c" stroke-width=".8"><circle cx="80" cy="170" r="3.6"/><circle cx="88" cy="174" r="3.8"/><circle cx="97" cy="176" r="4"/><circle cx="106" cy="175" r="3.8"/><circle cx="114" cy="172" r="3.6"/></g><circle cx="61" cy="112" r="3" fill="#fbf6ea" stroke="#b9a98c"/><circle cx="139" cy="112" r="3" fill="#fbf6ea" stroke="#b9a98c"/>`
+  },
+  stile: {
+    pelle: "#eac6a4", capelli: "#4a3a30", ciglia: "#4a3a30", eta: 2, magro: 1,
+    ciuffo: `<path d="M61 86 C56 48 82 34 104 36 C132 36 145 56 139 86 C137 76 135 68 130 60 C116 52 88 50 72 60 C66 68 63 76 61 86Z"/>`,
+    ciocche: `<path d="M72 60 C88 46 114 44 130 58 M76 52 C92 42 114 40 126 50 M66 70 C70 58 80 48 92 44"/>`,
+    occhiali: "tondi", abito: "cravatta", colore: "#27405f", camicia: "#bcd6ea", cravatta: "#1a2740",
+    extra: `<path d="M112 133 C124 136 130 142 134 150" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/><path d="M127 146 L146 146 L143 163 Q136 167 130 163Z" fill="#6b3a20" stroke="${INK}" stroke-width="2"/>`
+  },
+  casini: {
+    pelle: "#ecc5a2", capelli: "#6a5038", ciglia: "#5a432f", eta: 1, preoccupato: 1,
+    ciuffo: `<path d="M61 100 C57 88 58 78 62 70 C66 78 66 88 65 98Z"/><path d="M139 100 C143 88 142 78 138 70 C134 78 134 88 135 98Z"/>`,
+    lucido: 1,
+    pizzetto: `<path d="M84 126 Q100 118 116 126 L114 130 Q100 124 86 130Z M89 139 Q100 136 111 139 Q110 154 100 156 Q90 154 89 139Z"/>`,
+    abito: "giacca", colore: "#5b6470", camicia: "#f1ead9"
+  },
+  dino: {
+    pelle: "#d9a679", capelli: "#a7abad", ciglia: "#85898b", eta: 3, mascella: 1,
+    ciuffo: `<path d="M60 78 L62 48 L70 42 L74 34 L82 36 L90 29 L98 33 L107 28 L113 34 L122 33 L127 41 L136 46 L140 78 C136 66 132 62 124 60 C108 56 90 56 76 60 C68 62 64 68 60 78Z"/>`,
+    ciocche: `<path d="M76 56 L78 42 M88 54 L90 38 M100 53 L101 38 M112 54 L113 40 M124 56 L124 44"/>`,
+    abito: "tuta", colore: "#1d5a4a", riga: "#f2d283"
+  },
+  sergio: {
+    pelle: "#e6b48c", capelli: "#33241b", ciglia: "#2d2019", eta: 0, grasso: 1, barba: .28,
+    ciuffo: `<path d="M56 86 C48 44 82 28 104 31 C136 30 152 56 144 86 C142 74 138 66 130 58 C118 64 104 58 98 54 C88 62 72 60 66 64 C60 70 58 78 56 86Z"/>`,
+    ciocche: `<path d="M70 56 C80 42 98 38 112 44 M98 54 C110 48 124 50 132 58"/>`,
+    abito: "polo", colore: "#2c7a4f"
+  },
+  fiorello: {
+    pelle: "#d9a274", capelli: "#4a3323", ciglia: "#3a281b", eta: 2,
+    ciuffo: `<path d="M60 98 C56 84 58 74 62 66 L68 70 C66 80 66 90 65 98Z"/><path d="M140 98 C144 84 142 74 138 66 L132 70 C134 80 134 90 135 98Z"/>`,
+    baffi: `<path d="M80 129 C84 119 94 118 100 122 C106 118 116 119 120 129 C112 131 106 128 100 128 C94 128 88 131 80 129Z"/>`,
+    abito: "tuta", colore: "#3f6b45", riga: "#e2c04a",
+    sopra: `<path d="M57 72 C52 30 82 20 102 21 C132 20 150 38 143 72 C116 62 84 62 57 72Z" fill="#2f6b43" stroke="${INK}" stroke-width="2.6"/><path d="M118 22 C142 28 150 46 143 72 L130 67 C134 50 130 34 118 22Z" fill="#000" opacity=".2"/><path d="M56 72 C84 58 118 58 145 72 C140 82 130 78 100 77 C72 77 60 82 56 72Z" fill="#23533a" stroke="${INK}" stroke-width="2.4"/><circle cx="100" cy="21" r="3.4" fill="#23533a" stroke="${INK}" stroke-width="1.6"/><circle cx="100" cy="46" r="9" fill="#f2d283" stroke="${INK}" stroke-width="1.6"/><text x="100" y="50" text-anchor="middle" font-size="10" font-weight="900" font-family="Georgia,serif" fill="#23533a">C</text>`
+  },
+  jessica: {
+    donna: 1, pelle: "#f1cfb0", capelli: "#5b3a26", ciglia: "#4a2d1c", labbra: "#c0625a", eta: 0,
+    dietro: `<path d="M56 92 C50 50 74 30 100 30 C128 30 150 50 144 92 C146 112 142 124 136 130 L64 130 C56 122 54 108 56 92Z"/>`,
+    ciuffo: `<path d="M60 94 C58 74 66 60 80 58 C96 62 120 58 134 66 C140 74 142 84 140 94 C134 82 126 76 112 74 C94 76 72 74 60 94Z"/>`,
+    ciocche: `<path d="M80 66 C96 70 116 66 132 74"/>`,
+    abito: "camice", colore: "#7fae9b",
+    sopra: `<path d="M57 72 C56 34 80 24 101 24 C126 24 146 38 143 72 C130 58 118 55 100 55 C82 55 68 60 57 72Z" fill="#fbf8f0" stroke="${INK}" stroke-width="2.4"/><path d="M116 26 C138 32 146 50 143 72 C138 66 134 62 128 60 C130 48 126 34 116 26Z" fill="#8b9aa6" opacity=".35"/><path d="M66 60 C78 50 120 48 134 60" fill="none" stroke="#b9c3ca" stroke-width="1.8"/>`
+  },
+  mastroianni: {
+    pelle: "#e3b189", capelli: "#4b3a30", ciglia: "#33261f", eta: 1, barba: .3, mascella: 1,
+    ciuffo: `<path d="M61 92 C54 82 52 66 58 56 C56 44 68 34 78 36 C84 24 102 22 110 29 C124 24 138 34 139 46 C150 54 148 76 139 92 C138 80 136 72 131 66 C124 70 116 62 108 64 C98 68 92 58 84 63 C76 66 70 66 67 74 C63 80 62 86 61 92Z"/>`,
+    ciocche: `<path d="M66 60 C72 48 82 50 82 58 M82 44 C92 36 100 44 98 54 M104 38 C116 34 124 44 116 54 M124 46 C134 48 138 60 130 64 M62 72 C62 64 66 62 70 64"/>`,
+    brizzolato: `<path d="M61 84 L64 72 M65 88 L66 78 M139 84 L136 72 M135 88 L134 78 M84 34 C92 28 100 28 104 34"/>`,
+    abito: "trench", colore: "#b98f59", camicia: "#27313d"
+  },
+  presciutto: {
+    pelle: "#eebd9c", capelli: "#9a9b9c", ciglia: "#74767a", eta: 2, grasso: 1, naso: "#d9796a",
+    ciuffo: `<path d="M56 98 C48 74 54 54 66 46 C62 60 64 74 62 96Z"/><path d="M144 98 C152 74 146 54 134 46 C138 60 136 74 138 96Z"/><path d="M58 74 C56 40 80 30 101 30 C124 30 146 42 142 74 C136 62 126 57 100 57 C76 57 64 62 58 74Z"/>`,
+    ciocche: `<path d="M70 52 C86 40 112 38 130 50 M78 46 C92 38 106 36 118 40"/>`,
+    occhiali: "quadri", abito: "cravatta", doppiopetto: 1, colore: "#6c727b", camicia: "#f7f4ec", cravatta: "#8b2635", regimental: 1
+  },
+  flavio: {
+    pelle: "#ecc09a", capelli: "#3a281d", ciglia: "#33231a", eta: 0, magro: 1,
+    ciuffo: `<path d="M61 88 C56 62 58 44 72 38 C82 24 116 20 128 34 C144 42 144 66 139 88 C137 76 134 70 130 66 C124 58 112 74 98 62 C90 72 74 66 68 70 C64 76 62 82 61 88Z"/>`,
+    ciocche: `<path d="M74 50 C88 36 106 38 118 52 M98 62 C104 48 122 46 130 62 M66 62 C68 52 76 46 86 44"/>`,
+    abito: "felpa", colore: "#8e2433", riga: "#f0a53a"
+  },
+  alighieri: { pelle: "#e2b48e", capelli: "#2f241d", ciglia: "#2a201a", eta: 2, magro: 1, nasone: 1, abito: "divisa", cappello: 1, colore: "#1c2740" },
+  cossu: { pelle: "#d6a077", capelli: "#201914", ciglia: "#1f1814", eta: 0, mascella: 1, abito: "divisa", cappello: 1, colore: "#1c2740" },
+  nando: {
+    pelle: "#e4ae86", capelli: "#6b6f73", ciglia: "#55595c", eta: 2, grasso: 1,
+    ciuffo: `<path d="M56 90 C50 54 74 34 102 34 C132 34 150 54 144 90 C141 76 136 66 128 60 C108 50 88 52 72 60 C64 66 58 78 56 90Z"/>`,
+    ciocche: `<path d="M72 58 C88 44 114 44 130 58"/>`,
+    baffi: `<path d="M82 129 C86 120 94 119 100 122 C106 119 114 120 118 129 C110 129 106 128 100 128 C94 128 90 129 82 129Z"/>`,
+    abito: "grembiule", colore: "#f3efe4"
+  },
+  viola: {
+    donna: 1, pelle: "#f0c8a8", capelli: "#4a2c20", ciglia: "#38211a", labbra: "#b5524d", eta: 0, seria: 1,
+    dietro: `<path d="M120 36 C138 18 162 32 156 54 C152 68 138 66 132 58Z"/><path d="M58 92 C52 50 74 28 100 28 C130 28 150 50 143 92 C144 106 142 112 139 116 L61 116 C58 108 58 100 58 92Z"/>`,
+    ciuffo: `<path d="M60 104 C54 64 68 36 98 34 C132 32 147 62 140 104 C138 88 134 74 122 58 C116 52 108 50 102 52 C84 58 68 74 65 94 C64 100 62 104 60 104Z"/>`,
+    ciocche: `<path d="M102 52 C86 50 72 62 66 80 M106 46 C122 46 134 60 138 80 M128 38 C140 30 152 38 150 52"/>`,
+    abito: "giacca", colore: "#22304a", camicia: "#fbf8f0", tshirt: 1
+  },
+  casiraghi: {
+    pelle: "#ebc09b", capelli: "#2e211a", ciglia: "#2a1e18", eta: 0, mascella: 1,
+    ciuffo: `<path d="M61 88 C54 50 74 32 104 31 C134 32 146 54 139 88 C137 76 134 68 128 62 C108 64 88 60 78 52 C70 62 64 72 61 88Z"/>`,
+    ciocche: `<path d="M78 52 C92 40 116 40 130 56 M74 58 C80 44 98 36 118 40"/>`,
+    abito: "divisa", colore: "#1c2740", gradi: 3
+  }
+};
+
+function abito(c, vis) {
+  const s = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"`;
+  const corpo = `<path d="M10 242 C12 198 28 184 76 166 Q100 184 124 166 C172 184 188 198 190 242Z" fill="${c.colore}" ${s}/><path d="M124 166 C172 184 188 198 190 242 L136 242 C146 214 142 188 124 166Z" fill="#000" opacity=".2"/>`;
+  const bottoni = (x, col) => [206, 222, 238].map(y => `<circle cx="${x}" cy="${y}" r="2.8" fill="${col}" stroke="${INK}" stroke-width="1"/>`).join("");
+  const reveri = col => `<path d="M76 165 L60 184 L74 194 L68 202 L96 242 L100 220 L82 176Z" fill="${col}" ${s}/><path d="M124 165 L140 184 L126 194 L132 202 L104 242 L100 220 L118 176Z" fill="${col}" ${s}/><path d="M124 165 L140 184 L126 194 L132 202 L104 242 L100 220 L118 176Z" fill="#000" opacity=".16"/>`;
+  const petto = col => `<path d="M78 164 L100 236 L122 164 Q100 186 78 164Z" fill="${col}" stroke="${INK}" stroke-width="2"/>`;
+  const colletto = col => `<path d="M80 160 L74 172 L88 188 L100 178Z M120 160 L126 172 L112 188 L100 178Z" fill="${col}" ${s} stroke-width="2"/>`;
+  switch (c.abito) {
+    case "giacca": return corpo + petto(c.camicia) + (c.tshirt ? `<path d="M80 168 Q100 190 120 168" fill="none" stroke="#b9b2a4" stroke-width="2"/>` : colletto(c.camicia)) + reveri(c.colore);
+    case "cravatta": return corpo + petto(c.camicia) + `<path d="M94 180 L106 180 L108 188 L112 236 L100 242 L88 236 L92 188Z" fill="${c.cravatta}" stroke="${INK}" stroke-width="2"/>` +
+      (c.regimental ? `<path d="M91 200 L109 192 M90 214 L110 206 M89 228 L111 220" stroke="#f2d283" stroke-width="3"/>` : "") + colletto(c.camicia) + reveri(c.colore) + (c.doppiopetto ? bottoni(74, "#d8d8d8") + bottoni(128, "#d8d8d8") : "");
+    case "tuta": return corpo + `<path d="M82 162 L74 178 L100 190 L126 178 L118 162 Q100 180 82 162Z" fill="${c.colore}" ${s}/><path d="M100 188 V242" stroke="${INK}" stroke-width="2.6"/><path d="M103 190 V242" stroke="#d9d9d9" stroke-width="1.6"/><path d="M34 192 C28 206 26 224 26 242 M166 192 C172 206 174 224 174 242" stroke="${c.riga}" stroke-width="5" fill="none"/>`;
+    case "polo": return corpo + `<path d="M88 172 L100 210 L112 172Z" fill="${c.pelle}" stroke="${INK}" stroke-width="2"/>` + colletto(c.colore) + `<path d="M138 206 q8 -5 14 0 q-7 5 -14 0Z" fill="#e9e3cf"/>`;
+    case "camice": return corpo + `<path d="M80 164 L100 200 L120 164 Q100 184 80 164Z" fill="${c.pelle}" stroke="${INK}" stroke-width="2"/><path d="M80 162 L68 176 L90 202 L100 200Z M120 162 L132 176 L110 202 L100 200Z" fill="#fbf8f0" ${s}/><path d="M100 202 V242" stroke="${INK}" stroke-width="2"/><circle cx="106" cy="216" r="2.6" fill="#fff" stroke="${INK}"/><circle cx="106" cy="232" r="2.6" fill="#fff" stroke="${INK}"/>`;
+    case "trench": return corpo + `<path d="M72 168 L74 242 L126 242 L128 168Z" fill="${c.camicia}" stroke="${INK}" stroke-width="2"/><path d="M78 146 Q100 162 122 146 L124 172 Q100 188 76 172Z" fill="${c.camicia}" ${s}/><path d="M80 158 Q100 172 120 158" fill="none" stroke="#4a5868" stroke-width="2"/><path d="M76 160 L46 182 L64 204 L58 212 L86 242 L88 206Z M124 160 L154 182 L136 204 L142 212 L114 242 L112 206Z" fill="${c.colore}" ${s}/><path d="M124 160 L154 182 L136 204 L142 212 L114 242 L112 206Z" fill="#000" opacity=".16"/><path d="M26 194 L48 188 L50 196 L28 203Z M174 194 L152 188 L150 196 L172 203Z" fill="${c.colore}" ${s} stroke-width="2"/>`;
+    case "felpa": return corpo + `<path d="M72 164 C62 172 66 190 82 192 L100 200 L118 192 C134 190 138 172 128 164 Q100 188 72 164Z" fill="${c.colore}" ${s}/><path d="M88 194 L86 224 M112 194 L114 220" stroke="${c.riga}" stroke-width="3.4" stroke-linecap="round"/><path d="M40 206 H76 M124 206 H160" stroke="${c.riga}" stroke-width="6" opacity=".9"/>`;
+    case "divisa": return corpo + petto("#f7f4ec") + `<path d="M94 180 L106 180 L110 238 L100 242 L90 238Z" fill="#151b28" stroke="${INK}" stroke-width="2"/>` + colletto("#f7f4ec") + reveri(c.colore) +
+      `<path d="M70 178 l9 -5 l4 9 l-8 5Z M130 178 l-9 -5 l-4 9 l8 5Z" fill="#d23b33" stroke="${INK}" stroke-width="1.2"/><path d="M24 196 L56 182 L60 190 L28 206Z M176 196 L144 182 L140 190 L172 206Z" fill="#141c2f" stroke="#d23b33" stroke-width="2"/>` +
+      Array.from({ length: c.gradi || 0 }, (_, i) => `<path d="M${33 + i * 8} ${196 - i * 3.6} l1.4 2.6 l3 .2 l-2.2 2 l.7 3 l-2.7 -1.5 l-2.6 1.6 l.6 -3 l-2.2 -2 l3 -.3Z" fill="#f2d283"/><path d="M${167 - i * 8} ${196 - i * 3.6} l1.4 2.6 l3 .2 l-2.2 2 l.7 3 l-2.7 -1.5 l-2.6 1.6 l.6 -3 l-2.2 -2 l3 -.3Z" fill="#f2d283"/>`).join("") +
+      `<circle cx="80" cy="222" r="3" fill="#d9dde2" stroke="${INK}"/><circle cx="120" cy="222" r="3" fill="#d9dde2" stroke="${INK}"/>` + (c.gradi ? `<path d="M130 210 h22 v7 h-22Z" fill="#3f73b5" stroke="${INK}"/><path d="M137 210 v7 M145 210 v7" stroke="#f2d283" stroke-width="2.4"/>` : "");
+    case "grembiule": return corpo + `<path d="M88 172 L100 206 L112 172Z" fill="${c.pelle}" stroke="${INK}" stroke-width="2"/>` + colletto(c.colore) + `<path d="M58 204 H142 L148 242 H52Z" fill="#7d2b2b" ${s}/><path d="M58 204 L70 172 M142 204 L130 172" stroke="#7d2b2b" stroke-width="6"/>`;
+  }
+  return corpo;
+}
+
+/* Contenuto del busto in uno spazio 200x242 */
+function bustoInterno(id, vis = "neutra") {
+  const c = P[id], n = "d" + (++idDisegno);
+  let pelle = c.pelle;
+  if (vis === "paonazzo") pelle = "#e0634f";
+  if (vis === "pallido") pelle = "#f1e6da";
+  const espr = vis === "paonazzo" ? "grida" : vis === "pallido" ? "contrariata" : vis === "preoccupata" ? "neutra" : vis;
+  const rot = vis === "pallido" || vis === "preoccupata" || (c.preoccupato && espr === "neutra") ? CIGLIA.preoccupata : CIGLIA[espr];
+  const viso = c.mascella ? "M62 82 C60 42 140 42 138 82 L137 110 C136 128 124 146 112 150 L88 150 C76 146 64 128 63 110Z"
+    : c.grasso ? "M57 84 C54 40 146 40 143 84 C148 112 144 152 100 156 C56 152 52 112 57 84Z"
+    : c.donna ? "M63 82 C60 42 140 42 137 82 L136 104 C133 126 114 150 100 151 C86 150 67 126 64 104Z"
+    : c.magro ? "M64 82 C62 42 138 42 136 82 L134 112 C132 134 114 153 100 153 C86 153 68 134 66 112Z"
+    : "M62 82 C60 42 140 42 138 82 L136 108 C134 134 116 151 100 151 C84 151 66 134 64 108Z";
+  const occhio = x => `<path d="M${x - 11} 98 Q${x} 87 ${x + 11} 98 Q${x} 105 ${x - 11} 98Z" fill="#fffdf6"/><circle cx="${x + .6}" cy="96.6" r="4.6" fill="${c.donna ? "#5a7a4e" : "#5b4330"}"/><circle cx="${x + .6}" cy="96.6" r="2.4" fill="#12100f"/><circle cx="${x - 1}" cy="94.8" r="1.4" fill="#fff"/><path d="M${x - 12} 98.5 Q${x} 86 ${x + 12} 98" fill="none" stroke="${INK}" stroke-width="${c.donna ? 3.6 : 2.8}" stroke-linecap="round"/><path d="M${x - 8} 103.5 Q${x} 107 ${x + 8} 103" fill="none" stroke="#000" stroke-width="1.3" opacity=".28"/>` +
+    (c.donna ? `<path d="M${x < 100 ? x - 11 : x + 11} 97 l${x < 100 ? -5 : 5} -4" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>` : "");
+  const sp = c.donna ? 3.4 : 5.4;
+  const ciglia = `<g stroke="${c.ciglia}" stroke-width="${sp}" stroke-linecap="round" fill="none"><path d="M71 85 Q82 78 93 83" transform="rotate(${rot} 84 82)"/><path d="M107 83 Q118 78 129 85" transform="rotate(${-rot + (espr === "ironica" ? -8 : 0)} 116 82)"/></g>`;
+  const naso = c.nasone
+    ? `<path d="M99 94 C97 106 86 114 89 121 Q93 127 100 125 Q108 127 111 120 C112 114 104 108 103 94" fill="${pelle}"/><path d="M99 95 C97 106 86 114 89 121 Q93 127 100 125 Q108 127 111 120" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
+    : `<path d="M104 92 C105 104 111 112 110 117 Q107 122 100 121 Z" fill="#000" opacity=".13"/><path d="M${c.donna ? "94 117 Q100 122 107 116" : "97 100 C96 108 90 113 91 118 Q95 122 100 121 Q106 123 110 117"}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
+  const rughe = c.eta ? `<g fill="none" stroke="#5b2f1a" stroke-width="1.7" stroke-linecap="round" opacity="${.22 + c.eta * .12}"><path d="M83 118 Q77 126 79 134 M117 118 Q123 126 121 134"/>${c.eta > 1 ? `<path d="M80 72 Q100 67 120 72 M74 107 Q82 111 90 108 M110 108 Q118 111 126 107"/>` : ""}${c.eta > 2 ? `<path d="M84 65 Q100 61 116 65 M66 96 l-3 -3 M66 100 l-4 0 M134 96 l3 -3 M134 100 l4 0"/>` : ""}</g>` : "";
+  const bocca = c.donna && espr !== "grida"
+    ? `<path d="M87 131 Q94 126 100 129 Q106 126 113 ${espr === "ironica" ? 127 : 131} Q${espr === "contrariata" ? "101 134" : "101 143"} 87 131Z" fill="${c.labbra}"/><g fill="none" stroke="#5d1f22" stroke-width="2" stroke-linecap="round">${espr === "sorriso" ? `<path d="M84 128 Q100 140 116 127"/>` : espr === "ironica" ? `<path d="M87 131 Q102 135 116 126"/>` : espr === "contrariata" ? `<path d="M86 133 Q100 128 114 133"/>` : `<path d="M87 131 Q100 134 113 131"/>`}</g>`
+    : `<g fill="none" stroke="#5a2a20" stroke-width="2.8" stroke-linecap="round">${BOCCHE[espr] || BOCCHE.neutra}</g><path d="M93 141 Q100 144 107 141" stroke="#000" stroke-width="2" fill="none" opacity=".18"/>`;
+  const occhiali = c.occhiali === "tondi" ? `<g fill="#dff0fa" fill-opacity=".22" stroke="#b08a3a" stroke-width="2.6"><circle cx="83" cy="97" r="14"/><circle cx="117" cy="97" r="14"/><path d="M97 95 Q100 92 103 95 M69 95 L62 92 M131 95 L138 92" fill="none"/></g>`
+    : c.occhiali ? `<g fill="#dff0fa" fill-opacity=".22" stroke="#20242c" stroke-width="3.6"><rect x="67" y="86" width="29" height="22" rx="5"/><rect x="104" y="86" width="29" height="22" rx="5"/><path d="M96 94 H104 M67 93 L59 91 M133 93 L141 91" fill="none"/></g>` : "";
+  const cappello = c.cappello ? `<path d="M60 98 C57 86 58 78 62 72 L68 76 L66 98Z M140 98 C143 86 142 78 138 72 L132 76 L134 98Z" fill="${c.capelli}"/><path d="M52 60 C40 40 62 18 100 17 C138 18 160 40 148 60 C120 50 80 50 52 60Z" fill="#1c2740" stroke="${INK}" stroke-width="2.6"/><path d="M118 19 C146 26 156 44 148 60 L130 55 C134 42 130 28 118 19Z" fill="#000" opacity=".25"/><path d="M56 58 C84 48 116 48 144 58 L142 73 C116 63 84 63 58 73Z" fill="#141c2f" stroke="${INK}" stroke-width="2.2"/><path d="M56 60 C84 50 116 50 144 60" fill="none" stroke="#d23b33" stroke-width="3"/><path d="M58 73 C84 62 116 62 142 73 C138 86 120 80 100 80 C80 80 62 86 58 73Z" fill="#0c111c" stroke="${INK}" stroke-width="2"/><path d="M70 74 C88 69 104 69 116 71" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><path d="M100 26 C107 33 103 36 107 42 L104 51 H96 L93 42 C97 37 95 32 100 26Z" fill="#e6c25a" stroke="${INK}" stroke-width="1.4"/>` : "";
+  const t = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"`;
+  return `<defs><clipPath id="${n}"><path d="${viso}"/></clipPath></defs>
+  ${c.dietro ? `<g fill="${c.capelli}" ${t}>${c.dietro}</g>` : ""}
+  <path d="M${c.grasso ? "74 130 L70 172 Q100 194 130 172 L126 130" : "82 130 L78 170 Q100 188 122 170 L118 130"}Z" fill="${pelle}" ${t}/>
+  <path d="M80 144 Q100 170 121 142 L121 154 Q100 180 79 156Z" fill="#5a2412" opacity=".32"/>
+  ${vis === "paonazzo" ? `<path d="M84 152 Q88 160 84 168 M114 150 Q111 160 116 168" stroke="#8e1f1f" stroke-width="2.6" fill="none"/>` : ""}
+  ${abito(c)}
+  <path d="M63 88 C52 84 50 110 65 112Z M137 88 C148 84 150 110 135 112Z" fill="${pelle}" ${t}/>
+  <path d="${viso}" fill="${pelle}" ${t}/>
+  <g clip-path="url(#${n})"><path d="M122 36 C130 74 128 122 102 158 H152 V36Z" fill="#6b2c14" opacity=".17"/><ellipse cx="76" cy="115" rx="11" ry="7" fill="#d9503f" opacity="${c.donna ? .22 : .13}"/><ellipse cx="124" cy="115" rx="11" ry="7" fill="#d9503f" opacity="${c.donna ? .22 : .13}"/>
+  ${c.barba ? `<path d="M56 100 C66 112 74 122 84 121 Q100 115 116 121 C126 122 134 112 144 100 V160 H56Z M89 128 Q100 125 111 128 Q112 136 100 137 Q88 136 89 128Z" fill-rule="evenodd" fill="${c.capelli}" opacity="${c.barba}"/>` : ""}
+  ${c.lucido ? `<ellipse cx="86" cy="62" rx="14" ry="7" fill="#fff" opacity=".4" transform="rotate(-18 86 62)"/>` : ""}</g>
+  ${rughe}${occhio(83)}${occhio(117)}${ciglia}${naso}
+  ${c.naso ? `<ellipse cx="100" cy="115" rx="9" ry="7" fill="${c.naso}" opacity=".6"/>` : ""}
+  ${bocca}
+  ${c.baffi || c.pizzetto ? `<g fill="${c.capelli}" stroke="${INK}" stroke-width="1.4">${c.baffi || ""}${c.pizzetto || ""}</g>${c.pizzetto ? `<g fill="none" stroke="#5a2a20" stroke-width="2.8" stroke-linecap="round">${BOCCHE[espr] || BOCCHE.neutra}</g>` : ""}` : ""}
+  ${occhiali}
+  ${c.ciuffo ? `<g fill="${c.capelli}" ${t}>${c.ciuffo}</g>` : ""}
+  ${c.ciocche ? `<g fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="2.2" stroke-linecap="round">${c.ciocche}</g>` : ""}
+  ${c.brizzolato ? `<g fill="none" stroke="#c9c3ba" stroke-opacity=".75" stroke-width="2" stroke-linecap="round">${c.brizzolato}</g>` : ""}
+  ${c.sopra || ""}${cappello}${c.extra || ""}`;
+}
+
+/* Ritratto per i dialoghi */
+function ritratto(id, vis) {
+  if (OGGETTI[id]) return OGGETTI[id];
+  return `<svg viewBox="0 4 200 237" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${bustoInterno(id, vis)}</svg>`;
+}
+/* Busto dentro una scena: x, y in alto a sinistra, w larghezza */
+function busto(id, x, y, w, vis) {
+  return `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.21}" viewBox="0 0 200 242">${bustoInterno(id, vis)}</svg>`;
+}
+/* Figura intera, in uno spazio 200x470 */
+function figuraInterna(id, vis, o = {}) {
+  const c = P[id], g = o.gambe || "#3a4149", s = `stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
+  return `<ellipse cx="100" cy="456" rx="66" ry="10" fill="#000" opacity=".28"/>
+  <path d="M58 330 L62 446 H94 L99 350 L106 446 H138 L142 330Z" fill="${g}" ${s}/><path d="M106 446 H138 L142 330 H118Z" fill="#000" opacity=".18"/>
+  <path d="M60 442 H95 V456 H46 Q46 446 60 442Z M105 442 H140 Q154 446 154 456 H105Z" fill="${o.scarpe || "#20160f"}" ${s}/>
+  <path d="M36 226 L50 344 H150 L164 226Z" fill="${o.giu || c.colore}" ${s}/><path d="M124 226 L128 344 H150 L164 226Z" fill="#000" opacity=".18"/>
+  <path d="M10 236 L18 330 Q30 340 42 330 L44 236Z M190 236 L182 330 Q170 340 158 330 L156 236Z" fill="${c.colore}" ${s}/>
+  <circle cx="30" cy="340" r="12" fill="${c.pelle}" ${s}/><circle cx="170" cy="340" r="12" fill="${c.pelle}" ${s}/>
+  ${o.mano || ""}${bustoInterno(id, vis)}`;
+}
+function figura(id, x, y, h, vis, o) {
+  return `<svg x="${x}" y="${y}" width="${h * 200 / 470}" height="${h}" viewBox="0 0 200 470" overflow="visible">${figuraInterna(id, vis, o)}</svg>`;
+}
+const OGGETTI = {};
+const pandina = (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w * .62}" viewBox="0 0 200 124"><ellipse cx="100" cy="112" rx="92" ry="9" fill="#000" opacity=".3"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M14 98 V66 Q16 56 30 54 L48 22 Q52 14 64 14 H138 Q150 14 156 24 L172 56 Q188 60 188 74 V98Z" fill="#7cc4c0"/><path d="M44 54 L58 28 H94 V54Z M102 54 V28 H138 L154 54Z" fill="#d9edf2"/><path d="M14 80 H188" stroke-width="3"/><circle cx="50" cy="98" r="17" fill="#23282e"/><circle cx="152" cy="98" r="17" fill="#23282e"/><circle cx="50" cy="98" r="7" fill="#c9ced2"/><circle cx="152" cy="98" r="7" fill="#c9ced2"/><path d="M174 64 h12 v10 h-12Z" fill="#fff0b8"/></g><path d="M104 62 h12" stroke="${INK}" stroke-width="4"/></svg>`;
+OGGETTI.pandina = `<svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${pandina(0, 50, 200)}<rect x="58" y="72" width="26" height="18" transform="rotate(-8 70 80)" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="71" y="85" text-anchor="middle" font-size="9" font-weight="800" transform="rotate(-8 70 80)" fill="#b53a2a" font-family="Arial,sans-serif">Multa</text></svg>`;
+const telefono = (x, y, attivo) => `<g class="${attivo ? "vibra" : ""} telefono"><rect x="${x}" y="${y}" width="14" height="24" rx="3" fill="#14181f" stroke="#f2d283" stroke-width="1.5"/><rect x="${x + 2}" y="${y + 3}" width="10" height="17" fill="#8fd6f2"/></g>`;
+const chiamata = (id, x, y, a, b) => `<g class="chiamata dissolve sparito"><path d="M${x} ${y + 10} q0 -10 10 -10 h118 q10 0 10 10 v48 q0 10 -10 10 h-84 l-14 18 l-2 -18 h-18 q-10 0 -10 -10Z" fill="#fffaf0" stroke="${INK}" stroke-width="2.4"/>${busto(id, x + 5, y + 8, 48)}<g font-family="Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="${x + 95}" y="${y + 21}" font-size="11" fill="#872518">${a}</text><text x="${x + 95}" y="${y + 38}" font-size="10.5" fill="${INK}">${b[0]}</text><text x="${x + 95}" y="${y + 52}" font-size="10.5" fill="${INK}">${b[1]}</text></g></g>`;
+
+const FINE_PRESIDE = [
+  { nome: "Preside Presciutto", regia: "Si rivolge a Flavio, a braccia conserte e strafottente.", testo: "«Allora, Flavio. Questa è una scuola con dei valori morali importanti, se vuoi fare a botte iscriviti altrove.»", sin: ["flavio", "contrariata"], des: ["presciutto"], parla: "des" }
+];
+const ATTO = {
+  n: 3, titolo: "Il Maresciallo in Ferie", sotto: "Venerdì 30 ottobre, ore 8. Presidenza del liceo", quando: "Venerdì 30 ottobre, ore 8",
+  luogo: "L'ufficio del preside",
+  intro: "Primo giorno di ferie per il maresciallo <strong>Massimo Mastroianni</strong>. Il preside <strong>Giulio Cesare Presciutto</strong>, «Prosciutto» per gli studenti, l'ha convocato: suo nipote <strong>Flavio</strong> ha fatto a botte. E il cellulare continua a vibrare.",
+  punti: [
+    { id: "preside", nome: "Il preside Presciutto", meta: "Ha qualcosa da dire su Flavio", x: 322, y: 124 },
+    { id: "telefono", nome: "Il telefono che vibra", meta: "È l'appuntato Alighieri", x: 184, y: 228 },
+    { id: "uscita", nome: "La Pandina di Patrizia", meta: "Addio ferie", x: 392, y: 150 }
+  ],
+  guida: r => ({ preside: "Il preside aspetta spiegazioni. Tocca il punto <strong>1</strong>.", telefono: "Alighieri insiste. Rispondi al telefono, punto <strong>2</strong>.", uscita: "L'Arma chiama. Esci e raggiungi l'auto, punto <strong>3</strong>." }[r]),
+  blocco: id => fatti.has("preside") || id === "preside" ? (id === "uscita" && !fatti.has("telefono") ? ["Prima il telefono", "Alighieri non è uno che si arrende. Rispondi, poi potrai uscire."] : null)
+    : id === "telefono" ? ["«Qui dentro il cellulare va spento»", "Il preside ti fulmina con lo sguardo. Meglio chiudere prima la faccenda di Flavio."] : ["Non si scappa", "Il preside non ha ancora finito. Anzi, non ha nemmeno cominciato."],
+  scena: modo => `<svg class="scena" viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L'ufficio del preside, con il crocefisso e la foto del calciatore alle spalle della scrivania">
+    <defs>
+      <linearGradient id="g3a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2cfa6"/><stop offset="1" stop-color="#b99a6c"/></linearGradient>
+      <linearGradient id="g3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86aecb"/><stop offset="1" stop-color="#f6dcb2"/></linearGradient>
+      <linearGradient id="g3c" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#fff3c9" stop-opacity=".62"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="440" height="300" fill="url(#g3a)"/><rect y="150" width="440" height="66" fill="#74482c"/><path d="M0 150 H440" stroke="#4c2c18" stroke-width="4"/><g stroke="#4c2c18" stroke-width="1.6" opacity=".7">${Array.from({ length: 12 }, (_, i) => `<path d="M${18 + i * 38} 154 V214"/>`).join("")}</g>
+    <path d="M0 214 H440 V300 H0Z" fill="#94683f"/><g stroke="#6c4727" stroke-width="1.5"><path d="M0 232 H440 M0 256 H440 M0 282 H440 M60 214 L20 300 M150 214 L132 300 M240 214 V300 M330 214 L352 300 M410 214 L440 284"/></g>
+    <g stroke="${INK}" stroke-width="2"><rect x="14" y="22" width="92" height="112" fill="url(#g3b)"/><path d="M14 112 h14 v-22 h16 v10 h10 q0 -22 14 -24 q14 2 14 24 h10 v-14 h14 V134 H14Z" fill="#b9714e"/><path d="M68 76 v-9" /></g><path d="M20 22 V134 M60 22 V134 M14 76 H106" stroke="#f3e6c8" stroke-width="4"/><rect x="12" y="20" width="96" height="116" fill="none" stroke="#5a3722" stroke-width="6"/><path d="M4 138 H116" stroke="#5a3722" stroke-width="7"/>
+    <g stroke="${INK}" stroke-width="1.6"><rect x="122" y="76" width="66" height="116" fill="#5a3722"/>${[82, 120, 158].map((y, r) => [0, 1, 2, 3, 4].map(i => `<rect x="${126 + i * 12}" y="${y}" width="11" height="30" fill="${["#8b2635", "#c99738", "#38597a", "#4f7a63", "#d8cdb4"][(i + r * 2) % 5]}"/><path d="M${129 + i * 12} ${y + 8} h5" stroke="#fff" stroke-width="2.4"/>`).join("")).join("")}</g>
+    <g stroke="${INK}" stroke-width="1.6"><path d="M264 8 h8 v12 h12 v7 h-12 v21 h-8 v-21 h-12 v-7 h12Z" fill="#6b4022"/>
+      <rect x="202" y="54" width="34" height="42" fill="#c99738"/><rect x="206" y="58" width="26" height="34" fill="#8f2b2b"/><path d="M208 92 q1 -14 11 -14 t11 14Z" fill="#fff"/><circle cx="219" cy="71" r="6.5" fill="#ecc3a0"/><path d="M213 68 q6 -8 12 0Z" fill="#fff"/>
+      <rect x="300" y="54" width="34" height="42" fill="#c99738"/><rect x="304" y="58" width="26" height="34" fill="#48667d"/><path d="M306 92 q1 -14 11 -14 t11 14Z" fill="#26303d"/><circle cx="317" cy="71" r="6.5" fill="#ecc3a0"/><path d="M311 70 q0 -8 6 -8 t6 8 q-6 -5 -12 0Z" fill="#c8ccd0"/>
+      <rect x="241" y="51" width="54" height="50" fill="#c99738"/><rect x="246" y="56" width="44" height="40" fill="#5c8b4f"/><path d="M254 76 L249 60 L254 58 L261 73 H275 L282 58 L287 60 L282 76 L279 96 H257Z" fill="#fff"/><path d="M261 73 V96 M268 73 V96 M275 73 V96" stroke-width="3.6"/><circle cx="268" cy="66" r="6.5" fill="#ecc3a0"/><path d="M262 65 q0 -8 6 -8 t6 8 q-6 -5 -12 0Z" fill="#3a281d"/><path d="M265 69 q3 3 6 0" fill="none"/></g>
+    <g stroke="${INK}" stroke-width="3"><rect x="350" y="42" width="84" height="184" fill="#a9cbd6"/><path d="M350 150 H434 V226 H350Z" fill="#9a9a94"/><path d="M350 106 h22 v-30 h26 v20 h36 V152 H350Z" fill="#c98a64"/></g>${pandina(352, 164, 82)}<rect x="350" y="42" width="84" height="184" fill="none" stroke="#5a3722" stroke-width="8"/><path d="M350 42 L334 34 V240 L350 226Z" fill="#84532f" stroke="${INK}" stroke-width="2"/><circle cx="339" cy="140" r="3" fill="#f2d283"/>
+    <path d="M106 30 L330 190 L250 300 L20 134Z" fill="url(#g3c)" opacity=".45"/>
+    <path d="M226 128 Q268 98 310 128 V204 H226Z" fill="#6b2a2a" stroke="${INK}" stroke-width="2"/>
+    <g class="respiro">${busto("presciutto", 230, 112, 78, "contrariata")}</g>
+    <path d="M196 196 H346 V268 H196Z" fill="#6b4022" stroke="${INK}" stroke-width="2"/><path d="M208 208 H262 V258 H208Z M280 208 H334 V258 H280Z" fill="#7d4e2c" stroke="#4c2c18" stroke-width="2"/><path d="M188 186 H354 V199 H188Z" fill="#a56d40" stroke="${INK}" stroke-width="2"/>
+    <g stroke="${INK}" stroke-width="1.6"><path d="M316 186 v-20 q0 -8 8 -8" fill="none" stroke="#c99738" stroke-width="3.4"/><path d="M314 164 q0 -13 15 -13 t15 13Z" fill="#2f6b43"/><path d="M308 186 h18" stroke-width="4"/><path d="M204 186 v-6 h34 v6Z" fill="#f7f0de"/><path d="M206 180 v-5 h30 v5Z" fill="#8b2635"/></g>
+    <g class="respiro b">${busto("flavio", 6, 164, 84, "contrariata")}</g><g class="respiro">${busto("mastroianni", 64, 138, 104)}</g>
+    <path d="M0 250 Q80 236 176 252 V300 H0Z" fill="#4d2e1b" stroke="${INK}" stroke-width="2"/><path d="M10 262 Q80 250 164 262" stroke="#8a5a36" stroke-width="3" fill="none"/>
+    ${telefono(139, 234, modo !== "fondo")}${modo === "stanza" ? chiamata("alighieri", 124, 104, "Alighieri", ["C'è un morto,", "maresciallo!"]) : ""}
+  </svg>`,
+  scene: {
+    preside: { luogo: "Ufficio di presidenza, ore 8", righe: [
+      { nome: "Preside Presciutto", regia: "Senza voltarsi alza il braccio e punta l'indice alle proprie spalle.", testo: "«Guardi, se Flavio non lo espello è solo per questo.»", sin: ["mastroianni"], des: ["presciutto"], parla: "des" },
+      { nome: "Flavio", regia: "Scatta in piedi.", testo: "«Quel pallone gonfiato!»", sin: ["flavio", "grida"], des: ["presciutto"], parla: "sin" },
+      { nome: "Preside Presciutto", regia: "Le vene del collo si ingrossano: alla parete c'è il crocefisso.", testo: "«Blasfemia! Bestemmia! Tu...»", sin: ["flavio", "contrariata"], des: ["presciutto", "paonazzo"], parla: "des" },
+      { nome: "Maresciallo Mastroianni", testo: "«Signor preside, Flavio non intendeva offendere il Signore Gesù. Vede, il suo dito non indicava il crocefisso, ma la foto sotto. E Flavio è della Roma.»", sin: ["mastroianni", "preoccupata"], des: ["presciutto"], parla: "sin" },
+      { nome: "Preside Presciutto", regia: "Tra il papa e il presidente della Repubblica c'è il suo eroe: Alex Del Piero, che esulta dopo un gol alla Roma.", testo: "«Come osi insultare...»", sin: ["mastroianni", "preoccupata"], des: ["presciutto", "pallido"], parla: "des" },
+      { nome: "Maresciallo Mastroianni", regia: "Altro che blasfemia: è molto peggio. Come ne esci?", testo: "Qui ci vuole diplomazia.", tempo: 20, sin: ["mastroianni", "preoccupata"], des: ["presciutto", "pallido"], parla: "sin", scelte: [
+        { testo: "Allargare le braccia: «Che ci posso fare, signor preside…»", righe: [
+          { nome: "Maresciallo Mastroianni", regia: "Allarga le braccia e scuote la testa.", testo: "«Preferivo un nipote ladro a un nipote romanista. Proprio a me doveva capitare, che sono juventino nel sangue.»", sin: ["mastroianni", "preoccupata"], des: ["presciutto"], parla: "sin" },
+          { nome: "Preside Presciutto", regia: "È abbonato a «Cuore bianconero»: si rimette seduto, conquistato.", testo: "«Certo, è una vera disgrazia. Adesso pure il papa americano tifa Roma, cose da pazzi.»", sin: ["mastroianni", "ironica"], des: ["presciutto", "sorriso"], parla: "des" } ] },
+        { testo: "Fare il severo: mettere Flavio sull'attenti", righe: [
+          { nome: "Maresciallo Mastroianni", regia: "Petto in fuori, voce da caserma.", testo: "«Flavio, in piedi! In questa stanza si rispettano le istituzioni. Tutte. Anche quelle con il numero dieci.»", sin: ["mastroianni", "contrariata"], des: ["presciutto"], parla: "sin" },
+          { nome: "Preside Presciutto", regia: "Si compiace di tanta disciplina.", testo: "«Finalmente un po' d'ordine! Per stavolta passi. Certo che lei, vestito così, tutto sembra tranne un carabiniere.»", sin: ["mastroianni", "ironica"], des: ["presciutto", "sorriso"], parla: "des" } ] },
+        { testo: "Buttarla sui salumi", righe: [
+          { nome: "Maresciallo Mastroianni", testo: "«Signor preside, sul calcio non ci metteremo mai d'accordo. Sui salumi del Lazio, invece, qui dentro siamo tra intenditori.»", sin: ["mastroianni", "ironica"], des: ["presciutto"], parla: "sin" },
+          { nome: "Preside Presciutto", regia: "Strabuzza gli occhi: conosce benissimo il suo soprannome. Poi sospira.", testo: "«Lei ha un bel coraggio, maresciallo. Va bene, per questa volta lasciamo perdere.»", sin: ["mastroianni", "sorriso"], des: ["presciutto", "ironica"], parla: "des" } ] }
+      ] },
+      ...FINE_PRESIDE,
+      { nome: "Flavio", luogo: "Corridoio del liceo", regia: "Una volta fuori, gli rivolge un sorrisetto di scherno.", testo: "«Bravo! Vi insegnano bene a raccontare fregnacce a voi carabinieri!»", sin: ["mastroianni", "preoccupata"], des: ["flavio", "ironica"], parla: "des" }
+    ] },
+    telefono: { altrove: 1, luogo: "Fuori dal liceo, ore 8:10", righe: [
+      { nome: "Maresciallo Mastroianni", testo: "«Alighieri, lo sai che io sarei in ferie...»", sin: ["mastroianni", "contrariata"], des: ["alighieri"], parla: "sin" },
+      { nome: "Appuntato Alighieri", regia: "Toscano, polemico, lingua sciolta.", testo: "«È che c'è un morto, maresciallo. Forse ammazzato. Zona nostra, sfiga.»", sin: ["mastroianni"], des: ["alighieri", "ironica"], parla: "des" },
+      { nome: "Maresciallo Mastroianni", testo: "Barbiere, bar di Nando, tressette: il programma era questo.", tempo: 15, sin: ["mastroianni", "preoccupata"], des: ["alighieri"], parla: "sin", scelte: [
+        { testo: "«Ammazzato come, Alighieri?»", righe: [
+          { nome: "Appuntato Alighieri", testo: "«Come s'ammazzano i fantasmi?»", sin: ["mastroianni", "preoccupata"], des: ["alighieri", "ironica"], parla: "des" } ] },
+        { testo: "Difendere le ferie fino all'ultimo", righe: [
+          { nome: "Maresciallo Mastroianni", testo: "«Ho tre giorni di ferie arretrate, Alighieri. Arretrate e meritate.»", sin: ["mastroianni", "contrariata"], des: ["alighieri"], parla: "sin" },
+          { testo: "Dall'altra parte, silenzio. Ferie o non ferie, l'Arma chiama e si risponde. Sempre.", sin: ["mastroianni", "preoccupata"], des: ["alighieri", "ironica"], parla: "sin" } ] }
+      ] },
+      { nome: "Maresciallo Mastroianni", testo: "«Va bene, vengo subito.»", sin: ["mastroianni"], des: ["alighieri"], parla: "sin" },
+      { nome: "Appuntato Alighieri", testo: "«Faccia pure con comodo. Tanto il morto se n'è andato.»", sin: ["mastroianni", "preoccupata"], des: ["alighieri", "ironica"], parla: "des" },
+      { nome: "Maresciallo Mastroianni", regia: "Il posto è il Circolo Colonna. Brutto affare.", testo: "«E chi sarebbe il morto presunto?»", sin: ["mastroianni"], des: ["alighieri"], parla: "sin" },
+      { nome: "Appuntato Alighieri", testo: "«Il presidente. Un certo Franco Urbino.»", sin: ["mastroianni", "preoccupata"], des: ["alighieri"], parla: "des" }
+    ] },
+    uscita: { altrove: 1, luogo: "Il bar di Nando", righe: [
+      { nome: "Nando, il barista", regia: "Posa il solito caffè ristretto e indica il maglione a collo alto.", testo: "«Ti hanno cacciato dall'Arma, finalmente!»", sin: ["mastroianni"], des: ["nando", "sorriso"], parla: "des" },
+      { nome: "Maresciallo Mastroianni", testo: "«Sono in ferie. Anzi, sarei in ferie.»", sin: ["mastroianni", "ironica"], des: ["nando"], parla: "sin" },
+      { luogo: "Nella Pandina di Patrizia", testo: "Pizza bianca e mortazza nel sacchetto, multa sul parabrezza. Mastroianni entra a stento nella Pandina elettrica della sorella, spinge il pedale e non si sente nulla. Direzione Circolo Colonna.", sin: ["mastroianni", "preoccupata"], des: ["pandina"], parla: "des" }
+    ] }
+  },
+  finale: { titolo: "Ferie finite", gancio: "Mentre Mastroianni si infila nel traffico, dall'altra parte di Roma squilla un altro telefono. È quello della <strong>capitana Viola Ballarin</strong>.",
+    punti: ["Mastroianni sa leggere le persone, e ammansirle", "Il «morto che se n'è andato» è Franco Urbino", "Alighieri ha già avvisato il Nucleo operativo"] },
+  quandoAggiorna() { document.querySelectorAll("#s-stanza .chiamata").forEach(c => c.classList.toggle("sparito", prossimo() !== "telefono")); }
+};
+/* Motore comune: ogni atto definisce l'oggetto ATTO (vedi atto1.js ... atto4.js). */
+const LIBRO = "http://www.marsilioeditori.it/libri/scheda-libro/2979502/mistero-al-circolo-colonna";
+const $ = id => document.getElementById(id);
+
+/* Avanzamento salvato sul dispositivo; se la memoria non è disponibile si gioca lo stesso. */
+const Memoria = {
+  leggi() { try { return JSON.parse(localStorage.getItem("circolo-colonna")) || {}; } catch (e) { return {}; } },
+  scrivi(o) { try { localStorage.setItem("circolo-colonna", JSON.stringify(o)); } catch (e) {} }
+};
+const IDS = ATTO.punti.map(p => p.id);
+const fatti = new Set(((Memoria.leggi().atti || {})[ATTO.n] || []).filter(x => IDS.includes(x)));
+function salva(finito) {
+  const m = Memoria.leggi();
+  m.atti = m.atti || {}; m.atti[ATTO.n] = [...fatti];
+  if (finito) m.finiti = [...new Set([...(m.finiti || []), ATTO.n])];
+  Memoria.scrivi(m);
+}
+const completo = () => fatti.size === IDS.length;
+const prossimo = () => IDS.find(i => !fatti.has(i));
+
+/* Ogni copia della scena usa identificativi propri, altrimenti gli sfumati spariscono */
+const scenaUnica = modo => ATTO.scena(modo).replace(/\b(g\d[a-e])\b/g, "$1-" + modo);
+
+function costruisci() {
+  document.title = `Atto ${ATTO.n}: ${ATTO.titolo} – Mistero al Circolo Colonna`;
+  const prec = ATTO.n - 1, succ = ATTO.n + 1;
+  $("telaio").innerHTML = `
+  <header class="testata">
+    <button class="nav" id="indietro">‹ Indietro</button>
+    <div class="titolo">Atto ${ATTO.n} di 4<small>${ATTO.quando}</small></div>
+    <a class="nav" href="index.html">☰ Menu</a>
+  </header>
+  <div class="avanzamento"><div id="barra"></div></div>
+
+  <section class="schermata" id="s-copertina">
+    <div class="palco">${scenaUnica("eroe")}</div>
+    <div><h1 class="serif">${ATTO.titolo}</h1><div class="sotto">${ATTO.sotto}</div></div>
+    <p>${ATTO.intro}</p>
+    <div class="spinta">
+      <button class="btn btn-1" id="inizia"></button>
+      <p class="nota centro">Dal romanzo di Fabrizio e Roberto Costantini, Marsilio Editori</p>
     </div>
+  </section>
 
-    <!-- LIVELLO 1: STANZA VIVA -->
-    <main class="main-body">
-      <div class="stage-wrap" id="roomStage">
-        <svg class="stage-svg" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ufficio del preside Presciutto con crocefisso, foto di Alex Del Piero tra Papa e Presidente della Repubblica, smartphone di Mastroianni e uscita verso la Pandina elettrica">
-          <defs>
-            <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#4e392e" />
-              <stop offset="55%" stop-color="#3a281f" />
-              <stop offset="100%" stop-color="#241813" />
-            </linearGradient>
-            <linearGradient id="morningRay" x1="0" y1="0" x2="1" y2="0.85">
-              <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.34" />
-              <stop offset="65%" stop-color="#f2d283" stop-opacity="0.10" />
-              <stop offset="100%" stop-color="#f2d283" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2e1e17" />
-              <stop offset="100%" stop-color="#170e0a" />
-            </linearGradient>
-            <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8c5840" />
-              <stop offset="100%" stop-color="#5b3625" />
-            </linearGradient>
-            <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7fa3c4" />
-              <stop offset="100%" stop-color="#f6dec0" />
-            </linearGradient>
-          </defs>
+  <section class="schermata" id="s-stanza">
+    <div><h2 class="serif">${ATTO.luogo}</h2><p class="nota" id="guida" aria-live="polite"></p></div>
+    <div class="palco">${scenaUnica("stanza")}${ATTO.punti.map(p => `<button class="punto" id="p-${p.id}" aria-label="${p.nome}"><span></span><b></b></button>`).join("")}</div>
+    <div class="elenco">${ATTO.punti.map(p => `<button class="scheda" id="c-${p.id}"><i></i><div><strong>${p.nome}</strong><small>${p.meta}</small></div><em></em></button>`).join("")}</div>
+    <div class="spinta"><button class="btn btn-2" id="prosegui">${ATTO.quiz ? "Vai alla domanda finale" : "Concludi l'atto"} ›</button></div>
+  </section>
 
-          <!-- Parete e boiserie -->
-          <rect width="440" height="240" fill="url(#wallGrad)" />
-          <rect x="0" y="138" width="440" height="40" fill="#2d1e18" opacity="0.72" />
-          <line x1="0" y1="138" x2="440" y2="138" stroke="#c9973e" stroke-width="1.2" opacity="0.55" />
+  ${ATTO.quiz ? `<section class="schermata" id="s-quiz">
+    <h2 class="serif">${ATTO.quiz.domanda}</h2>
+    <div class="scelte">${ATTO.quiz.opzioni.map((o, i) => `<button class="scelta" data-i="${i}">${o.testo}</button>`).join("")}</div>
+    <div class="pensiero" id="esito" aria-live="polite" hidden></div>
+    <div class="spinta"><button class="btn btn-1" id="alFinale" hidden>Scopri come continua ›</button></div>
+  </section>` : ""}
 
-          <!-- Pavimento -->
-          <rect x="0" y="176" width="440" height="64" fill="url(#floorGrad)" />
-          <line x1="0" y1="176" x2="440" y2="176" stroke="#c9973e" stroke-width="2" />
+  <section class="schermata" id="s-finale">
+    <h2 class="serif">${ATTO.finale.titolo}</h2>
+    <div class="gancio">${ATTO.finale.gancio}</div>
+    <div class="riquadro"><strong>Che cosa hai scoperto</strong><ul>${ATTO.finale.punti.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="spinta">
+      ${succ <= 4 ? `<a class="btn btn-1" href="atto${succ}.html">Vai all'Atto ${succ} ›</a>` : ""}
+      <a class="libro" href="${LIBRO}" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="Copertina del romanzo" /><div><strong>Mistero al Circolo Colonna</strong><small>Fabrizio e Roberto Costantini, Marsilio. In libreria e in ebook.</small><u>Scopri il romanzo</u></div></a>
+      <div class="riga"><button class="btn btn-vuoto" id="rigioca">↺ Rigioca</button><a class="btn btn-vuoto" href="index.html">☰ Tutti gli atti</a></div>
+    </div>
+  </section>
 
-          <!-- Finestra mattino romano con cupole e nuvole -->
-          <g>
-            <rect x="12" y="18" width="90" height="106" rx="4" fill="#9bbad6" stroke="#c9973e" stroke-width="3" />
-            <rect x="14" y="20" width="86" height="102" fill="url(#skyWin)" />
-            <circle cx="80" cy="40" r="11" fill="#fff6d6" opacity="0.9" />
-            <ellipse cx="38" cy="42" rx="14" ry="5" fill="#fffdf8" opacity="0.75" />
-            <ellipse cx="52" cy="40" rx="11" ry="4" fill="#fffdf8" opacity="0.65" />
-            <path d="M14 102 L34 86 L56 94 L76 80 L100 94 L100 122 L14 122 Z" fill="#8b5a48" opacity="0.78" />
-            <path d="M40 88 C40 74, 54 74, 54 88 Z" fill="#6e4738" opacity="0.88" />
-            <line x1="47" y1="70" x2="47" y2="75" stroke="#6e4738" stroke-width="1.5" />
-            <line x1="57" y1="18" x2="57" y2="124" stroke="#c9973e" stroke-width="2" />
-            <line x1="12" y1="72" x2="102" y2="72" stroke="#c9973e" stroke-width="2" />
-            <rect x="8" y="124" width="98" height="6" rx="2" fill="#6e4432" stroke="#c9973e" stroke-width="1.2" />
-          </g>
-
-          <!-- Fascio di luce radente del primo mattino -->
-          <polygon points="102,22 340,122 340,192 102,124" fill="url(#morningRay)" />
-
-          <!-- Libreria con faldoni d'archivio -->
-          <g>
-            <rect x="110" y="96" width="44" height="42" rx="2" fill="#2a1b14" stroke="#c9973e" stroke-width="1.2" />
-            <line x1="110" y1="117" x2="154" y2="117" stroke="#c9973e" stroke-width="1.2" />
-            <rect x="114" y="101" width="7" height="14" rx="1" fill="#8b2635" />
-            <rect x="123" y="101" width="7" height="14" rx="1" fill="#c9973e" />
-            <rect x="132" y="101" width="7" height="14" rx="1" fill="#3b556e" />
-            <rect x="141" y="101" width="7" height="14" rx="1" fill="#5c7c6f" />
-            <rect x="114" y="120" width="8" height="15" rx="1" fill="#c9973e" />
-            <rect x="124" y="120" width="9" height="15" rx="1" fill="#8b2635" />
-            <rect x="135" y="120" width="8" height="15" rx="1" fill="#3b556e" />
-          </g>
-
-          <!-- PARETE DIETRO PRESCIUTTO: CROCEFISSO IN ALTO + FOTO DEL PIERO TRA PAPA E PRESIDENTE -->
-          <g>
-            <rect x="206" y="14" width="6" height="32" rx="1" fill="#6e4432" stroke="#c9973e" stroke-width="1" />
-            <rect x="197" y="21" width="24" height="6" rx="1" fill="#6e4432" stroke="#c9973e" stroke-width="1" />
-            <circle cx="209" cy="24" r="2.2" fill="#f2d283" />
-
-            <!-- Ritratto del Papa -->
-            <rect x="159" y="54" width="24" height="30" rx="2" fill="#1e293b" stroke="#c9973e" stroke-width="1.5" />
-            <rect x="162" y="57" width="18" height="24" fill="#f5f0e6" />
-            <circle cx="171" cy="66" r="4" fill="#e8c7a3" />
-            <path d="M164 81 C164 73, 178 73, 178 81 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6" />
-            <path d="M167 62 Q171 59 175 62" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.6" />
-
-            <!-- FOTO DI ALEX DEL PIERO -->
-            <rect x="187" y="51" width="44" height="36" rx="2" fill="#111827" stroke="#c9973e" stroke-width="2.2" />
-            <rect x="190" y="54" width="38" height="30" fill="#e8e4da" />
-            <rect x="198" y="64" width="5" height="16" fill="#111" />
-            <rect x="206" y="64" width="5" height="16" fill="#111" />
-            <rect x="214" y="64" width="5" height="16" fill="#111" />
-            <circle cx="209" cy="60" r="3.5" fill="#e6c29c" />
-            <line x1="198" y1="67" x2="192" y2="59" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
-            <line x1="219" y1="67" x2="225" y2="59" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
-            <rect x="190" y="77" width="38" height="7" fill="#111827" />
-            <text x="209" y="83" text-anchor="middle" font-size="4.8" font-weight="900" fill="#f2d283">DEL PIERO 10</text>
-
-            <!-- Ritratto del Presidente della Repubblica -->
-            <rect x="235" y="54" width="24" height="30" rx="2" fill="#1e293b" stroke="#c9973e" stroke-width="1.5" />
-            <rect x="238" y="57" width="18" height="24" fill="#d9e2ec" />
-            <circle cx="247" cy="66" r="4" fill="#e8c7a3" />
-            <path d="M240 81 C240 73, 254 73, 254 81 Z" fill="#1e293b" />
-            <path d="M244 63 Q247 60 250 63" fill="#94a3b8" />
-          </g>
-
-          <!-- Gagliardetto bianconero -->
-          <g>
-            <line x1="274" y1="22" x2="302" y2="22" stroke="#c9973e" stroke-width="2.5" />
-            <polygon points="276,24 300,24 288,70" fill="#111" stroke="#c9973e" stroke-width="1.4" />
-            <line x1="284" y1="24" x2="284" y2="58" stroke="#fffdf8" stroke-width="4" />
-            <line x1="292" y1="24" x2="292" y2="58" stroke="#fffdf8" stroke-width="4" />
-          </g>
-
-          <!-- Porta verso la Pandina elettrica di Patrizia -->
-          <g>
-            <rect x="350" y="24" width="76" height="152" rx="2" fill="#5a392b" stroke="#c9973e" stroke-width="2.4" />
-            <rect x="360" y="36" width="56" height="58" fill="#43291e" stroke="#c9973e" stroke-width="1.2" />
-            <circle cx="362" cy="106" r="4" fill="#f2d283" />
-            <rect x="364" y="114" width="48" height="20" rx="4" fill="#9bbad6" stroke="#1e293b" stroke-width="1.4" />
-            <text x="388" y="127" text-anchor="middle" font-size="6" font-weight="900" fill="#1e293b">PANDINA EV</text>
-          </g>
-
-          <!-- PRESIDE PRESCIUTTO ("PROSCIUTTO") -->
-          <g id="presciuttoGroup" class="puppet-idle">
-            <ellipse cx="209" cy="158" rx="24" ry="5" fill="#0f0906" opacity="0.38" />
-            <path d="M185 162 Q209 128 233 162 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
-            <polygon points="207,138 211,138 212,158 206,158" fill="#8b2635" />
-            <circle id="presciuttoFace" cx="209" cy="120" r="12.5" fill="#e8c7a3" />
-            <path d="M197 116 C197 104, 221 104, 221 116" fill="#6f7a7d" />
-            <rect x="199.5" y="118" width="7.5" height="5" rx="1" fill="none" stroke="#1e293b" stroke-width="1.2" />
-            <rect x="211" y="118" width="7.5" height="5" rx="1" fill="none" stroke="#1e293b" stroke-width="1.2" />
-            <path id="presciuttoMouth" d="M204 128 Q209 126 214 128" stroke="#6f4a36" stroke-width="1.8" fill="none" stroke-linecap="round" />
-          </g>
-
-          <!-- MASTROIANNI & FLAVIO -->
-          <g class="puppet-idle d1">
-            <ellipse cx="86" cy="180" rx="40" ry="6" fill="#0f0906" opacity="0.45" />
-            <circle cx="68" cy="138" r="11.5" fill="#e6c29c" />
-            <path d="M62 143 Q68 140 74 143" stroke="#3b2b24" stroke-width="2.2" fill="none" />
-            <path d="M50 178 Q68 149 86 178 Z" fill="#8b2635" />
-            <rect x="62" y="149" width="12" height="6" rx="2" fill="#1e293b" />
-            <circle cx="108" cy="142" r="9.5" fill="#efd0b0" />
-            <path d="M99 138 C99 128, 117 128, 117 138" fill="#4e3829" />
-            <path d="M95 178 Q108 154 121 178 Z" fill="#3b556e" />
-          </g>
-
-          <!-- Scrivania in legno con lampada ad alone caldo -->
-          <rect x="132" y="158" width="184" height="14" rx="3" fill="url(#deskTopGrad)" stroke="#c9973e" stroke-width="1.5" />
-          <rect x="142" y="172" width="164" height="52" fill="#46291c" />
-          <g>
-            <ellipse cx="164" cy="159" rx="24" ry="5" fill="#fff3c4" opacity="0.35" />
-            <rect x="150" y="154" width="16" height="4" rx="2" fill="#c9973e" />
-            <line x1="158" y1="154" x2="156" y2="138" stroke="#c9973e" stroke-width="2.2" />
-            <path d="M148 138 L164 138 L160 130 L152 130 Z" fill="#1b4d3e" stroke="#c9973e" stroke-width="1.2" />
-          </g>
-
-          <!-- Smartphone vibrante sulla scrivania -->
-          <g class="phone-buzz">
-            <rect x="270" y="152" width="18" height="11" rx="2" fill="#1e293b" stroke="#f2d283" stroke-width="1.3" />
-            <rect x="273" y="154" width="12" height="7" rx="1" fill="#7dd3fc" />
-          </g>
-
-          <!-- FUMETTO COMIC ANIMATO: APPUNTATO ALIGHIERI IN DIVISA -->
-          <g id="callerBubbleGroup">
-            <path d="M273 147 Q279 142 285 147" stroke="#f2d283" stroke-width="1.6" fill="none" stroke-linecap="round" />
-            <path d="M236 86 Q236 78 244 78 L322 78 Q330 78 330 86 L330 128 Q330 136 322 136 L286 136 L279 148 L274 136 L244 136 Q236 136 236 128 Z" fill="#fffdf8" stroke="#1e293b" stroke-width="2.2" />
-            <circle cx="258" cy="103" r="9.5" fill="#e8c7a3" />
-            <path d="M247 98 L269 98 L267 91 L249 91 Z" fill="#1e293b" />
-            <rect x="247" y="97" width="22" height="2.5" fill="#8b2635" />
-            <path d="M258 91 L260 96 L258 97 L256 96 Z" fill="#c9973e" />
-            <path d="M245 128 C246 116, 251 113, 258 113 C265 113, 270 116, 271 128 Z" fill="#111827" />
-            <line x1="258" y1="113" x2="258" y2="128" stroke="#8b2635" stroke-width="2" />
-            <circle cx="255" cy="103" r="1.4" fill="#1e293b" />
-            <circle cx="261" cy="103" r="1.4" fill="#1e293b" />
-            <ellipse cx="258" cy="108" rx="2.2" ry="1.8" fill="#8b2635" />
-            <text x="300" y="96" text-anchor="middle" font-size="7.2" font-weight="900" fill="#8b2635">ALIGHIERI</text>
-            <text x="300" y="107" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e293b">C'è un morto</text>
-            <text x="300" y="116" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e293b">al Circolo...</text>
-            <text x="300" y="125" text-anchor="middle" font-size="6.4" font-weight="800" fill="#8b2635">ma è sparito!</text>
-          </g>
-        </svg>
-
-        <!-- HOTSPOT INTERATTIVI -->
-        <button class="hotspot-btn recommended" id="hs-1" style="left: 47%; top: 56%;" aria-label="1: Presciutto e Flavio">
-          <span class="hs-top-slot" id="slot-1"><span class="hs-pill">VAI QUI</span></span>
-          <span class="hs-dot" id="dot-1">1</span>
-        </button>
-
-        <button class="hotspot-btn locked" id="hs-2" style="left: 64%; top: 68%;" aria-label="2: Smartphone di Mastroianni">
-          <span class="hs-top-slot" id="slot-2"></span>
-          <span class="hs-dot" id="dot-2">2</span>
-        </button>
-
-        <button class="hotspot-btn locked" id="hs-3" style="left: 88%; top: 54%;" aria-label="3: Uscita e Pandina EV">
-          <span class="hs-top-slot" id="slot-3"></span>
-          <span class="hs-dot" id="dot-3">3</span>
-        </button>
-      </div>
-
-      <!-- SELETTORI RAPIDI HOTSPOT -->
-      <div class="hotspot-bar">
-        <button class="hs-chip recommended" id="chip-1">
-          <span class="hs-chip-title">1. Presidenza</span>
-          <span class="hs-chip-sub" id="sub-1">Attivo</span>
-        </button>
-        <button class="hs-chip locked" id="chip-2">
-          <span class="hs-chip-title">2. Smartphone</span>
-          <span class="hs-chip-sub" id="sub-2">In attesa</span>
-        </button>
-        <button class="hs-chip locked" id="chip-3">
-          <span class="hs-chip-title">3. Pandina EV</span>
-          <span class="hs-chip-sub" id="sub-3">In attesa</span>
-        </button>
-      </div>
-
-      <!-- NOTE / INTRODUZIONE NELLA STANZA VIVA -->
-      <section class="room-note-card" aria-live="polite">
-        <span class="room-note-tag" id="roomTag">Atto 3 · Intro</span>
-        <div class="room-note-text" id="roomText">
-          Il maresciallo <strong>Massimo Mastroianni</strong> è in ferie ma è stato convocato dal preside
-          <strong>Giulio Cesare Presciutto</strong> («Prosciutto») per una rissa del nipote <strong>Flavio</strong>.
-          Tocca l'hotspot <strong>1</strong> per aprire il confronto a bivi rapidi!
-        </div>
-        <div id="finalHookBox" class="final-hook" style="display:none;">
-          Mentre Mastroianni si mette in moto in silenzio elettrico, dall'altra parte di Roma entra in scena la
-          <strong>Capitana Viola Ballarin</strong>...
-          <a class="btn btn-primary" href="atto4.html" style="display:flex; margin-top:10px; text-decoration:none;">Vai all'Atto 4 →</a>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
-          <span class="vn-step" id="stepIndicator">Step 0/3</span>
-          <button class="btn btn-primary" id="btnRoomAction">Inizia scena 1 →</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- BARRA INFERIORE -->
-    <footer class="bottom-bar">
-      <span class="bottom-note">Da <em>Mistero al Circolo Colonna</em></span>
-      <button class="btn btn-ghost" id="btnReplay">↺ Rigioca Atto 3</button>
-    </footer>
-
-    <!-- LIVELLO 2: OVERLAY VISUAL NOVEL (STILE ATTI 1 E 2) -->
-    <div class="vn-overlay" id="vnOverlay" role="dialog" aria-modal="true" aria-label="Scena dialogata">
-      <div class="vn-topbar">
-        <span id="vnSceneLabel">Ufficio di Presidenza</span>
-        <button class="vn-close" id="vnClose" aria-label="Torna alla stanza">← Stanza</button>
-      </div>
-
-      <div class="vn-stage">
-        <div class="portrait-slot empty" id="portraitLeft"></div>
-        <div class="portrait-slot empty" id="portraitRight"></div>
-      </div>
-
-      <div class="vn-box-wrap">
-        <div class="vn-dialogue-box">
-          <span class="vn-speaker-tag" id="speakerTag">Maresciallo</span>
-          <div class="dialogue-stage-note" id="stageNote"></div>
-          <div class="vn-text" id="dialogueText"></div>
-          <div id="choicesContainer" class="choices-list" style="display:none;"></div>
-          <div id="feedbackBanner" class="feedback-banner" style="display:none;"></div>
-          <div class="vn-controls">
-            <span class="vn-step" id="vnStep">1/5</span>
-            <button class="vn-next-btn" id="btnNext">Avanti ▸</button>
-          </div>
-        </div>
-      </div>
+  <div class="dialogo" id="dialogo" role="dialog" aria-modal="true" aria-label="Dialogo">
+    <div class="fondo" id="fondo"></div><div class="luogo" id="dLuogo"></div>
+    <div class="ritratti"><div id="dSin"></div><div id="dDes"></div></div>
+    <div class="fumetto" id="fumetto">
+      <span class="nome" id="dNome"></span><div class="regia" id="dRegia"></div><div class="battuta" id="dTesto" aria-live="polite"></div>
+      <div class="tempo" id="dTempo" hidden><span>Decidi al volo</span><div><div></div></div></div>
+      <div class="scelte" id="dScelte"></div><div class="pensiero" id="dPensiero" aria-live="polite" hidden></div>
+      <div class="comandi"><button class="ind" id="dInd">‹ Indietro</button><span id="dPasso"></span><button class="ava" id="dAva"></button></div>
     </div>
   </div>
+  <div class="avviso" id="avviso" role="dialog" aria-modal="true"><div><h2 class="serif" id="aTitolo"></h2><p id="aTesto"></p><button class="btn btn-2" id="aChiudi">Ho capito</button></div></div>`;
+  $("fondo").innerHTML = scenaUnica("fondo");
+}
 
-  <script>
-    /* Stato di avanzamento */
-    const completed = new Set();
-    let currentHotspot = null;
-    let lineIndex = 0;
-    let activeSequence = [];
-    let bandersnatchTimer = null;
+/* --- Schermate e navigazione --- */
+let schermata = "copertina";
+function mostra(s) {
+  schermata = s;
+  document.querySelectorAll(".schermata").forEach(x => x.classList.toggle("attiva", x.id === "s-" + s));
+  $("s-" + s).scrollTop = 0;
+  $("inizia").textContent = completo() ? "Rivedi le scene ›" : fatti.size ? "Riprendi l'indagine ›" : "Inizia l'indagine ›";
+  if (s === "finale") salva(true);
+  aggiorna();
+}
+function indietro() {
+  if ($("avviso").classList.contains("aperto")) return chiudiAvviso();
+  if ($("dialogo").classList.contains("aperto")) return battutaPrecedente();
+  if (schermata === "finale") return mostra(ATTO.quiz ? "quiz" : "stanza");
+  if (schermata === "quiz") return mostra("stanza");
+  if (schermata === "stanza") return mostra("copertina");
+  location.href = ATTO.n > 1 ? `atto${ATTO.n - 1}.html` : "index.html";
+}
+function concludi() { mostra(ATTO.quiz ? "quiz" : "finale"); }
 
-    function clearBandersnatchTimer() {
-      if (bandersnatchTimer) {
-        clearInterval(bandersnatchTimer);
-        bandersnatchTimer = null;
-      }
+function aggiorna() {
+  const rec = ATTO.attivo ? ATTO.attivo() : prossimo();
+  ATTO.punti.forEach((p, i) => {
+    const f = fatti.has(p.id), ora = p.id === rec && (!f || ATTO.attivo), chiuso = !f && !ora && !ATTO.attivo;
+    [$("p-" + p.id), $("c-" + p.id)].forEach(e => { e.classList.toggle("fatto", f); e.classList.toggle("adesso", ora && !f); e.classList.toggle("chiuso", chiuso); });
+    const pos = ATTO.posizione ? ATTO.posizione(p) : p;
+    Object.assign($("p-" + p.id).style, { left: pos.x / 4.4 + "%", top: pos.y / 3 + "%", opacity: pos.via ? 0 : 1, pointerEvents: pos.via ? "none" : "auto" });
+    $("p-" + p.id).tabIndex = pos.via ? -1 : 0;
+    $("p-" + p.id).querySelector("b").textContent = $("c-" + p.id).querySelector("i").textContent = f ? "✓" : i + 1;
+    $("p-" + p.id).querySelector("span").textContent = f && !(ATTO.attivo && ora) ? "" : ora ? (ATTO.etichetta || "Vai qui") : ATTO.attivo ? "…" : "";
+    $("c-" + p.id).querySelector("em").textContent = f ? "Fatto" : ora ? (ATTO.etichetta || "Vai qui") : ATTO.attivo ? "Origlia" : "Più tardi";
+  });
+  $("barra").style.width = fatti.size / IDS.length * 100 + "%";
+  $("guida").innerHTML = completo() ? "Hai scoperto tutto. Puoi rivedere le scene o proseguire." : ATTO.guida(rec);
+  $("prosegui").hidden = !completo();
+  if (ATTO.quandoAggiorna) ATTO.quandoAggiorna();
+}
+function apriAvviso(t, x) { $("aTitolo").textContent = t; $("aTesto").textContent = x; $("avviso").classList.add("aperto"); $("aChiudi").focus(); }
+function chiudiAvviso() { $("avviso").classList.remove("aperto"); }
+
+function tocca(id) {
+  if (!fatti.has(id)) { const a = ATTO.blocco(id); if (a) return apriAvviso(...a); }
+  if (ATTO.primaDi) ATTO.primaDi(id);
+  apriDialogo(id);
+}
+
+/* --- Dialoghi: la cronologia permette di tornare indietro anche dopo un bivio --- */
+let scenaId, righe, passo, storia, orologio;
+function apriDialogo(id) {
+  scenaId = id; righe = ATTO.scene[id].righe; passo = 0; storia = [];
+  $("dialogo").classList.add("aperto"); disegnaBattuta(); $("dAva").focus({ preventScroll: true });
+}
+function chiudiDialogo() { clearInterval(orologio); $("dialogo").classList.remove("aperto"); aggiorna(); }
+function vai(nuove, p) { storia.push([righe, passo]); righe = nuove; passo = p; disegnaBattuta(); }
+function battutaPrecedente() { if (!storia.length) return chiudiDialogo(); [righe, passo] = storia.pop(); disegnaBattuta(); }
+function battutaSuccessiva() {
+  if (passo < righe.length - 1) return vai(righe, passo + 1);
+  const eraCompleto = completo();
+  fatti.add(scenaId); salva(); chiudiDialogo();
+  if (completo() && !eraCompleto) setTimeout(concludi, 350);
+}
+function scegli(o, bottone) {
+  clearInterval(orologio); $("dTempo").hidden = true;
+  if (o.pensiero) { bottone.classList.add("no"); $("dPensiero").hidden = false; $("dPensiero").textContent = o.pensiero; $("fumetto").scrollTop = 9999; return; }
+  vai([...righe.slice(0, passo + 1), ...o.righe, ...righe.slice(passo + 1)], passo + 1);
+}
+function volto(el, x, parla) {
+  const [id, vis] = x || [];
+  el.innerHTML = id ? ritratto(id, vis) : "";
+  el.className = (parla ? "parla " : "") + (vis === "paonazzo" || vis === "pallido" ? "trema" : "");
+}
+function disegnaBattuta() {
+  clearInterval(orologio);
+  const r = righe[passo], ultima = passo === righe.length - 1;
+  $("dLuogo").textContent = r.luogo || ATTO.scene[scenaId].luogo;
+  /* Se la battuta si svolge altrove, lo sfondo della stanza non si vede */
+  $("fondo").hidden = !!(ATTO.scene[scenaId].altrove || r.luogo);
+  volto($("dSin"), r.sin, r.parla === "sin"); volto($("dDes"), r.des, r.parla === "des");
+  $("dNome").textContent = r.nome || "Intanto…"; $("dNome").classList.toggle("narra", !r.nome);
+  $("dRegia").textContent = r.regia || ""; $("dRegia").hidden = !r.regia;
+  $("dTesto").textContent = r.testo;
+  $("dPensiero").hidden = true; $("dTempo").hidden = true; $("dScelte").innerHTML = "";
+  $("dInd").textContent = storia.length ? "‹ Indietro" : "‹ Esci";
+  /* Prima di un bivio il totale non è ancora noto: il contatore resta nascosto */
+  $("dPasso").textContent = r.scelte ? "" : righe.slice(passo).some(x => x.scelte) ? "" : `${passo + 1} di ${righe.length}`;
+  $("dAva").textContent = ultima ? "Fine scena ✓" : "Avanti ›"; $("dAva").style.visibility = r.scelte ? "hidden" : "";
+  if (r.scelte) {
+    r.scelte.forEach(o => { const b = document.createElement("button"); b.className = "scelta"; b.textContent = o.testo; b.onclick = () => scegli(o, b); $("dScelte").append(b); });
+    if (r.tempo) {
+      /* Il tempo dà ritmo ma non sceglie mai al posto del giocatore */
+      const t0 = Date.now(), barra = $("dTempo").querySelector("div div"), scritta = $("dTempo").querySelector("span");
+      $("dTempo").hidden = false; scritta.textContent = "Decidi al volo"; barra.style.width = "100%";
+      orologio = setInterval(() => { const q = 1 - (Date.now() - t0) / (r.tempo * 1000); barra.style.width = Math.max(0, q * 100) + "%"; if (q <= 0) { clearInterval(orologio); scritta.textContent = "Tempo scaduto, ma scegli pure con calma"; } }, 100);
     }
+  }
+  $("fumetto").scrollTop = 0;
+}
 
-    function startBandersnatchTimer(durationMs, onExpire) {
-      clearBandersnatchTimer();
-      const fill = document.getElementById("bTimerFill");
-      const secLabel = document.getElementById("bTimerSec");
-      const start = Date.now();
-      bandersnatchTimer = setInterval(() => {
-        const elapsed = Date.now() - start;
-        const pct = Math.max(0, 100 - (elapsed / durationMs) * 100);
-        const rem = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
-        if (fill) fill.style.width = `${pct}%`;
-        if (secLabel) secLabel.textContent = `${rem}s`;
-        if (elapsed >= durationMs) {
-          clearBandersnatchTimer();
-          if (typeof onExpire === "function") onExpire();
-        }
-      }, 80);
-    }
+function rigioca() {
+  fatti.clear(); salva();
+  document.querySelectorAll("#s-quiz .scelta").forEach(b => b.classList.remove("si", "no"));
+  if (ATTO.quiz) { $("esito").hidden = true; $("alFinale").hidden = true; }
+  mostra("stanza");
+}
 
-    /* Riferimenti DOM */
-    const goalCount = document.getElementById("goalCount");
-    const progressFill = document.getElementById("progressFill");
-    const roomTag = document.getElementById("roomTag");
-    const roomText = document.getElementById("roomText");
-    const finalHookBox = document.getElementById("finalHookBox");
-    const stepIndicator = document.getElementById("stepIndicator");
-    const btnRoomAction = document.getElementById("btnRoomAction");
-    const btnReplay = document.getElementById("btnReplay");
-
-    const presciuttoFace = document.getElementById("presciuttoFace");
-    const presciuttoMouth = document.getElementById("presciuttoMouth");
-    const presciuttoGroup = document.getElementById("presciuttoGroup");
-    const callerBubbleGroup = document.getElementById("callerBubbleGroup");
-
-    /* Riferimenti Overlay VN */
-    const vnOverlay = document.getElementById("vnOverlay");
-    const vnSceneLabel = document.getElementById("vnSceneLabel");
-    const vnClose = document.getElementById("vnClose");
-    const portraitLeft = document.getElementById("portraitLeft");
-    const portraitRight = document.getElementById("portraitRight");
-    const speakerTag = document.getElementById("speakerTag");
-    const stageNote = document.getElementById("stageNote");
-    const dialogueText = document.getElementById("dialogueText");
-    const choicesContainer = document.getElementById("choicesContainer");
-    const feedbackBanner = document.getElementById("feedbackBanner");
-    const vnStep = document.getElementById("vnStep");
-    const btnNext = document.getElementById("btnNext");
-
-    /* Generatore ritratti SVG a mezzo busto espressivi */
-    function renderPortraitSVG(charId, expr = "neutral") {
-      if (charId === "mastroianni") {
-        const mouth =
-          expr === "diplomatic"
-            ? `<path d="M72 95 Q84 101 96 95" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-            : expr === "perplexed"
-            ? `<path d="M73 97 Q84 93 95 97" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-            : `<path d="M73 96 Q84 97 95 96" stroke="#5a3c2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-        const brows =
-          expr === "diplomatic"
-            ? `<path d="M66 72 Q73 68 79 73" stroke="#2d241f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-               <path d="M89 73 Q95 68 102 72" stroke="#2d241f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-            : `<path d="M66 72 L79 73" stroke="#2d241f" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-               <path d="M89 73 L102 72" stroke="#2d241f" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
-        return `
-          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 180 C22 132, 46 116, 84 116 C122 116, 146 132, 150 180 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
-            <path d="M52 116 L66 154 L44 180 L28 180 Z" fill="#0f172a" opacity="0.55"/>
-            <path d="M116 116 L102 154 L124 180 L140 180 Z" fill="#0f172a" opacity="0.55"/>
-            <rect x="65" y="108" width="38" height="32" rx="8" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
-            <rect x="67" y="122" width="34" height="58" fill="#2b374a"/>
-            <rect x="74" y="96" width="20" height="20" rx="5" fill="#d9b08c"/>
-            <ellipse cx="84" cy="76" rx="28" ry="33" fill="#e6c29c" stroke="#6e4c36" stroke-width="1.4"/>
-            <path d="M56 70 C56 44, 112 44, 112 70 C106 54, 62 54, 56 70 Z" fill="#2e2623"/>
-            <circle cx="56" cy="78" r="5" fill="#e6c29c"/>
-            <circle cx="112" cy="78" r="5" fill="#e6c29c"/>
-            ${brows}
-            <circle cx="73" cy="80" r="2.8" fill="#1e293b"/>
-            <circle cx="95" cy="80" r="2.8" fill="#1e293b"/>
-            <path d="M84 80 L82 90 L87 90" stroke="#a67c5b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            ${mouth}
-          </svg>
-        `;
-      }
-
-      if (charId === "presciutto") {
-        const faceColor = expr === "red" ? "#e05a4f" : expr === "pale" ? "#f2ece6" : "#ecc8a6";
-        const veins =
-          expr === "red"
-            ? `<path d="M62 110 Q66 116 64 124 M106 110 Q102 116 104 124" stroke="#7f1d1d" stroke-width="2" fill="none"/>`
-            : "";
-        const mouth =
-          expr === "happy"
-            ? `<path d="M70 94 Q84 106 98 94" stroke="#6b3e2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-            : expr === "red"
-            ? `<ellipse cx="84" cy="96" rx="10" ry="6" fill="#7f1d1d" stroke="#450a0a" stroke-width="1.5"/>`
-            : expr === "pale"
-            ? `<path d="M72 97 Q84 91 96 97" stroke="#6b3e2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-            : `<path d="M72 96 L96 96" stroke="#6b3e2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-        return `
-          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 180 C12 126, 40 112, 84 112 C128 112, 156 126, 160 180 Z" fill="#475569" stroke="#1e293b" stroke-width="2.2"/>
-            <polygon points="84,120 68,180 100,180" fill="#f8fafc"/>
-            <polygon points="80,122 88,122 92,180 76,180" fill="#8b2635"/>
-            <line x1="78" y1="142" x2="90" y2="152" stroke="#f2d283" stroke-width="2.4"/>
-            <line x1="77" y1="162" x2="91" y2="172" stroke="#f2d283" stroke-width="2.4"/>
-            <rect x="68" y="98" width="32" height="22" rx="6" fill="${faceColor}"/>
-            ${veins}
-            <ellipse cx="84" cy="76" rx="31" ry="33" fill="${faceColor}" stroke="#6e4c36" stroke-width="1.4"/>
-            <path d="M53 72 C53 45, 115 45, 115 72 C108 56, 60 56, 53 72 Z" fill="#737d85"/>
-            <rect x="63" y="72" width="17" height="12" rx="2" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2"/>
-            <rect x="88" y="72" width="17" height="12" rx="2" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2"/>
-            <line x1="80" y1="77" x2="88" y2="77" stroke="#1e293b" stroke-width="2"/>
-            <circle cx="71.5" cy="78" r="2.4" fill="#1e293b"/>
-            <circle cx="96.5" cy="78" r="2.4" fill="#1e293b"/>
-            <circle cx="84" cy="87" r="4.2" fill="${expr === "red" ? "#b91c1c" : "#dfad92"}" opacity="0.72"/>
-            ${mouth}
-          </svg>
-        `;
-      }
-
-      if (charId === "flavio") {
-        const mouth =
-          expr === "smirk"
-            ? `<path d="M74 96 Q86 101 98 92" stroke="#5a3c2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
-            : expr === "angry"
-            ? `<path d="M73 98 Q84 91 95 98" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
-            : `<path d="M75 96 L93 96" stroke="#5a3c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-        return `
-          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 180 C28 134, 48 122, 84 122 C120 122, 140 134, 144 180 Z" fill="#3b556e" stroke="#1e293b" stroke-width="2.2"/>
-            <path d="M68 122 L84 148 L100 122 Z" fill="#8b2635"/>
-            <rect x="75" y="102" width="18" height="22" rx="5" fill="#e6be9a"/>
-            <ellipse cx="84" cy="78" rx="25" ry="29" fill="#f0d0b0" stroke="#7c563a" stroke-width="1.3"/>
-            <path d="M58 72 C56 42, 112 40, 110 72 C104 54, 90 50, 72 56 C66 58, 60 64, 58 72 Z" fill="#4a3425"/>
-            <path d="M68 72 L78 75" stroke="#3a281d" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M100 72 L90 75" stroke="#3a281d" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="74" cy="80" r="2.6" fill="#1e293b"/>
-            <circle cx="94" cy="80" r="2.6" fill="#1e293b"/>
-            ${mouth}
-          </svg>
-        `;
-      }
-
-      // Appuntato Alighieri in divisa
-      return `
-        <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 180 C24 132, 46 118, 84 118 C122 118, 144 132, 148 180 Z" fill="#111827" stroke="#0f172a" stroke-width="2.2"/>
-          <line x1="84" y1="120" x2="84" y2="180" stroke="#8b2635" stroke-width="4.5"/>
-          <rect x="44" y="126" width="18" height="7" rx="2" fill="#8b2635"/>
-          <rect x="106" y="126" width="18" height="7" rx="2" fill="#8b2635"/>
-          <rect x="75" y="100" width="18" height="20" rx="5" fill="#d9b08c"/>
-          <ellipse cx="84" cy="78" rx="26" ry="29" fill="#e8c7a3" stroke="#6e4c36" stroke-width="1.3"/>
-          <path d="M52 60 L116 60 L108 38 L60 38 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
-          <rect x="52" y="57" width="64" height="6" fill="#8b2635"/>
-          <path d="M84 40 L89 52 L84 55 L79 52 Z" fill="#c9973e"/>
-          <path d="M56 63 Q84 70 112 63" fill="#0f172a"/>
-          <path d="M68 74 L79 77" stroke="#2d241f" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M100 74 L89 77" stroke="#2d241f" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="74" cy="81" r="2.6" fill="#1e293b"/>
-          <circle cx="94" cy="81" r="2.6" fill="#1e293b"/>
-          <path d="M74 96 Q84 92 94 97" stroke="#6b3e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    function setPresciuttoMood(mood) {
-      presciuttoGroup.classList.remove("shaking");
-      if (mood === "red") {
-        presciuttoFace.setAttribute("fill", "#e05a4f");
-        presciuttoMouth.setAttribute("d", "M203 129 Q209 123 215 129");
-        presciuttoGroup.classList.add("shaking");
-      } else if (mood === "pale") {
-        presciuttoFace.setAttribute("fill", "#f2ece6");
-        presciuttoMouth.setAttribute("d", "M204 128 Q209 124 214 128");
-        presciuttoGroup.classList.add("shaking");
-      } else if (mood === "happy") {
-        presciuttoFace.setAttribute("fill", "#e8c7a3");
-        presciuttoMouth.setAttribute("d", "M203 126 Q209 132 215 126");
-      } else {
-        presciuttoFace.setAttribute("fill", "#e8c7a3");
-        presciuttoMouth.setAttribute("d", "M204 128 Q209 126 214 128");
-      }
-    }
-
-    function closeCutscene() {
-      clearBandersnatchTimer();
-      vnOverlay.classList.remove("open");
-    }
-
-    function renderPortraits(step) {
-      const left = step.left;
-      const right = step.right;
-
-      if (left) {
-        const leftChanged = portraitLeft.dataset.char !== left.id;
-        portraitLeft.className = "portrait-slot" + (step.activeSide === "left" ? " speaking" : "") + (left.shake ? " shake" : "");
-        portraitLeft.innerHTML = renderPortraitSVG(left.id, left.expr);
-        if (leftChanged) {
-          portraitLeft.dataset.char = left.id;
-          void portraitLeft.offsetWidth;
-          portraitLeft.classList.add("enter-left");
-        }
-      } else {
-        portraitLeft.className = "portrait-slot empty";
-        portraitLeft.dataset.char = "";
-        portraitLeft.innerHTML = "";
-      }
-
-      if (right) {
-        const rightChanged = portraitRight.dataset.char !== right.id;
-        portraitRight.className = "portrait-slot" + (step.activeSide === "right" ? " speaking" : "") + (right.shake ? " shake" : "");
-        portraitRight.innerHTML = renderPortraitSVG(right.id, right.expr);
-        if (rightChanged) {
-          portraitRight.dataset.char = right.id;
-          void portraitRight.offsetWidth;
-          portraitRight.classList.add("enter-right");
-        }
-      } else {
-        portraitRight.className = "portrait-slot empty";
-        portraitRight.dataset.char = "";
-        portraitRight.innerHTML = "";
-      }
-    }
-
-    /* Script fedele al Capitolo 3 */
-    const SCRIPT_1 = [
-      {
-        sceneLabel: "Ufficio di Presidenza",
-        speaker: "Preside Presciutto",
-        note: "Fa un gesto marziale alzando il braccio e puntando l'indice alle sue spalle.",
-        text: "«Guardi, ispettore Mastroianni, se Flavio non lo espello è solo per questo.»",
-        mood: "normal",
-        left: { id: "mastroianni", expr: "neutral" },
-        right: { id: "presciutto", expr: "neutral" },
-        activeSide: "right"
-      },
-      {
-        sceneLabel: "Ufficio di Presidenza",
-        speaker: "Flavio",
-        note: "Scatta in piedi con aria spavalda.",
-        text: "«Quel pallone gonfiato!»",
-        mood: "normal",
-        left: { id: "flavio", expr: "angry" },
-        right: { id: "presciutto", expr: "neutral" },
-        activeSide: "left"
-      },
-      {
-        sceneLabel: "Equivoco del Crocefisso",
-        speaker: "Preside Presciutto",
-        note: "Le vene del collo si ingrossano: è rosso paonazzo in viso!",
-        text: "«Blasfemia! Bestemmia! Tu...»",
-        mood: "red",
-        left: { id: "flavio", expr: "smirk" },
-        right: { id: "presciutto", expr: "red", shake: true },
-        activeSide: "right"
-      },
-      {
-        sceneLabel: "La Foto di Del Piero",
-        speaker: "Maresciallo Mastroianni",
-        note: "Interviene subito con calma per disinnescare il malinteso.",
-        text: "«Signor preside, Flavio non intendeva offendere il Signore Gesù. Vede, il suo dito non indicava il crocefisso, ma la foto sotto. E Flavio è della Roma.»",
-        mood: "normal",
-        left: { id: "mastroianni", expr: "diplomatic" },
-        right: { id: "presciutto", expr: "pale" },
-        activeSide: "left"
-      },
-      {
-        sceneLabel: "Sacrilegio Bianconero",
-        speaker: "Preside Presciutto",
-        note: "Impallidisce e trema guardando la foto di Alex Del Piero tra il Papa e il Presidente!",
-        text: "«Come osi insultare...» (la voce gli si strozza in falsetto).",
-        mood: "pale",
-        left: { id: "mastroianni", expr: "diplomatic" },
-        right: { id: "presciutto", expr: "pale", shake: true },
-        activeSide: "right",
-        branchKey: "del_piero_bivio"
-      }
-    ];
-
-    const CANON_FOLLOWUP = [
-      {
-        sceneLabel: "Cuore Bianconero",
-        speaker: "Preside Presciutto",
-        note: "Si rasserena e sorride, ripensando alla rivista Cuore bianconero.",
-        text: "«Certo, è una vera disgrazia. Adesso pure il papa americano tifa Roma, cose da pazzi. Purtroppo, persino in una scuola come questa ce ne sono troppi di romanisti, vengono da Testaccio o da Garbatella...»",
-        mood: "happy",
-        left: { id: "mastroianni", expr: "diplomatic" },
-        right: { id: "presciutto", expr: "happy" },
-        activeSide: "right"
-      },
-      {
-        sceneLabel: "Ufficio di Presidenza",
-        speaker: "Preside Presciutto",
-        note: "Si rivolge a Flavio con tono disteso.",
-        text: "«Allora, Flavio: questa è una scuola con dei valori morali importanti, se vuoi fare a botte iscriviti altrove.»",
-        mood: "happy",
-        left: { id: "flavio", expr: "neutral" },
-        right: { id: "presciutto", expr: "happy" },
-        activeSide: "right"
-      },
-      {
-        sceneLabel: "Corridoio del Liceo",
-        speaker: "Flavio",
-        note: "Una volta usciti dall'ufficio, Flavio gli rivolge un sorrisetto di scherno.",
-        text: "«L'hai preso per il culo! Bravo! Vi insegnano bene a raccontare fregnacce a voi carabinieri!»",
-        mood: "happy",
-        left: { id: "mastroianni", expr: "perplexed" },
-        right: { id: "flavio", expr: "smirk" },
-        activeSide: "right",
-        completeId: 1
-      }
-    ];
-
-    const SCRIPT_2 = [
-      {
-        sceneLabel: "Chiamata di Servizio",
-        speaker: "Maresciallo Mastroianni",
-        note: "Risponde al cellulare in vivavoce guardando l'orologio.",
-        text: "«Alighieri, lo sai che io sarei in ferie...»",
-        callBubble: true,
-        left: { id: "mastroianni", expr: "perplexed" },
-        right: { id: "alighieri", expr: "sarcastic" },
-        activeSide: "left",
-        branchKey: "ferie_bivio"
-      },
-      {
-        sceneLabel: "Chiamata di Servizio",
-        speaker: "Appuntato Alighieri",
-        note: "In divisa da carabiniere, col suo sarcasmo toscano.",
-        text: "«È che c'è un morto, maresciallo. Forse ammazzato. Zona nostra, sfiga.»",
-        callBubble: true,
-        left: { id: "mastroianni", expr: "neutral" },
-        right: { id: "alighieri", expr: "sarcastic" },
-        activeSide: "right"
-      },
-      {
-        sceneLabel: "Il Morto Scomparso",
-        speaker: "Appuntato Alighieri",
-        note: "Dopo che Mastroianni risponde «Va bene, vengo subito.»",
-        text: "«Faccia pure con comodo. Tanto il morto se n'è andato! Al Circolo Colonna — dicono sia il presidente Franco Urbino.»",
-        callBubble: true,
-        left: { id: "mastroianni", expr: "perplexed" },
-        right: { id: "alighieri", expr: "sarcastic" },
-        activeSide: "right",
-        completeId: 2
-      }
-    ];
-
-    const ALIGHIERI_FERIE_DEFENSE = [
-      {
-        sceneLabel: "Chiamata di Servizio",
-        speaker: "Maresciallo Mastroianni",
-        note: "Tenta un'ultima difesa delle sue ferie prima di cedere al dovere.",
-        text: "«C'è la Capitana, c'è il Nucleo... io oggi avevo solo un nipote e una spaghettata.»",
-        callBubble: true,
-        left: { id: "mastroianni", expr: "perplexed" },
-        right: { id: "alighieri", expr: "sarcastic" },
-        activeSide: "left"
-      }
-    ];
-
-    const SCRIPT_3 = [
-      {
-        sceneLabel: "Bar di Nando · Pandina EV",
-        speaker: "Maresciallo Mastroianni",
-        note: "Afferra dal bar di Nando pizza bianca e mortazza e sale a fatica sulla Pandina elettrica della sorella Patrizia.",
-        text: "Spingi il pedale e non si sente neanche il motore... ferie rimandate, direzione Circolo Colonna!",
-        left: { id: "mastroianni", expr: "diplomatic" },
-        right: null,
-        activeSide: "left",
-        isFinal: true,
-        completeId: 3
-      }
-    ];
-
-    function updateHotspotUI() {
-      const count = completed.size;
-      goalCount.textContent = `${count}/3`;
-      progressFill.style.width = `${(count / 3) * 100}%`;
-      stepIndicator.textContent = `Step ${count}/3`;
-
-      [1, 2, 3].forEach((id) => {
-        const hs = document.getElementById(`hs-${id}`);
-        const dot = document.getElementById(`dot-${id}`);
-        const slot = document.getElementById(`slot-${id}`);
-        const chip = document.getElementById(`chip-${id}`);
-        const sub = document.getElementById(`sub-${id}`);
-
-        const isDone = completed.has(id);
-        const isUnlocked = id === 1 || completed.has(id - 1);
-        const isRec = !isDone && isUnlocked;
-
-        hs.classList.toggle("done", isDone);
-        hs.classList.toggle("recommended", isRec);
-        hs.classList.toggle("locked", !isUnlocked && !isDone);
-
-        chip.classList.toggle("done", isDone);
-        chip.classList.toggle("recommended", isRec);
-        chip.classList.toggle("locked", !isUnlocked && !isDone);
-
-        dot.textContent = isDone ? "✓" : String(id);
-        slot.innerHTML = isRec ? `<span class="hs-pill">VAI QUI</span>` : "";
-
-        if (isDone) sub.textContent = "Fatto";
-        else if (isRec) sub.textContent = "Attivo";
-        else sub.textContent = "In attesa";
-      });
-
-      if (completed.has(1) && !completed.has(2)) {
-        callerBubbleGroup.classList.add("active-call");
-        roomTag.textContent = "Hotspot 2 attivo";
-        roomText.innerHTML = "Lo smartphone di Mastroianni vibra sulla scrivania: è l'<strong>appuntato Alighieri</strong>! Tocca l'hotspot <strong>2</strong>.";
-        finalHookBox.style.display = "none";
-        btnRoomAction.textContent = "Rispondi (2) →";
-        btnRoomAction.onclick = () => startHotspot(2);
-      } else if (completed.has(2) && !completed.has(3)) {
-        callerBubbleGroup.classList.remove("active-call");
-        roomTag.textContent = "Hotspot 3 attivo";
-        roomText.innerHTML = "Un morto scomparso al Circolo Colonna! Tocca la porta verso la <strong>Pandina EV</strong> (<strong>3</strong>).";
-        finalHookBox.style.display = "none";
-        btnRoomAction.textContent = "Esci verso la Pandina (3) →";
-        btnRoomAction.onclick = () => startHotspot(3);
-      } else if (completed.size === 3) {
-        callerBubbleGroup.classList.remove("active-call");
-        roomTag.textContent = "Atto 3 Completato";
-        roomText.innerHTML = "Hai superato il bivio bianconero con Presciutto e risposto alla chiamata d'emergenza.";
-        finalHookBox.style.display = "block";
-        btnRoomAction.textContent = "↺ Rigioca Atto 3";
-        btnRoomAction.onclick = resetGame;
-      } else {
-        roomTag.textContent = "Atto 3 · Intro";
-        roomText.innerHTML = "Il maresciallo <strong>Massimo Mastroianni</strong> è in ferie ma è stato convocato dal preside <strong>Giulio Cesare Presciutto</strong> («Prosciutto») per una rissa del nipote <strong>Flavio</strong>. Tocca l'hotspot <strong>1</strong> per aprire il confronto a bivi rapidi!";
-        finalHookBox.style.display = "none";
-        btnRoomAction.textContent = "Inizia scena 1 →";
-        btnRoomAction.onclick = () => startHotspot(1);
-      }
-    }
-
-    function renderStep() {
-      clearBandersnatchTimer();
-      choicesContainer.style.display = "none";
-      choicesContainer.innerHTML = "";
-      feedbackBanner.style.display = "none";
-
-      const step = activeSequence[lineIndex];
-      if (!step) return;
-
-      vnSceneLabel.textContent = step.sceneLabel || "Atto 3";
-      speakerTag.textContent = step.speaker;
-      stageNote.textContent = step.note || "";
-      dialogueText.textContent = step.text;
-      vnStep.textContent = `${lineIndex + 1}/${activeSequence.length}`;
-
-      speakerTag.classList.remove("pop-in");
-      dialogueText.classList.remove("pop-in");
-      void speakerTag.offsetWidth;
-      speakerTag.classList.add("pop-in");
-      dialogueText.classList.add("pop-in");
-
-      if (step.mood) setPresciuttoMood(step.mood);
-      if (step.callBubble) callerBubbleGroup.classList.add("active-call");
-      renderPortraits(step);
-      vnOverlay.classList.add("open");
-
-      if (step.branchKey === "del_piero_bivio") {
-        btnNext.style.display = "none";
-        choicesContainer.style.display = "flex";
-        choicesContainer.innerHTML = `
-          <div class="b-timer-wrap">
-            <span class="b-timer-label">Scelta rapida · Bandersnatch</span>
-            <div class="b-timer-track"><div class="b-timer-fill" id="bTimerFill"></div></div>
-            <span class="b-timer-label" id="bTimerSec">8s</span>
-          </div>
-          <button class="choice-btn canon" id="optA">
-            <span class="choice-badge">Opzione A · Canonica (Libro)</span><br/>
-            «Che ci posso fare, signor preside. Preferivo un nipote ladro a un nipote romanista. Proprio a me doveva capitare, che sono juventino nel sangue.»
-          </button>
-          <button class="choice-btn" id="optB">
-            <span class="choice-badge">Opzione B · Finta severità</span><br/>
-            Assumi postura marziale e rimproveri rigidamente Flavio sul rispetto delle istituzioni e del calcio.
-          </button>
-          <button class="choice-btn" id="optC">
-            <span class="choice-badge">Opzione C · Freddura gastronomica</span><br/>
-            Buttala sul ridere facendo una battuta sulla pregiata tradizione dei salumi laziali.
-          </button>
-        `;
-
-        const triggerCanon = () => {
-          clearBandersnatchTimer();
-          activeSequence = CANON_FOLLOWUP;
-          lineIndex = 0;
-          btnNext.style.display = "inline-flex";
-          renderStep();
-        };
-
-        document.getElementById("optA").addEventListener("click", triggerCanon);
-
-        document.getElementById("optB").addEventListener("click", () => {
-          clearBandersnatchTimer();
-          setPresciuttoMood("pale");
-          feedbackBanner.style.display = "block";
-          feedbackBanner.innerHTML =
-            "<strong>Presciutto:</strong> «Bene, apprezzo il rigore... ma resta il fatto che quella foto è sacra! Riprovi con più diplomazia, maresciallo.»";
-        });
-
-        document.getElementById("optC").addEventListener("click", () => {
-          clearBandersnatchTimer();
-          setPresciuttoMood("red");
-          feedbackBanner.style.display = "block";
-          feedbackBanner.innerHTML =
-            "<strong>Presciutto:</strong> «Maresciallo, la prego! Di prosciutto qui non voglio sentir parlare. Riprovi prima che chiami il provveditore!»";
-        });
-
-        startBandersnatchTimer(8000, triggerCanon);
-        return;
-      }
-
-      if (step.branchKey === "ferie_bivio") {
-        btnNext.style.display = "none";
-        choicesContainer.style.display = "flex";
-        choicesContainer.innerHTML = `
-          <div class="b-timer-wrap">
-            <span class="b-timer-label">Bivio telefonico · Decidi al volo</span>
-            <div class="b-timer-track"><div class="b-timer-fill" id="bTimerFill"></div></div>
-            <span class="b-timer-label" id="bTimerSec">6s</span>
-          </div>
-          <button class="choice-btn canon" id="ferieA">
-            <span class="choice-badge">Sputa il rospo</span><br/>
-            «Spara, Alighieri: che è successo stavolta?»
-          </button>
-          <button class="choice-btn" id="ferieB">
-            <span class="choice-badge">Difendi le ferie</span><br/>
-            «Ferie sono ferie, Alighieri: c'è la Capitana in servizio!»
-          </button>
-        `;
-
-        const advanceCall = (extraLines) => {
-          clearBandersnatchTimer();
-          const rest = activeSequence.slice(lineIndex + 1);
-          activeSequence = [...extraLines, ...rest];
-          lineIndex = 0;
-          btnNext.style.display = "inline-flex";
-          renderStep();
-        };
-
-        document.getElementById("ferieA").addEventListener("click", () => advanceCall([]));
-        document.getElementById("ferieB").addEventListener("click", () => advanceCall(ALIGHIERI_FERIE_DEFENSE));
-        startBandersnatchTimer(6000, () => advanceCall([]));
-        return;
-      }
-
-      btnNext.style.display = "inline-flex";
-      if (step.isFinal) {
-        btnNext.textContent = "Concludi Atto 3 ✓";
-        btnNext.onclick = () => {
-          if (step.completeId) completed.add(step.completeId);
-          closeCutscene();
-          updateHotspotUI();
-        };
-      } else if (lineIndex < activeSequence.length - 1) {
-        btnNext.textContent = "Avanti ▸";
-        btnNext.onclick = () => {
-          lineIndex += 1;
-          renderStep();
-        };
-      } else {
-        btnNext.textContent = "Torna alla stanza ✓";
-        btnNext.onclick = () => {
-          if (step.completeId) completed.add(step.completeId);
-          closeCutscene();
-          updateHotspotUI();
-        };
-      }
-    }
-
-    function startHotspot(id) {
-      if (id > 1 && !completed.has(id - 1)) {
-        roomTag.textContent = "In attesa";
-        roomText.innerHTML = `Prima completa l'hotspot <strong>${id - 1}</strong> per proseguire!`;
-        return;
-      }
-      currentHotspot = id;
-      lineIndex = 0;
-      if (id === 1) activeSequence = SCRIPT_1;
-      else if (id === 2) activeSequence = SCRIPT_2;
-      else activeSequence = SCRIPT_3;
-      renderStep();
-    }
-
-    function resetGame() {
-      closeCutscene();
-      completed.clear();
-      currentHotspot = null;
-      lineIndex = 0;
-      activeSequence = [];
-      setPresciuttoMood("normal");
-      callerBubbleGroup.classList.remove("active-call");
-      updateHotspotUI();
-    }
-
-    /* Eventi click su hotspot e chip */
-    [1, 2, 3].forEach((id) => {
-      document.getElementById(`hs-${id}`).addEventListener("click", () => startHotspot(id));
-      document.getElementById(`chip-${id}`).addEventListener("click", () => startHotspot(id));
-    });
-
-    vnClose.addEventListener("click", closeCutscene);
-    btnReplay.addEventListener("click", resetGame);
-
-    updateHotspotUI();
-  </script>
+costruisci();
+$("indietro").onclick = indietro; $("inizia").onclick = () => mostra("stanza"); $("prosegui").onclick = concludi;
+$("rigioca").onclick = rigioca; $("aChiudi").onclick = chiudiAvviso; $("dInd").onclick = battutaPrecedente; $("dAva").onclick = battutaSuccessiva;
+IDS.forEach(i => { $("p-" + i).onclick = $("c-" + i).onclick = () => tocca(i); });
+if (ATTO.quiz) document.querySelectorAll("#s-quiz .scelta").forEach(b => b.onclick = () => {
+  const o = ATTO.quiz.opzioni[b.dataset.i];
+  document.querySelectorAll("#s-quiz .scelta").forEach(x => x.classList.remove("si", "no"));
+  b.classList.add(o.riprova ? "no" : "si"); $("esito").hidden = false; $("esito").textContent = o.risposta;
+  if (!o.riprova) $("alFinale").hidden = false;
+});
+if (ATTO.quiz) $("alFinale").onclick = () => mostra("finale");
+document.addEventListener("keydown", e => { if (e.key === "Escape") indietro(); });
+mostra("copertina");
+if (ATTO.avvio) ATTO.avvio();
+</script>
 </body>
 </html>

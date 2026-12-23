@@ -1,68 +1,61 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mistero al Circolo Colonna — Il gioco in 4 atti</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #0c191d;
-      color: #162e34;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-    }
-    main {
-      width: 100%;
-      max-width: 460px;
-      background: #f6efe0;
-      border-radius: 22px;
-      box-shadow: 0 0 0 2px rgba(201, 151, 56, 0.44);
-      padding: 26px 18px 20px;
-    }
-    h1, .titolo { font-family: Georgia, "Times New Roman", serif; color: #132938; }
-    h1 { font-size: 30px; line-height: 1.1; margin-bottom: 8px; }
-    p { font-size: 14px; line-height: 1.45; color: #4e6368; }
-    ol { list-style: none; display: grid; gap: 9px; margin: 18px 0; }
-    li a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 12px;
-      background: #fffaf0;
-      border: 1.5px solid rgba(19, 41, 56, 0.16);
-      border-radius: 12px;
-      text-decoration: none;
-    }
-    li a:hover, li a:focus-visible { border-color: #c99738; background: #fff6df; }
-    .numero {
-      flex: 0 0 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #132938;
-      color: #f2d283;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-    .titolo { font-size: 17px; font-weight: 700; line-height: 1.2; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mistero al Circolo Colonna – Il gioco in quattro atti</title>
+<meta name="description" content="Franco Urbino era steso sul campo centrale, poi è sparito nel nulla. Un gioco in quattro atti dal romanzo di Fabrizio e Roberto Costantini." />
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:#0c191d; color:#162e34; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:8px; }
+  main { width:100%; max-width:460px; background:#f6efe0; border-radius:20px; overflow:hidden; box-shadow:0 0 0 2px rgba(201,151,56,.5); }
+  img { display:block; width:100%; height:auto; }
+  .dentro { padding:14px 12px 16px; }
+  ol { list-style:none; display:grid; gap:8px; }
+  .atto { display:flex; align-items:center; gap:12px; min-height:60px; padding:9px 12px; background:#fffaf0; border:1.5px solid rgba(19,41,56,.2); border-radius:12px; text-decoration:none; color:inherit; }
+  .atto:hover { border-color:#c99738; background:#fff4d9; }
+  a:focus-visible, button:focus-visible { outline:3px solid #c99738; outline-offset:2px; }
+  .atto i { flex:0 0 36px; height:36px; border-radius:50%; background:#132938; color:#f2d283; font-style:normal; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .atto.fatto i { background:#1b4d3e; color:#fff; } .atto.prossimo { border-color:#c99738; background:#fff4d9; } .atto.prossimo i { background:#b53a2a; color:#fff; }
+  .atto strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:17px; color:#132938; line-height:1.2; }
+  .atto small { font-size:13px; color:#4e6368; }
+  .atto div { flex:1; } .atto em { font-style:normal; font-size:12.5px; font-weight:800; color:#872518; } .atto.fatto em { color:#1b4d3e; }
+  .duo { border-block:3px solid #c99738; }
+  .libro { display:flex; gap:14px; align-items:center; background:#132938; color:#fffaf0; padding:14px; text-decoration:none; }
+  .libro img { width:78px; border-radius:3px; } .libro strong { display:block; font-size:17px; color:#f2d283; margin-bottom:3px; } .libro span { font-size:13.5px; line-height:1.4; display:block; } .libro u { display:inline-block; margin-top:7px; font-weight:800; font-size:14px; }
+  button { display:block; margin:10px auto 0; min-height:40px; background:none; border:none; font:inherit; font-size:13px; color:#4e6368; text-decoration:underline; cursor:pointer; }
+</style>
 </head>
 <body>
-  <main>
-    <h1>Mistero al Circolo Colonna</h1>
-    <p>Un presidente, un campo da tennis e un cadavere che scompare. Gioca i quattro atti in ordine.</p>
+<main>
+  <h1><img src="img/titolo.webp" width="756" height="292" alt="Mistero al Circolo Colonna. Il caso del cadavere scomparso. Franco Urbino, presidente del Circolo, era steso sul campo centrale… Poi è sparito nel nulla! Chi mente? Aiuta i detective!" /></h1>
+  <div class="dentro">
     <ol>
-      <li><a href="atto1.html"><span class="numero">1</span><span class="titolo">L'ultima brindata al Bar Bello</span></a></li>
-      <li><a href="atto2.html"><span class="numero">2</span><span class="titolo">Il campo è vuoto</span></a></li>
-      <li><a href="atto3.html"><span class="numero">3</span><span class="titolo">Il maresciallo in ferie</span></a></li>
-      <li><a href="atto4.html"><span class="numero">4</span><span class="titolo">La capitana arriva in scena</span></a></li>
+      <li><a class="atto" data-n="1" href="atto1.html"><i>1</i><div><strong>L'Ultima Brindata</strong><small>Giovedì sera, al Bar Bello</small></div><em></em></a></li>
+      <li><a class="atto" data-n="2" href="atto2.html"><i>2</i><div><strong>Il Campo è Vuoto</strong><small>Venerdì, ore 7, campo centrale</small></div><em></em></a></li>
+      <li><a class="atto" data-n="3" href="atto3.html"><i>3</i><div><strong>Il Maresciallo in Ferie</strong><small>Venerdì, ore 8, presidenza del liceo</small></div><em></em></a></li>
+      <li><a class="atto" data-n="4" href="atto4.html"><i>4</i><div><strong>La Capitana Arriva in Scena</strong><small>Venerdì mattina, metro Cavour</small></div><em></em></a></li>
     </ol>
-    <p>Dal romanzo di <strong>Fabrizio e Roberto Costantini</strong> • Marsilio</p>
-  </main>
+    <button id="azzera" hidden>Ricomincia da capo</button>
+  </div>
+  <img class="duo" src="img/detective.webp" width="756" height="248" alt="Mastroianni e Ballarin stanno indagando" />
+  <a class="libro" href="http://www.marsilioeditori.it/libri/scheda-libro/2979502/mistero-al-circolo-colonna" target="_blank" rel="noopener"><img src="img/copertina.webp" width="160" height="243" alt="Copertina del romanzo" /><div><strong>Il romanzo</strong><span>Fabrizio e Roberto Costantini, Marsilio. In libreria e in ebook.</span><u>Scoprilo sul sito dell'editore</u></div></a>
+</main>
+<script>
+function disegna() {
+  let m = {}; try { m = JSON.parse(localStorage.getItem("circolo-colonna")) || {}; } catch (e) {}
+  const finiti = m.finiti || [], atti = m.atti || {};
+  const prossimo = [1, 2, 3, 4].find(n => !finiti.includes(n));
+  document.querySelectorAll(".atto").forEach(a => {
+    const n = +a.dataset.n, f = finiti.includes(n);
+    a.classList.toggle("fatto", f); a.classList.toggle("prossimo", n === prossimo);
+    a.querySelector("i").textContent = f ? "✓" : n;
+    a.querySelector("em").textContent = f ? "Completato" : (atti[n] || []).length ? "Riprendi" : n === prossimo ? "Gioca" : "";
+  });
+  document.getElementById("azzera").hidden = !finiti.length && !Object.values(atti).some(x => x.length);
+}
+document.getElementById("azzera").onclick = () => { try { localStorage.removeItem("circolo-colonna"); } catch (e) {} disegna(); };
+addEventListener("pageshow", disegna);
+</script>
 </body>
 </html>
