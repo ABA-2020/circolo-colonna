@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mistero al Circolo Colonna — Atto 2/4: Il Campo è Vuoto</title>
+  <style>
+    :root {
+      --bg-outer: #0c191d;
+      --paper: #f6efe0;
+      --paper-card: #fffaf0;
+      --ink: #162e34;
+      --ink-soft: #4e6368;
+      --pine-deep: #0f3028;
+      --pine: #1b4d3e;
+      --sage: #5c7c6f;
+      --gold: #c99738;
+      --gold-light: #f2d283;
+      --clay: #c15a3a;
+      --clay-dark: #9c4227;
+      --navy: #132938;
+      --dawn-top: #7ea3c4;
+      --dawn-mid: #b9cfe0;
+      --dawn-low: #f1dec7;
+      --shadow: 0 20px 46px rgba(0, 0, 0, 0.48);
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(126, 163, 196, 0.2), transparent 44%),
+        radial-gradient(circle at 80% 90%, rgba(193, 90, 58, 0.2), transparent 44%),
+        var(--bg-outer);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 540px;
+      max-height: 96vh;
+      background: var(--paper);
+      border-radius: 22px;
+      box-shadow: var(--shadow), 0 0 0 2px rgba(201, 151, 56, 0.42);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* HEADER COMPATTO */
+    .hud {
+      background: var(--navy);
+      color: #fffaf0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+      z-index: 6;
+    }
+
+    .hud-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      background: rgba(255, 250, 240, 0.12);
+      border: 1px solid rgba(255, 250, 240, 0.24);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--clay));
+      transition: width 0.35s ease;
+    }
+
+    /* SCHERMATE */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 12px;
+      gap: 9px;
+      animation: fadeIn 0.26s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clay-dark);
+      background: rgba(193, 90, 58, 0.1);
+      border: 1px solid rgba(193, 90, 58, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* PULSANTI */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--clay), var(--clay-dark));
+      color: #fffaf0;
+      box-shadow: 0 6px 14px rgba(156, 66, 39, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--pine);
+      color: #fffaf0;
+      box-shadow: 0 5px 12px rgba(27, 77, 62, 0.24);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #a6761e);
+      color: #132227;
+      box-shadow: 0 6px 14px rgba(201, 151, 56, 0.32);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1.5px solid rgba(19, 41, 56, 0.2);
+      padding: 9px 12px;
+      font-size: 11.5px;
+    }
+
+    /* SCHERMATA TITOLO COMPATTA */
+    .hero-screen {
+      justify-content: space-between;
+      text-align: center;
+      padding: 14px 14px 16px;
+    }
+
+    .hero-art {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      box-shadow: 0 10px 22px rgba(15, 48, 40, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      line-height: 1.08;
+      color: var(--navy);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--clay-dark);
+      margin-bottom: 9px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink-soft);
+      background: var(--paper-card);
+      border: 1px solid rgba(19, 41, 56, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 7px;
+    }
+
+    /* STANZA VIVA COMPATTA */
+    .scene-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .scene-head h2 {
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .scene-head p {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      line-height: 1.32;
+    }
+
+    /* Contenitore scena: altezza compressa 210–230px per stare comodo negli iframe */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: var(--dawn-mid);
+      box-shadow: 0 8px 20px rgba(15, 48, 40, 0.22);
+      flex-shrink: 0;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Transizione scomparsa corpo */
+    #francoBodyGroup {
+      transition: opacity 1.8s ease, transform 1.8s ease;
+      transform-origin: center center;
+    }
+
+    #francoBodyGroup.vanished {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    /* Flash colpo di scena */
+    .stage-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 250, 240, 0.9);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.22s ease;
+    }
+
+    .stage-flash.flash {
+      opacity: 1;
+    }
+
+    /* Movimenti leggeri dei due personaggi nella scena */
+    .walker {
+      position: absolute;
+      bottom: 8%;
+      width: 44px;
+      pointer-events: none;
+      z-index: 4;
+      transition: left 2.2s ease-in-out;
+    }
+
+    .walker svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+      animation: bobWalk 1.4s ease-in-out infinite;
+    }
+
+    .walker.jessica svg {
+      animation-delay: 0.55s;
+    }
+
+    @keyframes bobWalk {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    /* HOTSPOT ANTI-SOVRAPPOSIZIONE (hit area confortevole) */
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 56px;
+      min-height: 56px;
+      padding: 4px;
+      transition: left 0.65s ease-in-out, top 0.65s ease-in-out, opacity 0.25s ease;
+    }
+
+    .hotspot-btn.hidden-spot {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .hs-top-slot {
+      min-height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hs-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #fffaf0;
+      background: rgba(19, 41, 56, 0.92);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .hotspot-btn.recommended .hs-dot {
+      background: var(--clay);
+      color: #fffaf0;
+      animation: pulseRing 1.7s infinite;
+    }
+
+    .hotspot-btn.done .hs-dot {
+      background: var(--pine);
+      border-color: #d6f3e8;
+      color: #fffaf0;
+      animation: none;
+    }
+
+    .hotspot-btn.locked .hs-dot {
+      background: rgba(78, 99, 104, 0.85);
+      color: #e6ebe9;
+      opacity: 0.88;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0.92), 0 4px 10px rgba(0, 0, 0, 0.35); }
+      70% { box-shadow: 0 0 0 10px rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.35); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.35); }
+    }
+
+    .hs-pill {
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--gold-light);
+      color: #162e34;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      line-height: 1.1;
+    }
+
+    .hs-bubble {
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(255, 250, 240, 0.94);
+      color: var(--navy);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 41, 56, 0.22);
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    /* CARD HOTSPOT BASSE (1–2 righe, badge inline senza a capo) */
+    .clue-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clue-card {
+      width: 100%;
+      background: var(--paper-card);
+      border: 1.5px solid rgba(19, 41, 56, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .clue-card.recommended {
+      border-color: var(--gold);
+      background: #fff6df;
+    }
+
+    .clue-card.done {
+      background: #e9f4ee;
+      border-color: rgba(27, 77, 62, 0.45);
+    }
+
+    .clue-card.locked {
+      opacity: 0.78;
+    }
+
+    .clue-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .clue-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clue-card.recommended .clue-badge {
+      background: var(--clay);
+      color: #fffaf0;
+    }
+
+    .clue-card.done .clue-badge {
+      background: var(--pine);
+      color: #fffaf0;
+    }
+
+    .clue-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .clue-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clue-meta {
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      line-height: 1.22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clue-status {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(19, 41, 56, 0.08);
+      color: var(--ink-soft);
+    }
+
+    .clue-card.recommended .clue-status {
+      background: var(--gold-light);
+      color: #162e34;
+    }
+
+    .clue-card.done .clue-status {
+      background: #c8e8da;
+      color: var(--pine-deep);
+    }
+
+    /* OVERLAY VISUAL NOVEL */
+    .vn-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 36, 44, 0.88) 0%, rgba(11, 24, 30, 0.96) 100%);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 30;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .vn-overlay.open {
+      display: flex;
+    }
+
+    .vn-topbar {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(242, 210, 131, 0.24);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .vn-close {
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(255, 250, 240, 0.24);
+      color: #fffaf0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .vn-stage {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 8px 10px 0;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .portrait-slot {
+      width: 46%;
+      max-width: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.24s ease, filter 0.24s ease, transform 0.24s ease;
+      opacity: 0.42;
+      filter: brightness(0.72) saturate(0.8);
+      transform: translateY(6px) scale(0.94);
+    }
+
+    .portrait-slot.speaking {
+      opacity: 1;
+      filter: brightness(1.06) saturate(1.06);
+      transform: translateY(0) scale(1.02);
+      z-index: 2;
+    }
+
+    .portrait-slot.enter-left { animation: slideInLeft 0.3s ease both; }
+    .portrait-slot.enter-right { animation: slideInRight 0.3s ease both; }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-28px) translateY(8px); opacity: 0; }
+      to { transform: translateX(0) translateY(0); }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(28px) translateY(8px); opacity: 0; }
+      to { transform: translateX(0) translateY(0); }
+    }
+
+    .portrait-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .vn-box-wrap {
+      padding: 8px 10px 12px;
+      background: linear-gradient(180deg, rgba(11, 24, 30, 0) 0%, rgba(11, 24, 30, 0.94) 30%);
+    }
+
+    .vn-dialogue-box {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .vn-speaker-tag {
+      position: absolute;
+      top: -12px;
+      left: 12px;
+      background: var(--clay-dark);
+      color: #fffaf0;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+    }
+
+    .vn-text {
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--ink);
+      min-height: 54px;
+      margin-top: 5px;
+    }
+
+    .vn-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .vn-step {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .vn-next-btn {
+      background: var(--navy);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MICRO-OVERLAY BLOCCATO / BRUSIO */
+    .toast-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 25, 29, 0.68);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 28;
+    }
+
+    .toast-overlay.open {
+      display: flex;
+    }
+
+    .toast-card {
+      width: 100%;
+      background: var(--paper-card);
+      border: 2px dashed var(--gold);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast-card h3 {
+      font-size: 15.5px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .toast-card p {
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* QUIZ FINALE */
+    .quiz-screen {
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .quiz-card {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(15, 48, 40, 0.12);
+    }
+
+    .quiz-question {
+      font-size: 17px;
+      line-height: 1.24;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid rgba(19, 41, 56, 0.2);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .quiz-opt.wrong {
+      background: #fff1ee;
+      border-color: var(--clay);
+      color: var(--clay-dark);
+    }
+
+    .quiz-opt.correct {
+      background: #e9f5ef;
+      border-color: var(--pine);
+      color: var(--pine-deep);
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 10px;
+      background: #fff7e6;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* SCHERMATA FINALE */
+    .final-screen {
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .final-hook {
+      background: var(--navy);
+      color: #fffaf0;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px;
+      font-size: 13.5px;
+      line-height: 1.46;
+      box-shadow: 0 10px 22px rgba(15, 48, 40, 0.22);
+    }
+
+    .final-hook strong {
+      color: var(--gold-light);
+    }
+
+    .final-recap {
+      background: var(--paper-card);
+      border: 1px solid rgba(19, 41, 56, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .final-recap strong {
+      color: var(--navy);
+    }
+
+    .final-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .toast-note {
+      font-size: 11px;
+      text-align: center;
+      color: var(--pine);
+      font-weight: 700;
+      min-height: 15px;
+    }
+
+    /* Ulteriore compattezza per viewport bassi */
+    @media (max-height: 640px) {
+      .stage-wrap { height: 205px; }
+      .screen { padding: 9px 10px; gap: 7px; }
+      .clue-card { padding: 6px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame" role="application" aria-label="Mistero al Circolo Colonna - Atto 2">
+    <!-- HEADER COMPATTO -->
+    <header class="hud">
+      <div class="hud-title">Atto 2 / 4 • Il Campo è Vuoto</div>
+      <div class="hud-pills">
+        <span class="pill">07:00</span>
+        <span class="pill">🔎 <span id="goalCount">0/3</span></span>
+      </div>
+    </header>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- SCHERMATA 1: INTRO -->
+    <section class="screen hero-screen active" id="screenHero">
+      <div>
+        <span class="eyebrow">Atto 2/4 • Venerdì 30 ottobre</span>
+        <div class="hero-art">
+          <svg viewBox="0 0 420 148" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="dawnHero" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7ea3c4"/>
+                <stop offset="62%" stop-color="#b9cfe0"/>
+                <stop offset="100%" stop-color="#f1dec7"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="148" fill="url(#dawnHero)"/>
+            <!-- Alberi sfondo -->
+            <circle cx="52" cy="70" r="26" fill="#2c5947"/>
+            <circle cx="88" cy="64" r="30" fill="#1b4d3e"/>
+            <circle cx="148" cy="72" r="24" fill="#3a6b57"/>
+            <circle cx="268" cy="72" r="24" fill="#3a6b57"/>
+            <rect x="0" y="76" width="420" height="72" fill="#c15a3a"/>
+            <!-- Righe campo -->
+            <polygon points="40,148 118,86 302,86 380,148" fill="#c96545" stroke="#fffaf0" stroke-width="2.5"/>
+            <line x1="88" y1="112" x2="332" y2="112" stroke="#fffaf0" stroke-width="2.2"/>
+            <!-- Sagoma a X -->
+            <g transform="translate(206, 118) rotate(-8)">
+              <circle cx="0" cy="-12" r="6" fill="#e8c7a3"/>
+              <path d="M-8 -4 L8 -4 L6 12 L-6 12 Z" fill="#132938"/>
+              <line x1="-8" y1="-2" x2="-22" y2="-10" stroke="#132938" stroke-width="4" stroke-linecap="round"/>
+              <line x1="8" y1="-2" x2="22" y2="-10" stroke="#132938" stroke-width="4" stroke-linecap="round"/>
+              <line x1="-5" y1="12" x2="-15" y2="22" stroke="#1b262c" stroke-width="4" stroke-linecap="round"/>
+              <line x1="5" y1="12" x2="15" y2="22" stroke="#1b262c" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- Casetta segreteria -->
+            <rect x="332" y="54" width="76" height="44" fill="#f3e9d2" stroke="#132938" stroke-width="2"/>
+            <polygon points="326,54 370,34 414,54" fill="#9c4227"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-title serif">Il Campo è Vuoto</h1>
+        <div class="hero-sub">Mistero al Circolo Colonna • Alba del 30 ottobre</div>
+        <p class="hero-desc">
+          Sono le <strong>07:00</strong> sul campo centrale in terra rossa. Il capogiardiniere
+          <strong>Fiorello Secco</strong> e l'inserviente <strong>Jessica Munteanu</strong> trovano
+          qualcosa di sconvolgente... ma ciò che succede subito dopo non ha spiegazione.
+        </p>
+      </div>
+
+      <div>
+        <button class="btn btn-primary" id="btnStart">Inizia l'Atto 2 →</button>
+        <p class="hero-note">Dal romanzo di <strong>Fabrizio e Roberto Costantini</strong> • Marsilio</p>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 2: STANZA VIVA -->
+    <section class="screen" id="screenRoom">
+      <div class="scene-head">
+        <h2 class="serif">Campo Centrale · Ore 07:00</h2>
+        <p id="sceneHint">Esplora il corpo sul centrale (<strong>1</strong>), poi corri in segreteria (<strong>2</strong>).</p>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-flash" id="stageFlash"></div>
+        <svg class="stage-svg" viewBox="0 0 440 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campo da tennis centrale del Circolo Colonna all'alba">
+          <defs>
+            <linearGradient id="skyDawn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7ea3c4"/>
+              <stop offset="68%" stop-color="#b9cfe0"/>
+              <stop offset="100%" stop-color="#f1dec7"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo alba -->
+          <rect width="440" height="106" fill="url(#skyDawn)"/>
+          <!-- Sole pallido mattutino -->
+          <circle cx="96" cy="48" r="24" fill="#fff5d9" opacity="0.55"/>
+
+          <!-- Alberi e siepi sullo sfondo -->
+          <g>
+            <circle cx="28" cy="84" r="26" fill="#2c5947"/>
+            <circle cx="72" cy="76" r="30" fill="#1b4d3e"/>
+            <circle cx="126" cy="84" r="24" fill="#3a6b57"/>
+            <circle cx="182" cy="82" r="28" fill="#1b4d3e"/>
+            <circle cx="238" cy="86" r="22" fill="#2c5947"/>
+            <circle cx="290" cy="82" r="26" fill="#3a6b57"/>
+            <rect x="0" y="92" width="440" height="16" fill="#264d3e"/>
+          </g>
+
+          <!-- Prato e vialetto a sinistra/destra -->
+          <rect x="0" y="106" width="440" height="114" fill="#4f6d58"/>
+
+          <!-- Vialetto ghiaia verso l'ingresso / ritorno -->
+          <polygon points="0,196 150,156 172,220 0,220" fill="#dfd5c3" opacity="0.9"/>
+
+          <!-- Campo da tennis in terra rossa ("il centrale") -->
+          <polygon points="18,214 96,108 318,108 358,214" fill="#c15a3a"/>
+          <!-- Righe bianche -->
+          <polygon points="34,208 106,114 308,114 342,208" fill="none" stroke="#fffaf0" stroke-width="2.2"/>
+          <line x1="72" y1="158" x2="326" y2="158" stroke="#fffaf0" stroke-width="1.8" opacity="0.85"/>
+          <line x1="208" y1="114" x2="188" y2="208" stroke="#fffaf0" stroke-width="1.8"/>
+
+          <!-- Rete bianca -->
+          <line x1="74" y1="152" x2="328" y2="152" stroke="#132938" stroke-width="2"/>
+          <line x1="74" y1="142" x2="328" y2="142" stroke="#fffaf0" stroke-width="2.2"/>
+          <rect x="70" y="140" width="4" height="22" fill="#132938"/>
+          <rect x="328" y="140" width="4" height="22" fill="#132938"/>
+
+          <!-- Casetta della segreteria / direzione sulla destra -->
+          <g>
+            <rect x="338" y="72" width="90" height="62" fill="#f3e9d2" stroke="#132938" stroke-width="2"/>
+            <polygon points="332,72 383,46 434,72" fill="#9c4227" stroke="#132938" stroke-width="1.8"/>
+            <rect x="352" y="96" width="22" height="38" fill="#5b3727" stroke="#132938" stroke-width="1.5"/>
+            <rect x="386" y="88" width="26" height="20" rx="2" fill="#cfe4f0" stroke="#132938" stroke-width="1.5"/>
+            <!-- Insegna piccola -->
+            <rect x="348" y="78" width="70" height="10" rx="2" fill="#132938"/>
+            <text x="383" y="85.5" text-anchor="middle" font-size="6" font-weight="800" fill="#f2d283">SEGRETERIA</text>
+          </g>
+
+          <!-- Sagoma Franco Urbino riverso a "X" sul centrale -->
+          <g id="francoBodyGroup" transform="translate(182, 168) rotate(-7)">
+            <!-- Ombra a terra -->
+            <ellipse cx="0" cy="10" rx="28" ry="10" fill="#7c2f1b" opacity="0.5"/>
+            <!-- Braccia larghe a X -->
+            <line x1="-10" y1="-2" x2="-26" y2="-11" stroke="#132938" stroke-width="5" stroke-linecap="round"/>
+            <line x1="10" y1="-2" x2="26" y2="-11" stroke="#132938" stroke-width="5" stroke-linecap="round"/>
+            <!-- Gambe larghe a X + mocassini -->
+            <line x1="-6" y1="12" x2="-18" y2="25" stroke="#1b262c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="6" y1="12" x2="18" y2="25" stroke="#1b262c" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="-20" cy="26" r="3" fill="#4f2c1d"/>
+            <circle cx="20" cy="26" r="3" fill="#4f2c1d"/>
+            <!-- Giacca blu -->
+            <path d="M-11 -6 L11 -6 L8 14 L-8 14 Z" fill="#132938" stroke="#c99738" stroke-width="1"/>
+            <!-- Testa -->
+            <circle cx="0" cy="-14" r="7" fill="#e8c7a3"/>
+            <path d="M-7 -15 C-7 -22, 7 -22, 7 -15" fill="#6f7a7d"/>
+          </g>
+        </svg>
+
+        <!-- Fiorello Secco (con aspirafoglie) -->
+        <div class="walker fiorello" id="fiorelloWalker" style="left: 26%;">
+          <svg viewBox="0 0 56 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="28" cy="74" rx="13" ry="3.5" fill="#000" opacity="0.3"/>
+            <rect x="20" y="54" width="6" height="19" rx="3" fill="#2e3b38"/>
+            <rect x="30" y="54" width="6" height="19" rx="3" fill="#222e2b"/>
+            <path d="M15 32 L41 32 L38 56 L18 56 Z" fill="#3a6b57" stroke="#132938" stroke-width="1.2"/>
+            <!-- Gilet lavoro -->
+            <path d="M19 32 L25 32 L25 56 L18 56 Z" fill="#c99738"/>
+            <path d="M31 32 L37 32 L38 56 L31 56 Z" fill="#c99738"/>
+            <circle cx="28" cy="20" r="10" fill="#e4be97"/>
+            <!-- Cappellino -->
+            <path d="M18 16 C18 9, 38 9, 38 16 Z" fill="#1b4d3e"/>
+            <rect x="26" y="15" width="16" height="3" rx="1.5" fill="#132938"/>
+            <!-- Aspirafoglie -->
+            <rect x="39" y="42" width="14" height="6" rx="2" fill="#132938"/>
+            <line x1="40" y1="45" x2="54" y2="54" stroke="#6f7a7d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Jessica Munteanu (con mocio) -->
+        <div class="walker jessica" id="jessicaWalker" style="left: 60%;">
+          <svg viewBox="0 0 56 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="28" cy="74" rx="13" ry="3.5" fill="#000" opacity="0.3"/>
+            <rect x="21" y="55" width="5.5" height="18" rx="2.5" fill="#1f3136"/>
+            <rect x="29.5" y="55" width="5.5" height="18" rx="2.5" fill="#18272b"/>
+            <path d="M16 32 L40 32 L37 56 L19 56 Z" fill="#5c7c6f" stroke="#132938" stroke-width="1.2"/>
+            <circle cx="28" cy="20" r="9.5" fill="#ecc9a5"/>
+            <path d="M18 19 C18 9, 38 9, 38 19 C34 14, 22 14, 18 19 Z" fill="#6d4c33"/>
+            <!-- Mocio -->
+            <line x1="12" y1="24" x2="10" y2="70" stroke="#c99738" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M4 70 Q10 64 16 70 Z" fill="#f6efe0"/>
+          </svg>
+        </div>
+
+        <!-- 3 HOTSPOT DISTANZIATI (no overlap con 1/2/3 o fumetti "...") -->
+        <!-- (1) Corpo a X sul campo centrale -->
+        <button class="hotspot-btn recommended" id="hs-corpo" style="left: 42%; top: 68%;" aria-label="Corpo sul campo centrale">
+          <span class="hs-top-slot" id="slot-corpo"><span class="hs-pill">VAI QUI</span></span>
+          <span class="hs-dot" id="dot-corpo">1</span>
+        </button>
+
+        <!-- (2) Casetta della segreteria -->
+        <button class="hotspot-btn" id="hs-segreteria" style="left: 84%; top: 44%;" aria-label="Casetta della segreteria">
+          <span class="hs-top-slot" id="slot-segreteria"><span class="hs-bubble">...</span></span>
+          <span class="hs-dot" id="dot-segreteria">2</span>
+        </button>
+
+        <!-- (3) Vialetto di ritorno al campo -->
+        <button class="hotspot-btn locked" id="hs-ritorno" style="left: 16%; top: 76%;" aria-label="Vialetto di ritorno al campo">
+          <span class="hs-top-slot" id="slot-ritorno"><span class="hs-bubble">...</span></span>
+          <span class="hs-dot" id="dot-ritorno">3</span>
+        </button>
+      </div>
+
+      <!-- CARD HOTSPOT BASSE (1–2 righe, badge inline senza a capo) -->
+      <div class="clue-cards">
+        <button class="clue-card recommended" id="card-corpo">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-corpo">1</span>
+            <div class="clue-text">
+              <div class="clue-name">Corpo a "X" sul centrale</div>
+              <div class="clue-meta">Fiorello e Jessica vicino alla rete</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-corpo">Vai qui</span>
+        </button>
+
+        <button class="clue-card" id="card-segreteria">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-segreteria">2</span>
+            <div class="clue-text">
+              <div class="clue-name">Casetta della segreteria</div>
+              <div class="clue-meta">Telefono fisso per i carabinieri</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-segreteria">In attesa</span>
+        </button>
+
+        <button class="clue-card locked" id="card-ritorno">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-ritorno">3</span>
+            <div class="clue-text">
+              <div class="clue-name">Vialetto di ritorno al campo</div>
+              <div class="clue-meta">Ultima occhiata prima dell'ingresso</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-ritorno">Bloccato</span>
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" id="btnToQuiz" style="display:none; margin-top:auto;">Vai alla domanda lampo →</button>
+    </section>
+
+    <!-- SCHERMATA 3: MICRO-DOMANDA LAMPO -->
+    <section class="screen quiz-screen" id="screenQuiz">
+      <div>
+        <span class="eyebrow">Colpo di scena • Obiettivi 3/3</span>
+        <div class="quiz-card">
+          <h2 class="quiz-question serif">Come può essere scomparso un cadavere in pochi minuti?</h2>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-opt" data-ok="false">Ha preso il bus 32 per tornare a casa in ciabatte</button>
+            <button class="quiz-opt" data-ok="false">È uno scherzo di Halloween organizzato dai soci del tennis</button>
+            <button class="quiz-opt" data-ok="true">Qualcuno lo ha spostato... oppure non era davvero morto</button>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnToFinal" style="display:none;">Scopri il gancio per l'Atto 3 →</button>
+    </section>
+
+    <!-- SCHERMATA 4: CHIUSURA -->
+    <section class="screen final-screen" id="screenFinal">
+      <div>
+        <span class="eyebrow">Atto 2 Completato • Il Campo è Vuoto</span>
+        <h2 class="serif" style="font-size:22px; color:var(--navy); margin-bottom:8px; line-height:1.15;">Un mistero senza corpo.</h2>
+        <div class="final-hook">
+          La segnalazione parte verso i carabinieri, ma il <strong>maresciallo Mastroianni</strong> è
+          in ferie a risolvere i guai del nipote al liceo... Prossima tappa:
+          <strong>Atto 3 — "Il Maresciallo in Ferie"</strong>.
+        </div>
+      </div>
+
+      <div class="final-recap">
+        <strong>Riepilogo Atto 2 (3/3):</strong><br />
+        • Il corpo a "X" di Franco Urbino in giacca blu e mocassini<br />
+        • La chiamata dal telefono fisso senza toccare nulla<br />
+        • Il campo centrale trovato completamente vuoto al ritorno
+      </div>
+
+      <div class="final-actions">
+        <a class="btn btn-primary" href="atto3.html" style="text-decoration:none;">Vai all'Atto 3 →</a>
+        <button class="btn btn-gold" id="btnCta">Scopri il romanzo (Marsilio)</button>
+        <button class="btn btn-ghost" id="btnReplay">↺ Rigioca Atto 2</button>
+        <div class="toast-note" id="toastNote"></div>
+      </div>
+    </section>
+
+    <!-- OVERLAY VISUAL NOVEL -->
+    <div class="vn-overlay" id="vnOverlay" role="dialog" aria-modal="true" aria-label="Dialogo">
+      <div class="vn-topbar">
+        <span id="vnSceneLabel">Scena</span>
+        <button class="vn-close" id="vnClose" aria-label="Chiudi">×</button>
+      </div>
+
+      <div class="vn-stage">
+        <div class="portrait-slot" id="slotLeft"></div>
+        <div class="portrait-slot" id="slotRight"></div>
+      </div>
+
+      <div class="vn-box-wrap">
+        <div class="vn-dialogue-box">
+          <div class="vn-speaker-tag" id="vnSpeaker">Nome</div>
+          <div class="vn-text" id="vnText"></div>
+          <div class="vn-controls">
+            <span class="vn-step" id="vnStep">1/3</span>
+            <button class="vn-next-btn" id="vnNext">Avanti ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST / BRUSIO RAPIDO -->
+    <div class="toast-overlay" id="toastOverlay" role="dialog" aria-modal="true" aria-label="Nota rapida">
+      <div class="toast-card">
+        <h3 class="serif" id="toastTitle">Attendi</h3>
+        <p id="toastBody"></p>
+        <button class="btn btn-secondary" id="toastClose">Ok, torna al campo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* --- RITRATTI SVG A BUSTO --- */
+    function portraitSVG(character) {
+      const svgs = {
+        fiorello: `
+          <svg class="portrait-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 220 C26 162, 54 144, 90 144 C126 144, 154 162, 156 220 Z" fill="#3a6b57"/>
+            <path d="M46 146 L72 146 L72 220 L38 220 Z" fill="#c99738"/>
+            <path d="M108 146 L134 146 L142 220 L108 220 Z" fill="#c99738"/>
+            <rect x="76" y="122" width="28" height="28" rx="10" fill="#deb48c"/>
+            <ellipse cx="90" cy="84" rx="33" ry="40" fill="#e4be97"/>
+            <!-- Cappellino da lavoro -->
+            <path d="M56 72 C56 38, 124 38, 124 72 Z" fill="#1b4d3e"/>
+            <path d="M84 68 L138 74 L132 82 L84 78 Z" fill="#132938"/>
+            <circle cx="77" cy="86" r="3.2" fill="#1c2c32"/>
+            <circle cx="103" cy="86" r="3.2" fill="#1c2c32"/>
+            <path d="M78 106 Q90 112 102 106" stroke="#6f4a36" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        jessica: `
+          <svg class="portrait-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 220 C30 164, 56 146, 90 146 C124 146, 150 164, 152 220 Z" fill="#5c7c6f"/>
+            <path d="M72 146 L90 182 L108 146 Z" fill="#f6efe0"/>
+            <rect x="78" y="122" width="24" height="28" rx="9" fill="#ebcaa7"/>
+            <ellipse cx="90" cy="84" rx="30" ry="38" fill="#f0d2b2"/>
+            <path d="M56 86 C56 38, 124 38, 124 86 C118 60, 108 52, 90 52 C72 52, 62 60, 56 86 Z" fill="#6d4c33"/>
+            <circle cx="78" cy="84" r="3.1" fill="#1c2c32"/>
+            <circle cx="102" cy="84" r="3.1" fill="#1c2c32"/>
+            <path d="M71 75 Q78 72 85 75" stroke="#4f3724" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M95 75 Q102 72 109 75" stroke="#4f3724" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M81 106 Q90 103 99 106" stroke="#8a4437" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        campo: `
+          <svg class="portrait-svg" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="28" width="152" height="122" rx="10" fill="#c15a3a" stroke="#f2d283" stroke-width="4"/>
+            <polygon points="30,136 58,48 122,48 150,136" fill="#c96545" stroke="#fffaf0" stroke-width="2.5"/>
+            <line x1="46" y1="90" x2="134" y2="90" stroke="#fffaf0" stroke-width="2.5"/>
+            <text x="90" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#fffaf0">VUOTO!</text>
+          </svg>
+        `
+      };
+      return svgs[character] || "";
+    }
+
+    /* --- SCENE VISUAL NOVEL --- */
+    const SCENES = {
+      corpo: {
+        label: "Scena 1 · Il corpo sul centrale",
+        lines: [
+          {
+            speaker: "Fiorello Secco",
+            left: "fiorello",
+            right: "jessica",
+            active: "left",
+            text: "«Ma che è, uno scherzo di Halloween? O il presidente ha esagerato con lo champagne ieri sera...»"
+          },
+          {
+            speaker: "Jessica Munteanu",
+            left: "fiorello",
+            right: "jessica",
+            active: "right",
+            text: "«Altro che sbornia, Fiorello. Guarda la faccia: è morto stecchito, bianco come un cadavere.»"
+          }
+        ]
+      },
+      segreteria: {
+        label: "Scena 2 · Casetta della segreteria",
+        lines: [
+          {
+            speaker: "Jessica Munteanu",
+            left: "fiorello",
+            right: "jessica",
+            active: "right",
+            text: "«Non tocchiamo niente! Usiamo il telefono fisso qui in segreteria e chiamiamo subito i carabinieri.»"
+          },
+          {
+            speaker: "Fiorello Secco",
+            left: "fiorello",
+            right: "jessica",
+            active: "left",
+            text: "«Va bene, ci penso io... Speriamo che arrivino prima che si sveglino i soci.»"
+          }
+        ]
+      },
+      ritorno: {
+        label: "Scena 3 · Colpo di scena!",
+        lines: [
+          {
+            speaker: "Fiorello Secco",
+            left: "fiorello",
+            right: "campo",
+            active: "left",
+            text: "«Un attimo... ma dove sta?! Qui ci stava due minuti fa, giacca blu e mocassini!»"
+          },
+          {
+            speaker: "Jessica Munteanu",
+            left: "jessica",
+            right: "campo",
+            active: "left",
+            text: "«È sparito nel nulla. Il campo centrale è completamente vuoto...»"
+          }
+        ]
+      }
+    };
+
+    /* --- STATO --- */
+    const done = new Set();
+    let activeKey = null;
+    let lineIdx = 0;
+
+    const screenHero = document.getElementById("screenHero");
+    const screenRoom = document.getElementById("screenRoom");
+    const screenQuiz = document.getElementById("screenQuiz");
+    const screenFinal = document.getElementById("screenFinal");
+    const goalCount = document.getElementById("goalCount");
+    const progressFill = document.getElementById("progressFill");
+    const sceneHint = document.getElementById("sceneHint");
+    const francoBodyGroup = document.getElementById("francoBodyGroup");
+    const stageFlash = document.getElementById("stageFlash");
+    const fiorelloWalker = document.getElementById("fiorelloWalker");
+    const jessicaWalker = document.getElementById("jessicaWalker");
+    const btnToQuiz = document.getElementById("btnToQuiz");
+
+    const vnOverlay = document.getElementById("vnOverlay");
+    const vnSceneLabel = document.getElementById("vnSceneLabel");
+    const slotLeft = document.getElementById("slotLeft");
+    const slotRight = document.getElementById("slotRight");
+    const vnSpeaker = document.getElementById("vnSpeaker");
+    const vnText = document.getElementById("vnText");
+    const vnStep = document.getElementById("vnStep");
+    const vnNext = document.getElementById("vnNext");
+
+    const toastOverlay = document.getElementById("toastOverlay");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastBody = document.getElementById("toastBody");
+
+    function showScreen(el) {
+      [screenHero, screenRoom, screenQuiz, screenFinal].forEach((s) => s.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function nextRecommended() {
+      if (!done.has("corpo")) return "corpo";
+      if (!done.has("segreteria")) return "segreteria";
+      if (!done.has("ritorno")) return "ritorno";
+      return null;
+    }
+
+    function updateUI() {
+      const rec = nextRecommended();
+      const map = [
+        { key: "corpo", num: "1" },
+        { key: "segreteria", num: "2" },
+        { key: "ritorno", num: "3" }
+      ];
+
+      // Riposizionamento dinamico: dopo 1 e 2, il Punto 3 si sposta al posto del Punto 1
+      const hsCorpo = document.getElementById("hs-corpo");
+      const hsRitorno = document.getElementById("hs-ritorno");
+      const move3To1 = done.has("corpo") && done.has("segreteria");
+
+      if (move3To1) {
+        hsCorpo.classList.add("hidden-spot");
+        hsRitorno.style.left = "42%";
+        hsRitorno.style.top = "68%";
+      } else {
+        hsCorpo.classList.remove("hidden-spot");
+        hsRitorno.style.left = "16%";
+        hsRitorno.style.top = "76%";
+      }
+
+      map.forEach(({ key, num }) => {
+        const hs = document.getElementById(`hs-${key}`);
+        const card = document.getElementById(`card-${key}`);
+        const dot = document.getElementById(`dot-${key}`);
+        const badge = document.getElementById(`badge-${key}`);
+        const status = document.getElementById(`status-${key}`);
+        const slot = document.getElementById(`slot-${key}`);
+
+        const isDone = done.has(key);
+        const isRec = key === rec;
+        const isLocked = key === "ritorno" && !done.has("segreteria");
+
+        hs.classList.toggle("done", isDone);
+        hs.classList.toggle("recommended", isRec);
+        hs.classList.toggle("locked", isLocked);
+
+        card.classList.toggle("done", isDone);
+        card.classList.toggle("recommended", isRec);
+        card.classList.toggle("locked", isLocked);
+
+        dot.textContent = isDone ? "✓" : num;
+        badge.textContent = isDone ? "✓" : num;
+
+        if (isDone) {
+          status.textContent = "Fatto";
+          slot.innerHTML = "";
+        } else if (isRec) {
+          status.textContent = key === "ritorno" ? "Campo vuoto" : "Vai qui";
+          slot.innerHTML = `<span class="hs-pill">${key === "ritorno" ? "CAMPO VUOTO — CONTROLLA" : "VAI QUI"}</span>`;
+        } else if (isLocked) {
+          status.textContent = "Bloccato";
+          slot.innerHTML = `<span class="hs-bubble">...</span>`;
+        } else {
+          status.textContent = "In attesa";
+          slot.innerHTML = `<span class="hs-bubble">...</span>`;
+        }
+      });
+
+      // Sposta leggermente Fiorello e Jessica in base alla fase
+      if (rec === "corpo") {
+        fiorelloWalker.style.left = "28%";
+        jessicaWalker.style.left = "58%";
+        sceneHint.innerHTML = 'Esplora il corpo sul centrale (<strong>1</strong>), poi corri in segreteria (<strong>2</strong>).';
+      } else if (rec === "segreteria") {
+        fiorelloWalker.style.left = "66%";
+        jessicaWalker.style.left = "76%";
+        sceneHint.innerHTML = 'Corri alla casetta della segreteria (<strong>2</strong>) per chiamare i carabinieri.';
+      } else if (rec === "ritorno") {
+        fiorelloWalker.style.left = "22%";
+        jessicaWalker.style.left = "33%";
+        sceneHint.innerHTML = 'Campo vuoto! Il punto <strong>3</strong> ha preso il posto dell\'<strong>1</strong>: controlla!';
+      } else {
+        sceneHint.innerHTML = 'Tutti gli obiettivi completati! Passa alla domanda lampo.';
+      }
+
+      goalCount.textContent = `${done.size}/3`;
+      progressFill.style.width = `${(done.size / 3) * 100}%`;
+      btnToQuiz.style.display = done.size === 3 ? "inline-flex" : "none";
+    }
+
+    function openToast(title, body) {
+      toastTitle.textContent = title;
+      toastBody.textContent = body;
+      toastOverlay.classList.add("open");
+    }
+
+    function handleClick(key) {
+      if (key === "segreteria" && !done.has("corpo")) {
+        openToast(
+          "Toc toc... silenzio.",
+          "«Toc toc... Nessuno risponde.» Cri... cri... cri... Solo i grilli cantano nell'alba deserta del Circolo Colonna. Prima controlla il campo centrale (1)."
+        );
+        return;
+      }
+      if (key === "ritorno" && (!done.has("corpo") || !done.has("segreteria"))) {
+        openToast(
+          "Qualcosa di strano sta per accadere...",
+          "Torna qui dopo aver scoperto il corpo sul campo centrale (1) e chiamato i carabinieri in segreteria (2)."
+        );
+        return;
+      }
+
+      if (key === "segreteria" && done.has("corpo") && !done.has("segreteria")) {
+        // Scomparsa graduale del corpo subito all'apertura della conversazione del Punto 2
+        openVN(key);
+        setTimeout(() => {
+          francoBodyGroup.classList.add("vanished");
+        }, 120);
+        return;
+      }
+
+      openVN(key);
+    }
+
+    function openVN(key) {
+      activeKey = key;
+      lineIdx = 0;
+      vnSceneLabel.textContent = SCENES[key].label;
+      renderLine(true);
+      vnOverlay.classList.add("open");
+    }
+
+    function renderLine(isFirst) {
+      const scene = SCENES[activeKey];
+      const line = scene.lines[lineIdx];
+
+      if (isFirst || slotLeft.dataset.char !== line.left) {
+        slotLeft.innerHTML = portraitSVG(line.left);
+        slotLeft.dataset.char = line.left;
+        slotLeft.classList.remove("enter-left");
+        void slotLeft.offsetWidth;
+        slotLeft.classList.add("enter-left");
+      }
+
+      if (isFirst || slotRight.dataset.char !== line.right) {
+        slotRight.innerHTML = portraitSVG(line.right);
+        slotRight.dataset.char = line.right;
+        slotRight.classList.remove("enter-right");
+        void slotRight.offsetWidth;
+        slotRight.classList.add("enter-right");
+      }
+
+      slotLeft.classList.toggle("speaking", line.active === "left");
+      slotRight.classList.toggle("speaking", line.active === "right");
+      vnSpeaker.textContent = line.speaker;
+      vnText.textContent = line.text;
+      vnStep.textContent = `${lineIdx + 1}/${scene.lines.length}`;
+      vnNext.textContent = lineIdx < scene.lines.length - 1 ? "Avanti ▸" : "Chiudi ✓";
+    }
+
+    function nextLine() {
+      const scene = SCENES[activeKey];
+      if (lineIdx < scene.lines.length - 1) {
+        lineIdx += 1;
+        renderLine(false);
+      } else {
+        done.add(activeKey);
+        vnOverlay.classList.remove("open");
+        updateUI();
+        if (done.size === 3) {
+          setTimeout(() => showScreen(screenQuiz), 320);
+        }
+      }
+    }
+
+    function resetGame() {
+      done.clear();
+      francoBodyGroup.classList.remove("vanished");
+      document.querySelectorAll(".quiz-opt").forEach((b) => {
+        b.classList.remove("wrong", "correct");
+      });
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("show");
+      fb.textContent = "";
+      document.getElementById("btnToFinal").style.display = "none";
+      document.getElementById("toastNote").textContent = "";
+      updateUI();
+      showScreen(screenRoom);
+    }
+
+    /* --- EVENTI --- */
+    document.getElementById("btnStart").addEventListener("click", () => {
+      updateUI();
+      showScreen(screenRoom);
+    });
+
+    ["corpo", "segreteria", "ritorno"].forEach((k) => {
+      document.getElementById(`hs-${k}`).addEventListener("click", () => handleClick(k));
+      document.getElementById(`card-${k}`).addEventListener("click", () => handleClick(k));
+    });
+
+    vnNext.addEventListener("click", nextLine);
+    document.getElementById("vnClose").addEventListener("click", () => vnOverlay.classList.remove("open"));
+    document.getElementById("toastClose").addEventListener("click", () => toastOverlay.classList.remove("open"));
+    btnToQuiz.addEventListener("click", () => showScreen(screenQuiz));
+
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isOk = btn.dataset.ok === "true";
+        const fb = document.getElementById("quizFeedback");
+        document.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("wrong", "correct"));
+
+        if (isOk) {
+          btn.classList.add("correct");
+          fb.textContent = "Esatto! Un corpo scomparso dal centrale di prima mattina è un mistero degno del maresciallo Mastroianni.";
+          fb.classList.add("show");
+          document.getElementById("btnToFinal").style.display = "inline-flex";
+        } else {
+          btn.classList.add("wrong");
+          fb.textContent = "AHAHA, bella fantasia! Ma al Circolo Colonna la realtà è più strana... riprova!";
+          fb.classList.add("show");
+        }
+      });
+    });
+
+    document.getElementById("btnToFinal").addEventListener("click", () => showScreen(screenFinal));
+    document.getElementById("btnReplay").addEventListener("click", resetGame);
+    document.getElementById("btnCta").addEventListener("click", () => {
+      document.getElementById("toastNote").textContent = "Qui si aprirà la scheda del romanzo (Marsilio)!";
+    });
+  </script>
+</body>
+</html>

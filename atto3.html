@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mistero al Circolo Colonna — Atto 3: Il Maresciallo in Ferie</title>
+  <style>
+    :root {
+      --bg-outer: #0c191d;
+      --paper: #f6efe0;
+      --paper-card: #fffaf0;
+      --navy: #132938;
+      --navy-deep: #0b1c24;
+      --bordeaux: #b53a2a;
+      --bordeaux-dark: #872518;
+      --gold: #c99738;
+      --gold-light: #f2d283;
+      --ink: #162e34;
+      --ink-soft: #4e6368;
+      --emerald: #1b4d3e;
+      --emerald-light: #e9f4ee;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(201, 151, 62, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 88%, rgba(139, 38, 53, 0.18), transparent 44%),
+        var(--bg-outer);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* Frame verticale mobile-first coordinato agli Atti 1 e 2 */
+    .app-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 580px;
+      max-height: 95vh;
+      background: var(--paper);
+      border-radius: 22px;
+      box-shadow: var(--shadow), 0 0 0 2px rgba(201, 151, 56, 0.44);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* TESTATA INFORMATIVA COMPATTA */
+    .hud {
+      background: var(--navy);
+      color: #fffdf8;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+      z-index: 6;
+    }
+
+    .hud-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      background: rgba(255, 253, 248, 0.12);
+      border: 1px solid rgba(255, 253, 248, 0.24);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--bordeaux));
+      transition: width 0.35s ease;
+    }
+
+    /* CORPO PRINCIPALE (STANZA VIVA) */
+    .main-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* SCENA PRINCIPALE SVG MULTILIVELLO */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: #2c211b;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+      flex-shrink: 0;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Stati espressivi dinamici di Presciutto nella Stanza Viva */
+    #presciuttoFace {
+      transition: fill 0.3s ease;
+    }
+
+    /* Respiro sagome nella Stanza Viva */
+    .puppet-idle {
+      transform-origin: center bottom;
+      animation: idleBob 3.4s ease-in-out infinite;
+    }
+
+    .puppet-idle.d1 {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    #presciuttoGroup.shaking {
+      animation: shakeHard 0.22s ease-in-out infinite;
+      transform-origin: 205px 135px;
+    }
+
+    @keyframes shakeHard {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    /* Animazione vibrazione smartphone */
+    .phone-buzz {
+      transform-origin: 278px 156px;
+      animation: buzzPhone 1.7s ease-in-out infinite;
+    }
+
+    @keyframes buzzPhone {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      74% { transform: rotate(-7deg); }
+      78% { transform: rotate(7deg); }
+      82% { transform: rotate(-5deg); }
+      86% { transform: rotate(5deg); }
+      90% { transform: rotate(0deg); }
+    }
+
+    /* Fumetto comic animato dell'Appuntato Alighieri */
+    #callerBubbleGroup {
+      transform-origin: 278px 148px;
+      opacity: 0;
+      transform: translateY(12px) scale(0.72);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #callerBubbleGroup.active-call {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+      animation: bubbleFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.02); }
+    }
+
+    /* HOTSPOT INTERATTIVI */
+    .hotspot-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 52px;
+      min-height: 52px;
+      padding: 4px;
+    }
+
+    .hs-top-slot {
+      min-height: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hs-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid #fffdf8;
+      background: rgba(30, 41, 59, 0.92);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.36);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .hotspot-btn.recommended .hs-dot {
+      background: var(--bordeaux);
+      color: #fffdf8;
+      animation: pulseGold 1.7s infinite;
+    }
+
+    .hotspot-btn.done .hs-dot {
+      background: var(--emerald);
+      border-color: #d6f3e8;
+      color: #fffdf8;
+      animation: none;
+    }
+
+    .hotspot-btn.locked .hs-dot {
+      background: rgba(79, 93, 115, 0.85);
+      color: #e2e8f0;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0.92), 0 4px 10px rgba(0, 0, 0, 0.36); }
+      70% { box-shadow: 0 0 0 10px rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.36); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0), 0 4px 10px rgba(0, 0, 0, 0.36); }
+    }
+
+    .hs-pill {
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--gold-light);
+      color: var(--navy-deep);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+    }
+
+    /* CARD HOTSPOT COMPATTE */
+    .hotspot-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hs-chip {
+      background: var(--paper-card);
+      border: 1.5px solid rgba(30, 41, 59, 0.16);
+      border-radius: 10px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hs-chip.recommended {
+      border-color: var(--gold);
+      background: #fff6df;
+    }
+
+    .hs-chip.done {
+      background: var(--emerald-light);
+      border-color: rgba(27, 77, 62, 0.45);
+    }
+
+    .hs-chip.locked {
+      opacity: 0.72;
+    }
+
+    .hs-chip-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .hs-chip-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hs-chip.done .hs-chip-sub {
+      color: var(--emerald);
+    }
+
+    /* CARD INTRODUCTIVA NELLA STANZA VIVA */
+    .room-note-card {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px 13px 11px;
+      box-shadow: 0 8px 20px rgba(15, 48, 40, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .room-note-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--bordeaux);
+      color: #fffdf8;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .room-note-text {
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink);
+    }
+
+    .final-hook {
+      background: var(--navy);
+      color: #fffdf8;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .final-hook strong {
+      color: var(--gold-light);
+    }
+
+    /* PULSANTI */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bordeaux), var(--bordeaux-dark));
+      color: #fffdf8;
+      box-shadow: 0 5px 14px rgba(135, 37, 24, 0.34);
+    }
+
+    .btn-ghost {
+      background: rgba(19, 41, 56, 0.08);
+      color: var(--navy);
+      border: 1px solid rgba(19, 41, 56, 0.22);
+      padding: 6px 12px;
+      font-size: 10.5px;
+    }
+
+    /* BARRA INFERIORE */
+    .bottom-bar {
+      background: #efe6d3;
+      border-top: 1px solid rgba(19, 41, 56, 0.14);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bottom-note {
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* OVERLAY VISUAL NOVEL — IDENTICO AGLI ATTI 1 E 2 */
+    .vn-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 36, 44, 0.92) 0%, rgba(11, 24, 30, 0.97) 100%);
+      backdrop-filter: blur(5px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 30;
+      animation: fadeCutscene 0.22s ease;
+    }
+
+    .vn-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeCutscene {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .vn-topbar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(242, 210, 131, 0.26);
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .vn-close {
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(255, 250, 240, 0.28);
+      color: #fffaf0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .vn-stage {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 10px 12px 0;
+      gap: 8px;
+      overflow: hidden;
+      min-height: 150px;
+    }
+
+    .portrait-slot {
+      width: 48%;
+      max-width: 185px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: opacity 0.26s ease, filter 0.26s ease, transform 0.28s ease;
+      opacity: 0.45;
+      filter: brightness(0.72) saturate(0.78);
+      transform: translateY(6px) scale(0.93);
+      transform-origin: bottom center;
+    }
+
+    .portrait-slot.empty {
+      visibility: hidden;
+    }
+
+    .portrait-slot svg {
+      width: 100%;
+      height: auto;
+      max-height: 190px;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+    }
+
+    .portrait-slot.speaking {
+      opacity: 1;
+      filter: brightness(1.06) saturate(1.08);
+      transform: translateY(0) scale(1.03);
+      z-index: 2;
+      animation: speakingBob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes speakingBob {
+      0%, 100% { transform: scale(1.03) translateY(0px); }
+      50% { transform: scale(1.04) translateY(-4px); }
+    }
+
+    .portrait-slot.enter-left {
+      animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .portrait-slot.enter-right {
+      animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .portrait-slot.speaking.enter-left {
+      animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both, speakingBob 2.2s ease-in-out 0.34s infinite;
+    }
+
+    .portrait-slot.speaking.enter-right {
+      animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both, speakingBob 2.2s ease-in-out 0.34s infinite;
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-30px) translateY(8px) scale(0.95); opacity: 0; }
+      to { transform: translateX(0) translateY(0) scale(1.03); opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(30px) translateY(8px) scale(0.95); opacity: 0; }
+      to { transform: translateX(0) translateY(0) scale(1.03); opacity: 1; }
+    }
+
+    .portrait-slot.shake {
+      animation: portraitShake 0.24s ease-in-out infinite;
+    }
+
+    @keyframes portraitShake {
+      0%, 100% { transform: scale(1.03) translate(0, 0); }
+      25% { transform: scale(1.03) translate(-3px, 0); }
+      75% { transform: scale(1.03) translate(3px, 0); }
+    }
+
+    /* BOX DIALOGO E SCELTE IN BASSO (MAI TAGLIATO) */
+    .vn-box-wrap {
+      padding: 14px 12px 14px;
+      background: linear-gradient(180deg, rgba(11, 24, 30, 0) 0%, rgba(11, 24, 30, 0.94) 24%);
+      flex-shrink: 0;
+    }
+
+    .vn-dialogue-box {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 13px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 295px;
+      overflow-y: auto;
+    }
+
+    .vn-speaker-tag {
+      align-self: flex-start;
+      background: var(--bordeaux);
+      color: #fffdf8;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+    }
+
+    .dialogue-stage-note {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--ink-soft);
+      line-height: 1.3;
+    }
+
+    .vn-text {
+      font-size: 13.5px;
+      line-height: 1.44;
+      color: var(--ink);
+    }
+
+    .pop-in {
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SCELTE RAPIDE STILE BANDERSNATCH */
+    .b-timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 2px 0;
+    }
+
+    .b-timer-label {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+      white-space: nowrap;
+    }
+
+    .b-timer-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(19, 41, 56, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .b-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold), var(--bordeaux));
+      transition: width 0.08s linear;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid rgba(19, 41, 56, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.32;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      background: #fff8e6;
+    }
+
+    .choice-btn.canon {
+      border-color: var(--gold);
+      background: #fff6df;
+    }
+
+    .choice-badge {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+      background: rgba(181, 58, 42, 0.12);
+      color: var(--bordeaux-dark);
+    }
+
+    .choice-btn.canon .choice-badge {
+      background: var(--emerald);
+      color: #fffdf8;
+    }
+
+    .feedback-banner {
+      background: #fff1ee;
+      border-left: 4px solid var(--bordeaux);
+      border-radius: 0 8px 8px 0;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .vn-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      gap: 8px;
+    }
+
+    .vn-step {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+    }
+
+    .vn-next-btn {
+      background: linear-gradient(135deg, var(--bordeaux), var(--bordeaux-dark));
+      color: #fffdf8;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-height: 650px) {
+      .stage-wrap { height: 215px; }
+      .portrait-slot svg { max-height: 145px; }
+      .vn-dialogue-box { max-height: 260px; padding: 11px 11px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame" role="application" aria-label="Mistero al Circolo Colonna - Atto 3">
+    <!-- TESTATA INFORMATIVA COMPATTA -->
+    <header class="hud">
+      <div class="hud-title">Atto 3 — Il Maresciallo in Ferie</div>
+      <div class="hud-pills">
+        <span class="pill">Ven 30 ott, 08:00</span>
+        <span class="pill">🔎 <span id="goalCount">0/3</span></span>
+      </div>
+    </header>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- LIVELLO 1: STANZA VIVA -->
+    <main class="main-body">
+      <div class="stage-wrap" id="roomStage">
+        <svg class="stage-svg" viewBox="0 0 440 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ufficio del preside Presciutto con crocefisso, foto di Alex Del Piero tra Papa e Presidente della Repubblica, smartphone di Mastroianni e uscita verso la Pandina elettrica">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4e392e" />
+              <stop offset="55%" stop-color="#3a281f" />
+              <stop offset="100%" stop-color="#241813" />
+            </linearGradient>
+            <linearGradient id="morningRay" x1="0" y1="0" x2="1" y2="0.85">
+              <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.34" />
+              <stop offset="65%" stop-color="#f2d283" stop-opacity="0.10" />
+              <stop offset="100%" stop-color="#f2d283" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2e1e17" />
+              <stop offset="100%" stop-color="#170e0a" />
+            </linearGradient>
+            <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8c5840" />
+              <stop offset="100%" stop-color="#5b3625" />
+            </linearGradient>
+            <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fa3c4" />
+              <stop offset="100%" stop-color="#f6dec0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Parete e boiserie -->
+          <rect width="440" height="240" fill="url(#wallGrad)" />
+          <rect x="0" y="138" width="440" height="40" fill="#2d1e18" opacity="0.72" />
+          <line x1="0" y1="138" x2="440" y2="138" stroke="#c9973e" stroke-width="1.2" opacity="0.55" />
+
+          <!-- Pavimento -->
+          <rect x="0" y="176" width="440" height="64" fill="url(#floorGrad)" />
+          <line x1="0" y1="176" x2="440" y2="176" stroke="#c9973e" stroke-width="2" />
+
+          <!-- Finestra mattino romano con cupole e nuvole -->
+          <g>
+            <rect x="12" y="18" width="90" height="106" rx="4" fill="#9bbad6" stroke="#c9973e" stroke-width="3" />
+            <rect x="14" y="20" width="86" height="102" fill="url(#skyWin)" />
+            <circle cx="80" cy="40" r="11" fill="#fff6d6" opacity="0.9" />
+            <ellipse cx="38" cy="42" rx="14" ry="5" fill="#fffdf8" opacity="0.75" />
+            <ellipse cx="52" cy="40" rx="11" ry="4" fill="#fffdf8" opacity="0.65" />
+            <path d="M14 102 L34 86 L56 94 L76 80 L100 94 L100 122 L14 122 Z" fill="#8b5a48" opacity="0.78" />
+            <path d="M40 88 C40 74, 54 74, 54 88 Z" fill="#6e4738" opacity="0.88" />
+            <line x1="47" y1="70" x2="47" y2="75" stroke="#6e4738" stroke-width="1.5" />
+            <line x1="57" y1="18" x2="57" y2="124" stroke="#c9973e" stroke-width="2" />
+            <line x1="12" y1="72" x2="102" y2="72" stroke="#c9973e" stroke-width="2" />
+            <rect x="8" y="124" width="98" height="6" rx="2" fill="#6e4432" stroke="#c9973e" stroke-width="1.2" />
+          </g>
+
+          <!-- Fascio di luce radente del primo mattino -->
+          <polygon points="102,22 340,122 340,192 102,124" fill="url(#morningRay)" />
+
+          <!-- Libreria con faldoni d'archivio -->
+          <g>
+            <rect x="110" y="96" width="44" height="42" rx="2" fill="#2a1b14" stroke="#c9973e" stroke-width="1.2" />
+            <line x1="110" y1="117" x2="154" y2="117" stroke="#c9973e" stroke-width="1.2" />
+            <rect x="114" y="101" width="7" height="14" rx="1" fill="#8b2635" />
+            <rect x="123" y="101" width="7" height="14" rx="1" fill="#c9973e" />
+            <rect x="132" y="101" width="7" height="14" rx="1" fill="#3b556e" />
+            <rect x="141" y="101" width="7" height="14" rx="1" fill="#5c7c6f" />
+            <rect x="114" y="120" width="8" height="15" rx="1" fill="#c9973e" />
+            <rect x="124" y="120" width="9" height="15" rx="1" fill="#8b2635" />
+            <rect x="135" y="120" width="8" height="15" rx="1" fill="#3b556e" />
+          </g>
+
+          <!-- PARETE DIETRO PRESCIUTTO: CROCEFISSO IN ALTO + FOTO DEL PIERO TRA PAPA E PRESIDENTE -->
+          <g>
+            <rect x="206" y="14" width="6" height="32" rx="1" fill="#6e4432" stroke="#c9973e" stroke-width="1" />
+            <rect x="197" y="21" width="24" height="6" rx="1" fill="#6e4432" stroke="#c9973e" stroke-width="1" />
+            <circle cx="209" cy="24" r="2.2" fill="#f2d283" />
+
+            <!-- Ritratto del Papa -->
+            <rect x="159" y="54" width="24" height="30" rx="2" fill="#1e293b" stroke="#c9973e" stroke-width="1.5" />
+            <rect x="162" y="57" width="18" height="24" fill="#f5f0e6" />
+            <circle cx="171" cy="66" r="4" fill="#e8c7a3" />
+            <path d="M164 81 C164 73, 178 73, 178 81 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6" />
+            <path d="M167 62 Q171 59 175 62" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.6" />
+
+            <!-- FOTO DI ALEX DEL PIERO -->
+            <rect x="187" y="51" width="44" height="36" rx="2" fill="#111827" stroke="#c9973e" stroke-width="2.2" />
+            <rect x="190" y="54" width="38" height="30" fill="#e8e4da" />
+            <rect x="198" y="64" width="5" height="16" fill="#111" />
+            <rect x="206" y="64" width="5" height="16" fill="#111" />
+            <rect x="214" y="64" width="5" height="16" fill="#111" />
+            <circle cx="209" cy="60" r="3.5" fill="#e6c29c" />
+            <line x1="198" y1="67" x2="192" y2="59" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="219" y1="67" x2="225" y2="59" stroke="#111" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="190" y="77" width="38" height="7" fill="#111827" />
+            <text x="209" y="83" text-anchor="middle" font-size="4.8" font-weight="900" fill="#f2d283">DEL PIERO 10</text>
+
+            <!-- Ritratto del Presidente della Repubblica -->
+            <rect x="235" y="54" width="24" height="30" rx="2" fill="#1e293b" stroke="#c9973e" stroke-width="1.5" />
+            <rect x="238" y="57" width="18" height="24" fill="#d9e2ec" />
+            <circle cx="247" cy="66" r="4" fill="#e8c7a3" />
+            <path d="M240 81 C240 73, 254 73, 254 81 Z" fill="#1e293b" />
+            <path d="M244 63 Q247 60 250 63" fill="#94a3b8" />
+          </g>
+
+          <!-- Gagliardetto bianconero -->
+          <g>
+            <line x1="274" y1="22" x2="302" y2="22" stroke="#c9973e" stroke-width="2.5" />
+            <polygon points="276,24 300,24 288,70" fill="#111" stroke="#c9973e" stroke-width="1.4" />
+            <line x1="284" y1="24" x2="284" y2="58" stroke="#fffdf8" stroke-width="4" />
+            <line x1="292" y1="24" x2="292" y2="58" stroke="#fffdf8" stroke-width="4" />
+          </g>
+
+          <!-- Porta verso la Pandina elettrica di Patrizia -->
+          <g>
+            <rect x="350" y="24" width="76" height="152" rx="2" fill="#5a392b" stroke="#c9973e" stroke-width="2.4" />
+            <rect x="360" y="36" width="56" height="58" fill="#43291e" stroke="#c9973e" stroke-width="1.2" />
+            <circle cx="362" cy="106" r="4" fill="#f2d283" />
+            <rect x="364" y="114" width="48" height="20" rx="4" fill="#9bbad6" stroke="#1e293b" stroke-width="1.4" />
+            <text x="388" y="127" text-anchor="middle" font-size="6" font-weight="900" fill="#1e293b">PANDINA EV</text>
+          </g>
+
+          <!-- PRESIDE PRESCIUTTO ("PROSCIUTTO") -->
+          <g id="presciuttoGroup" class="puppet-idle">
+            <ellipse cx="209" cy="158" rx="24" ry="5" fill="#0f0906" opacity="0.38" />
+            <path d="M185 162 Q209 128 233 162 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
+            <polygon points="207,138 211,138 212,158 206,158" fill="#8b2635" />
+            <circle id="presciuttoFace" cx="209" cy="120" r="12.5" fill="#e8c7a3" />
+            <path d="M197 116 C197 104, 221 104, 221 116" fill="#6f7a7d" />
+            <rect x="199.5" y="118" width="7.5" height="5" rx="1" fill="none" stroke="#1e293b" stroke-width="1.2" />
+            <rect x="211" y="118" width="7.5" height="5" rx="1" fill="none" stroke="#1e293b" stroke-width="1.2" />
+            <path id="presciuttoMouth" d="M204 128 Q209 126 214 128" stroke="#6f4a36" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          </g>
+
+          <!-- MASTROIANNI & FLAVIO -->
+          <g class="puppet-idle d1">
+            <ellipse cx="86" cy="180" rx="40" ry="6" fill="#0f0906" opacity="0.45" />
+            <circle cx="68" cy="138" r="11.5" fill="#e6c29c" />
+            <path d="M62 143 Q68 140 74 143" stroke="#3b2b24" stroke-width="2.2" fill="none" />
+            <path d="M50 178 Q68 149 86 178 Z" fill="#8b2635" />
+            <rect x="62" y="149" width="12" height="6" rx="2" fill="#1e293b" />
+            <circle cx="108" cy="142" r="9.5" fill="#efd0b0" />
+            <path d="M99 138 C99 128, 117 128, 117 138" fill="#4e3829" />
+            <path d="M95 178 Q108 154 121 178 Z" fill="#3b556e" />
+          </g>
+
+          <!-- Scrivania in legno con lampada ad alone caldo -->
+          <rect x="132" y="158" width="184" height="14" rx="3" fill="url(#deskTopGrad)" stroke="#c9973e" stroke-width="1.5" />
+          <rect x="142" y="172" width="164" height="52" fill="#46291c" />
+          <g>
+            <ellipse cx="164" cy="159" rx="24" ry="5" fill="#fff3c4" opacity="0.35" />
+            <rect x="150" y="154" width="16" height="4" rx="2" fill="#c9973e" />
+            <line x1="158" y1="154" x2="156" y2="138" stroke="#c9973e" stroke-width="2.2" />
+            <path d="M148 138 L164 138 L160 130 L152 130 Z" fill="#1b4d3e" stroke="#c9973e" stroke-width="1.2" />
+          </g>
+
+          <!-- Smartphone vibrante sulla scrivania -->
+          <g class="phone-buzz">
+            <rect x="270" y="152" width="18" height="11" rx="2" fill="#1e293b" stroke="#f2d283" stroke-width="1.3" />
+            <rect x="273" y="154" width="12" height="7" rx="1" fill="#7dd3fc" />
+          </g>
+
+          <!-- FUMETTO COMIC ANIMATO: APPUNTATO ALIGHIERI IN DIVISA -->
+          <g id="callerBubbleGroup">
+            <path d="M273 147 Q279 142 285 147" stroke="#f2d283" stroke-width="1.6" fill="none" stroke-linecap="round" />
+            <path d="M236 86 Q236 78 244 78 L322 78 Q330 78 330 86 L330 128 Q330 136 322 136 L286 136 L279 148 L274 136 L244 136 Q236 136 236 128 Z" fill="#fffdf8" stroke="#1e293b" stroke-width="2.2" />
+            <circle cx="258" cy="103" r="9.5" fill="#e8c7a3" />
+            <path d="M247 98 L269 98 L267 91 L249 91 Z" fill="#1e293b" />
+            <rect x="247" y="97" width="22" height="2.5" fill="#8b2635" />
+            <path d="M258 91 L260 96 L258 97 L256 96 Z" fill="#c9973e" />
+            <path d="M245 128 C246 116, 251 113, 258 113 C265 113, 270 116, 271 128 Z" fill="#111827" />
+            <line x1="258" y1="113" x2="258" y2="128" stroke="#8b2635" stroke-width="2" />
+            <circle cx="255" cy="103" r="1.4" fill="#1e293b" />
+            <circle cx="261" cy="103" r="1.4" fill="#1e293b" />
+            <ellipse cx="258" cy="108" rx="2.2" ry="1.8" fill="#8b2635" />
+            <text x="300" y="96" text-anchor="middle" font-size="7.2" font-weight="900" fill="#8b2635">ALIGHIERI</text>
+            <text x="300" y="107" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e293b">C'è un morto</text>
+            <text x="300" y="116" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e293b">al Circolo...</text>
+            <text x="300" y="125" text-anchor="middle" font-size="6.4" font-weight="800" fill="#8b2635">ma è sparito!</text>
+          </g>
+        </svg>
+
+        <!-- HOTSPOT INTERATTIVI -->
+        <button class="hotspot-btn recommended" id="hs-1" style="left: 47%; top: 56%;" aria-label="1: Presciutto e Flavio">
+          <span class="hs-top-slot" id="slot-1"><span class="hs-pill">VAI QUI</span></span>
+          <span class="hs-dot" id="dot-1">1</span>
+        </button>
+
+        <button class="hotspot-btn locked" id="hs-2" style="left: 64%; top: 68%;" aria-label="2: Smartphone di Mastroianni">
+          <span class="hs-top-slot" id="slot-2"></span>
+          <span class="hs-dot" id="dot-2">2</span>
+        </button>
+
+        <button class="hotspot-btn locked" id="hs-3" style="left: 88%; top: 54%;" aria-label="3: Uscita e Pandina EV">
+          <span class="hs-top-slot" id="slot-3"></span>
+          <span class="hs-dot" id="dot-3">3</span>
+        </button>
+      </div>
+
+      <!-- SELETTORI RAPIDI HOTSPOT -->
+      <div class="hotspot-bar">
+        <button class="hs-chip recommended" id="chip-1">
+          <span class="hs-chip-title">1. Presidenza</span>
+          <span class="hs-chip-sub" id="sub-1">Attivo</span>
+        </button>
+        <button class="hs-chip locked" id="chip-2">
+          <span class="hs-chip-title">2. Smartphone</span>
+          <span class="hs-chip-sub" id="sub-2">In attesa</span>
+        </button>
+        <button class="hs-chip locked" id="chip-3">
+          <span class="hs-chip-title">3. Pandina EV</span>
+          <span class="hs-chip-sub" id="sub-3">In attesa</span>
+        </button>
+      </div>
+
+      <!-- NOTE / INTRODUZIONE NELLA STANZA VIVA -->
+      <section class="room-note-card" aria-live="polite">
+        <span class="room-note-tag" id="roomTag">Atto 3 · Intro</span>
+        <div class="room-note-text" id="roomText">
+          Il maresciallo <strong>Massimo Mastroianni</strong> è in ferie ma è stato convocato dal preside
+          <strong>Giulio Cesare Presciutto</strong> («Prosciutto») per una rissa del nipote <strong>Flavio</strong>.
+          Tocca l'hotspot <strong>1</strong> per aprire il confronto a bivi rapidi!
+        </div>
+        <div id="finalHookBox" class="final-hook" style="display:none;">
+          Mentre Mastroianni si mette in moto in silenzio elettrico, dall'altra parte di Roma entra in scena la
+          <strong>Capitana Viola Ballarin</strong>...
+          <a class="btn btn-primary" href="atto4.html" style="display:flex; margin-top:10px; text-decoration:none;">Vai all'Atto 4 →</a>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+          <span class="vn-step" id="stepIndicator">Step 0/3</span>
+          <button class="btn btn-primary" id="btnRoomAction">Inizia scena 1 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BARRA INFERIORE -->
+    <footer class="bottom-bar">
+      <span class="bottom-note">Da <em>Mistero al Circolo Colonna</em></span>
+      <button class="btn btn-ghost" id="btnReplay">↺ Rigioca Atto 3</button>
+    </footer>
+
+    <!-- LIVELLO 2: OVERLAY VISUAL NOVEL (STILE ATTI 1 E 2) -->
+    <div class="vn-overlay" id="vnOverlay" role="dialog" aria-modal="true" aria-label="Scena dialogata">
+      <div class="vn-topbar">
+        <span id="vnSceneLabel">Ufficio di Presidenza</span>
+        <button class="vn-close" id="vnClose" aria-label="Torna alla stanza">← Stanza</button>
+      </div>
+
+      <div class="vn-stage">
+        <div class="portrait-slot empty" id="portraitLeft"></div>
+        <div class="portrait-slot empty" id="portraitRight"></div>
+      </div>
+
+      <div class="vn-box-wrap">
+        <div class="vn-dialogue-box">
+          <span class="vn-speaker-tag" id="speakerTag">Maresciallo</span>
+          <div class="dialogue-stage-note" id="stageNote"></div>
+          <div class="vn-text" id="dialogueText"></div>
+          <div id="choicesContainer" class="choices-list" style="display:none;"></div>
+          <div id="feedbackBanner" class="feedback-banner" style="display:none;"></div>
+          <div class="vn-controls">
+            <span class="vn-step" id="vnStep">1/5</span>
+            <button class="vn-next-btn" id="btnNext">Avanti ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Stato di avanzamento */
+    const completed = new Set();
+    let currentHotspot = null;
+    let lineIndex = 0;
+    let activeSequence = [];
+    let bandersnatchTimer = null;
+
+    function clearBandersnatchTimer() {
+      if (bandersnatchTimer) {
+        clearInterval(bandersnatchTimer);
+        bandersnatchTimer = null;
+      }
+    }
+
+    function startBandersnatchTimer(durationMs, onExpire) {
+      clearBandersnatchTimer();
+      const fill = document.getElementById("bTimerFill");
+      const secLabel = document.getElementById("bTimerSec");
+      const start = Date.now();
+      bandersnatchTimer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const pct = Math.max(0, 100 - (elapsed / durationMs) * 100);
+        const rem = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
+        if (fill) fill.style.width = `${pct}%`;
+        if (secLabel) secLabel.textContent = `${rem}s`;
+        if (elapsed >= durationMs) {
+          clearBandersnatchTimer();
+          if (typeof onExpire === "function") onExpire();
+        }
+      }, 80);
+    }
+
+    /* Riferimenti DOM */
+    const goalCount = document.getElementById("goalCount");
+    const progressFill = document.getElementById("progressFill");
+    const roomTag = document.getElementById("roomTag");
+    const roomText = document.getElementById("roomText");
+    const finalHookBox = document.getElementById("finalHookBox");
+    const stepIndicator = document.getElementById("stepIndicator");
+    const btnRoomAction = document.getElementById("btnRoomAction");
+    const btnReplay = document.getElementById("btnReplay");
+
+    const presciuttoFace = document.getElementById("presciuttoFace");
+    const presciuttoMouth = document.getElementById("presciuttoMouth");
+    const presciuttoGroup = document.getElementById("presciuttoGroup");
+    const callerBubbleGroup = document.getElementById("callerBubbleGroup");
+
+    /* Riferimenti Overlay VN */
+    const vnOverlay = document.getElementById("vnOverlay");
+    const vnSceneLabel = document.getElementById("vnSceneLabel");
+    const vnClose = document.getElementById("vnClose");
+    const portraitLeft = document.getElementById("portraitLeft");
+    const portraitRight = document.getElementById("portraitRight");
+    const speakerTag = document.getElementById("speakerTag");
+    const stageNote = document.getElementById("stageNote");
+    const dialogueText = document.getElementById("dialogueText");
+    const choicesContainer = document.getElementById("choicesContainer");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const vnStep = document.getElementById("vnStep");
+    const btnNext = document.getElementById("btnNext");
+
+    /* Generatore ritratti SVG a mezzo busto espressivi */
+    function renderPortraitSVG(charId, expr = "neutral") {
+      if (charId === "mastroianni") {
+        const mouth =
+          expr === "diplomatic"
+            ? `<path d="M72 95 Q84 101 96 95" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+            : expr === "perplexed"
+            ? `<path d="M73 97 Q84 93 95 97" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+            : `<path d="M73 96 Q84 97 95 96" stroke="#5a3c2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        const brows =
+          expr === "diplomatic"
+            ? `<path d="M66 72 Q73 68 79 73" stroke="#2d241f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+               <path d="M89 73 Q95 68 102 72" stroke="#2d241f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+            : `<path d="M66 72 L79 73" stroke="#2d241f" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+               <path d="M89 73 L102 72" stroke="#2d241f" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+        return `
+          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 180 C22 132, 46 116, 84 116 C122 116, 146 132, 150 180 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+            <path d="M52 116 L66 154 L44 180 L28 180 Z" fill="#0f172a" opacity="0.55"/>
+            <path d="M116 116 L102 154 L124 180 L140 180 Z" fill="#0f172a" opacity="0.55"/>
+            <rect x="65" y="108" width="38" height="32" rx="8" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="67" y="122" width="34" height="58" fill="#2b374a"/>
+            <rect x="74" y="96" width="20" height="20" rx="5" fill="#d9b08c"/>
+            <ellipse cx="84" cy="76" rx="28" ry="33" fill="#e6c29c" stroke="#6e4c36" stroke-width="1.4"/>
+            <path d="M56 70 C56 44, 112 44, 112 70 C106 54, 62 54, 56 70 Z" fill="#2e2623"/>
+            <circle cx="56" cy="78" r="5" fill="#e6c29c"/>
+            <circle cx="112" cy="78" r="5" fill="#e6c29c"/>
+            ${brows}
+            <circle cx="73" cy="80" r="2.8" fill="#1e293b"/>
+            <circle cx="95" cy="80" r="2.8" fill="#1e293b"/>
+            <path d="M84 80 L82 90 L87 90" stroke="#a67c5b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      if (charId === "presciutto") {
+        const faceColor = expr === "red" ? "#e05a4f" : expr === "pale" ? "#f2ece6" : "#ecc8a6";
+        const veins =
+          expr === "red"
+            ? `<path d="M62 110 Q66 116 64 124 M106 110 Q102 116 104 124" stroke="#7f1d1d" stroke-width="2" fill="none"/>`
+            : "";
+        const mouth =
+          expr === "happy"
+            ? `<path d="M70 94 Q84 106 98 94" stroke="#6b3e2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+            : expr === "red"
+            ? `<ellipse cx="84" cy="96" rx="10" ry="6" fill="#7f1d1d" stroke="#450a0a" stroke-width="1.5"/>`
+            : expr === "pale"
+            ? `<path d="M72 97 Q84 91 96 97" stroke="#6b3e2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+            : `<path d="M72 96 L96 96" stroke="#6b3e2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+        return `
+          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 180 C12 126, 40 112, 84 112 C128 112, 156 126, 160 180 Z" fill="#475569" stroke="#1e293b" stroke-width="2.2"/>
+            <polygon points="84,120 68,180 100,180" fill="#f8fafc"/>
+            <polygon points="80,122 88,122 92,180 76,180" fill="#8b2635"/>
+            <line x1="78" y1="142" x2="90" y2="152" stroke="#f2d283" stroke-width="2.4"/>
+            <line x1="77" y1="162" x2="91" y2="172" stroke="#f2d283" stroke-width="2.4"/>
+            <rect x="68" y="98" width="32" height="22" rx="6" fill="${faceColor}"/>
+            ${veins}
+            <ellipse cx="84" cy="76" rx="31" ry="33" fill="${faceColor}" stroke="#6e4c36" stroke-width="1.4"/>
+            <path d="M53 72 C53 45, 115 45, 115 72 C108 56, 60 56, 53 72 Z" fill="#737d85"/>
+            <rect x="63" y="72" width="17" height="12" rx="2" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2"/>
+            <rect x="88" y="72" width="17" height="12" rx="2" fill="rgba(255,255,255,0.2)" stroke="#1e293b" stroke-width="2"/>
+            <line x1="80" y1="77" x2="88" y2="77" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="71.5" cy="78" r="2.4" fill="#1e293b"/>
+            <circle cx="96.5" cy="78" r="2.4" fill="#1e293b"/>
+            <circle cx="84" cy="87" r="4.2" fill="${expr === "red" ? "#b91c1c" : "#dfad92"}" opacity="0.72"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      if (charId === "flavio") {
+        const mouth =
+          expr === "smirk"
+            ? `<path d="M74 96 Q86 101 98 92" stroke="#5a3c2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+            : expr === "angry"
+            ? `<path d="M73 98 Q84 91 95 98" stroke="#5a3c2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+            : `<path d="M75 96 L93 96" stroke="#5a3c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        return `
+          <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 180 C28 134, 48 122, 84 122 C120 122, 140 134, 144 180 Z" fill="#3b556e" stroke="#1e293b" stroke-width="2.2"/>
+            <path d="M68 122 L84 148 L100 122 Z" fill="#8b2635"/>
+            <rect x="75" y="102" width="18" height="22" rx="5" fill="#e6be9a"/>
+            <ellipse cx="84" cy="78" rx="25" ry="29" fill="#f0d0b0" stroke="#7c563a" stroke-width="1.3"/>
+            <path d="M58 72 C56 42, 112 40, 110 72 C104 54, 90 50, 72 56 C66 58, 60 64, 58 72 Z" fill="#4a3425"/>
+            <path d="M68 72 L78 75" stroke="#3a281d" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M100 72 L90 75" stroke="#3a281d" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="74" cy="80" r="2.6" fill="#1e293b"/>
+            <circle cx="94" cy="80" r="2.6" fill="#1e293b"/>
+            ${mouth}
+          </svg>
+        `;
+      }
+
+      // Appuntato Alighieri in divisa
+      return `
+        <svg viewBox="0 0 168 180" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 180 C24 132, 46 118, 84 118 C122 118, 144 132, 148 180 Z" fill="#111827" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="84" y1="120" x2="84" y2="180" stroke="#8b2635" stroke-width="4.5"/>
+          <rect x="44" y="126" width="18" height="7" rx="2" fill="#8b2635"/>
+          <rect x="106" y="126" width="18" height="7" rx="2" fill="#8b2635"/>
+          <rect x="75" y="100" width="18" height="20" rx="5" fill="#d9b08c"/>
+          <ellipse cx="84" cy="78" rx="26" ry="29" fill="#e8c7a3" stroke="#6e4c36" stroke-width="1.3"/>
+          <path d="M52 60 L116 60 L108 38 L60 38 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="52" y="57" width="64" height="6" fill="#8b2635"/>
+          <path d="M84 40 L89 52 L84 55 L79 52 Z" fill="#c9973e"/>
+          <path d="M56 63 Q84 70 112 63" fill="#0f172a"/>
+          <path d="M68 74 L79 77" stroke="#2d241f" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M100 74 L89 77" stroke="#2d241f" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="74" cy="81" r="2.6" fill="#1e293b"/>
+          <circle cx="94" cy="81" r="2.6" fill="#1e293b"/>
+          <path d="M74 96 Q84 92 94 97" stroke="#6b3e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function setPresciuttoMood(mood) {
+      presciuttoGroup.classList.remove("shaking");
+      if (mood === "red") {
+        presciuttoFace.setAttribute("fill", "#e05a4f");
+        presciuttoMouth.setAttribute("d", "M203 129 Q209 123 215 129");
+        presciuttoGroup.classList.add("shaking");
+      } else if (mood === "pale") {
+        presciuttoFace.setAttribute("fill", "#f2ece6");
+        presciuttoMouth.setAttribute("d", "M204 128 Q209 124 214 128");
+        presciuttoGroup.classList.add("shaking");
+      } else if (mood === "happy") {
+        presciuttoFace.setAttribute("fill", "#e8c7a3");
+        presciuttoMouth.setAttribute("d", "M203 126 Q209 132 215 126");
+      } else {
+        presciuttoFace.setAttribute("fill", "#e8c7a3");
+        presciuttoMouth.setAttribute("d", "M204 128 Q209 126 214 128");
+      }
+    }
+
+    function closeCutscene() {
+      clearBandersnatchTimer();
+      vnOverlay.classList.remove("open");
+    }
+
+    function renderPortraits(step) {
+      const left = step.left;
+      const right = step.right;
+
+      if (left) {
+        const leftChanged = portraitLeft.dataset.char !== left.id;
+        portraitLeft.className = "portrait-slot" + (step.activeSide === "left" ? " speaking" : "") + (left.shake ? " shake" : "");
+        portraitLeft.innerHTML = renderPortraitSVG(left.id, left.expr);
+        if (leftChanged) {
+          portraitLeft.dataset.char = left.id;
+          void portraitLeft.offsetWidth;
+          portraitLeft.classList.add("enter-left");
+        }
+      } else {
+        portraitLeft.className = "portrait-slot empty";
+        portraitLeft.dataset.char = "";
+        portraitLeft.innerHTML = "";
+      }
+
+      if (right) {
+        const rightChanged = portraitRight.dataset.char !== right.id;
+        portraitRight.className = "portrait-slot" + (step.activeSide === "right" ? " speaking" : "") + (right.shake ? " shake" : "");
+        portraitRight.innerHTML = renderPortraitSVG(right.id, right.expr);
+        if (rightChanged) {
+          portraitRight.dataset.char = right.id;
+          void portraitRight.offsetWidth;
+          portraitRight.classList.add("enter-right");
+        }
+      } else {
+        portraitRight.className = "portrait-slot empty";
+        portraitRight.dataset.char = "";
+        portraitRight.innerHTML = "";
+      }
+    }
+
+    /* Script fedele al Capitolo 3 */
+    const SCRIPT_1 = [
+      {
+        sceneLabel: "Ufficio di Presidenza",
+        speaker: "Preside Presciutto",
+        note: "Fa un gesto marziale alzando il braccio e puntando l'indice alle sue spalle.",
+        text: "«Guardi, ispettore Mastroianni, se Flavio non lo espello è solo per questo.»",
+        mood: "normal",
+        left: { id: "mastroianni", expr: "neutral" },
+        right: { id: "presciutto", expr: "neutral" },
+        activeSide: "right"
+      },
+      {
+        sceneLabel: "Ufficio di Presidenza",
+        speaker: "Flavio",
+        note: "Scatta in piedi con aria spavalda.",
+        text: "«Quel pallone gonfiato!»",
+        mood: "normal",
+        left: { id: "flavio", expr: "angry" },
+        right: { id: "presciutto", expr: "neutral" },
+        activeSide: "left"
+      },
+      {
+        sceneLabel: "Equivoco del Crocefisso",
+        speaker: "Preside Presciutto",
+        note: "Le vene del collo si ingrossano: è rosso paonazzo in viso!",
+        text: "«Blasfemia! Bestemmia! Tu...»",
+        mood: "red",
+        left: { id: "flavio", expr: "smirk" },
+        right: { id: "presciutto", expr: "red", shake: true },
+        activeSide: "right"
+      },
+      {
+        sceneLabel: "La Foto di Del Piero",
+        speaker: "Maresciallo Mastroianni",
+        note: "Interviene subito con calma per disinnescare il malinteso.",
+        text: "«Signor preside, Flavio non intendeva offendere il Signore Gesù. Vede, il suo dito non indicava il crocefisso, ma la foto sotto. E Flavio è della Roma.»",
+        mood: "normal",
+        left: { id: "mastroianni", expr: "diplomatic" },
+        right: { id: "presciutto", expr: "pale" },
+        activeSide: "left"
+      },
+      {
+        sceneLabel: "Sacrilegio Bianconero",
+        speaker: "Preside Presciutto",
+        note: "Impallidisce e trema guardando la foto di Alex Del Piero tra il Papa e il Presidente!",
+        text: "«Come osi insultare...» (la voce gli si strozza in falsetto).",
+        mood: "pale",
+        left: { id: "mastroianni", expr: "diplomatic" },
+        right: { id: "presciutto", expr: "pale", shake: true },
+        activeSide: "right",
+        branchKey: "del_piero_bivio"
+      }
+    ];
+
+    const CANON_FOLLOWUP = [
+      {
+        sceneLabel: "Cuore Bianconero",
+        speaker: "Preside Presciutto",
+        note: "Si rasserena e sorride, ripensando alla rivista Cuore bianconero.",
+        text: "«Certo, è una vera disgrazia. Adesso pure il papa americano tifa Roma, cose da pazzi. Purtroppo, persino in una scuola come questa ce ne sono troppi di romanisti, vengono da Testaccio o da Garbatella...»",
+        mood: "happy",
+        left: { id: "mastroianni", expr: "diplomatic" },
+        right: { id: "presciutto", expr: "happy" },
+        activeSide: "right"
+      },
+      {
+        sceneLabel: "Ufficio di Presidenza",
+        speaker: "Preside Presciutto",
+        note: "Si rivolge a Flavio con tono disteso.",
+        text: "«Allora, Flavio: questa è una scuola con dei valori morali importanti, se vuoi fare a botte iscriviti altrove.»",
+        mood: "happy",
+        left: { id: "flavio", expr: "neutral" },
+        right: { id: "presciutto", expr: "happy" },
+        activeSide: "right"
+      },
+      {
+        sceneLabel: "Corridoio del Liceo",
+        speaker: "Flavio",
+        note: "Una volta usciti dall'ufficio, Flavio gli rivolge un sorrisetto di scherno.",
+        text: "«L'hai preso per il culo! Bravo! Vi insegnano bene a raccontare fregnacce a voi carabinieri!»",
+        mood: "happy",
+        left: { id: "mastroianni", expr: "perplexed" },
+        right: { id: "flavio", expr: "smirk" },
+        activeSide: "right",
+        completeId: 1
+      }
+    ];
+
+    const SCRIPT_2 = [
+      {
+        sceneLabel: "Chiamata di Servizio",
+        speaker: "Maresciallo Mastroianni",
+        note: "Risponde al cellulare in vivavoce guardando l'orologio.",
+        text: "«Alighieri, lo sai che io sarei in ferie...»",
+        callBubble: true,
+        left: { id: "mastroianni", expr: "perplexed" },
+        right: { id: "alighieri", expr: "sarcastic" },
+        activeSide: "left",
+        branchKey: "ferie_bivio"
+      },
+      {
+        sceneLabel: "Chiamata di Servizio",
+        speaker: "Appuntato Alighieri",
+        note: "In divisa da carabiniere, col suo sarcasmo toscano.",
+        text: "«È che c'è un morto, maresciallo. Forse ammazzato. Zona nostra, sfiga.»",
+        callBubble: true,
+        left: { id: "mastroianni", expr: "neutral" },
+        right: { id: "alighieri", expr: "sarcastic" },
+        activeSide: "right"
+      },
+      {
+        sceneLabel: "Il Morto Scomparso",
+        speaker: "Appuntato Alighieri",
+        note: "Dopo che Mastroianni risponde «Va bene, vengo subito.»",
+        text: "«Faccia pure con comodo. Tanto il morto se n'è andato! Al Circolo Colonna — dicono sia il presidente Franco Urbino.»",
+        callBubble: true,
+        left: { id: "mastroianni", expr: "perplexed" },
+        right: { id: "alighieri", expr: "sarcastic" },
+        activeSide: "right",
+        completeId: 2
+      }
+    ];
+
+    const ALIGHIERI_FERIE_DEFENSE = [
+      {
+        sceneLabel: "Chiamata di Servizio",
+        speaker: "Maresciallo Mastroianni",
+        note: "Tenta un'ultima difesa delle sue ferie prima di cedere al dovere.",
+        text: "«C'è la Capitana, c'è il Nucleo... io oggi avevo solo un nipote e una spaghettata.»",
+        callBubble: true,
+        left: { id: "mastroianni", expr: "perplexed" },
+        right: { id: "alighieri", expr: "sarcastic" },
+        activeSide: "left"
+      }
+    ];
+
+    const SCRIPT_3 = [
+      {
+        sceneLabel: "Bar di Nando · Pandina EV",
+        speaker: "Maresciallo Mastroianni",
+        note: "Afferra dal bar di Nando pizza bianca e mortazza e sale a fatica sulla Pandina elettrica della sorella Patrizia.",
+        text: "Spingi il pedale e non si sente neanche il motore... ferie rimandate, direzione Circolo Colonna!",
+        left: { id: "mastroianni", expr: "diplomatic" },
+        right: null,
+        activeSide: "left",
+        isFinal: true,
+        completeId: 3
+      }
+    ];
+
+    function updateHotspotUI() {
+      const count = completed.size;
+      goalCount.textContent = `${count}/3`;
+      progressFill.style.width = `${(count / 3) * 100}%`;
+      stepIndicator.textContent = `Step ${count}/3`;
+
+      [1, 2, 3].forEach((id) => {
+        const hs = document.getElementById(`hs-${id}`);
+        const dot = document.getElementById(`dot-${id}`);
+        const slot = document.getElementById(`slot-${id}`);
+        const chip = document.getElementById(`chip-${id}`);
+        const sub = document.getElementById(`sub-${id}`);
+
+        const isDone = completed.has(id);
+        const isUnlocked = id === 1 || completed.has(id - 1);
+        const isRec = !isDone && isUnlocked;
+
+        hs.classList.toggle("done", isDone);
+        hs.classList.toggle("recommended", isRec);
+        hs.classList.toggle("locked", !isUnlocked && !isDone);
+
+        chip.classList.toggle("done", isDone);
+        chip.classList.toggle("recommended", isRec);
+        chip.classList.toggle("locked", !isUnlocked && !isDone);
+
+        dot.textContent = isDone ? "✓" : String(id);
+        slot.innerHTML = isRec ? `<span class="hs-pill">VAI QUI</span>` : "";
+
+        if (isDone) sub.textContent = "Fatto";
+        else if (isRec) sub.textContent = "Attivo";
+        else sub.textContent = "In attesa";
+      });
+
+      if (completed.has(1) && !completed.has(2)) {
+        callerBubbleGroup.classList.add("active-call");
+        roomTag.textContent = "Hotspot 2 attivo";
+        roomText.innerHTML = "Lo smartphone di Mastroianni vibra sulla scrivania: è l'<strong>appuntato Alighieri</strong>! Tocca l'hotspot <strong>2</strong>.";
+        finalHookBox.style.display = "none";
+        btnRoomAction.textContent = "Rispondi (2) →";
+        btnRoomAction.onclick = () => startHotspot(2);
+      } else if (completed.has(2) && !completed.has(3)) {
+        callerBubbleGroup.classList.remove("active-call");
+        roomTag.textContent = "Hotspot 3 attivo";
+        roomText.innerHTML = "Un morto scomparso al Circolo Colonna! Tocca la porta verso la <strong>Pandina EV</strong> (<strong>3</strong>).";
+        finalHookBox.style.display = "none";
+        btnRoomAction.textContent = "Esci verso la Pandina (3) →";
+        btnRoomAction.onclick = () => startHotspot(3);
+      } else if (completed.size === 3) {
+        callerBubbleGroup.classList.remove("active-call");
+        roomTag.textContent = "Atto 3 Completato";
+        roomText.innerHTML = "Hai superato il bivio bianconero con Presciutto e risposto alla chiamata d'emergenza.";
+        finalHookBox.style.display = "block";
+        btnRoomAction.textContent = "↺ Rigioca Atto 3";
+        btnRoomAction.onclick = resetGame;
+      } else {
+        roomTag.textContent = "Atto 3 · Intro";
+        roomText.innerHTML = "Il maresciallo <strong>Massimo Mastroianni</strong> è in ferie ma è stato convocato dal preside <strong>Giulio Cesare Presciutto</strong> («Prosciutto») per una rissa del nipote <strong>Flavio</strong>. Tocca l'hotspot <strong>1</strong> per aprire il confronto a bivi rapidi!";
+        finalHookBox.style.display = "none";
+        btnRoomAction.textContent = "Inizia scena 1 →";
+        btnRoomAction.onclick = () => startHotspot(1);
+      }
+    }
+
+    function renderStep() {
+      clearBandersnatchTimer();
+      choicesContainer.style.display = "none";
+      choicesContainer.innerHTML = "";
+      feedbackBanner.style.display = "none";
+
+      const step = activeSequence[lineIndex];
+      if (!step) return;
+
+      vnSceneLabel.textContent = step.sceneLabel || "Atto 3";
+      speakerTag.textContent = step.speaker;
+      stageNote.textContent = step.note || "";
+      dialogueText.textContent = step.text;
+      vnStep.textContent = `${lineIndex + 1}/${activeSequence.length}`;
+
+      speakerTag.classList.remove("pop-in");
+      dialogueText.classList.remove("pop-in");
+      void speakerTag.offsetWidth;
+      speakerTag.classList.add("pop-in");
+      dialogueText.classList.add("pop-in");
+
+      if (step.mood) setPresciuttoMood(step.mood);
+      if (step.callBubble) callerBubbleGroup.classList.add("active-call");
+      renderPortraits(step);
+      vnOverlay.classList.add("open");
+
+      if (step.branchKey === "del_piero_bivio") {
+        btnNext.style.display = "none";
+        choicesContainer.style.display = "flex";
+        choicesContainer.innerHTML = `
+          <div class="b-timer-wrap">
+            <span class="b-timer-label">Scelta rapida · Bandersnatch</span>
+            <div class="b-timer-track"><div class="b-timer-fill" id="bTimerFill"></div></div>
+            <span class="b-timer-label" id="bTimerSec">8s</span>
+          </div>
+          <button class="choice-btn canon" id="optA">
+            <span class="choice-badge">Opzione A · Canonica (Libro)</span><br/>
+            «Che ci posso fare, signor preside. Preferivo un nipote ladro a un nipote romanista. Proprio a me doveva capitare, che sono juventino nel sangue.»
+          </button>
+          <button class="choice-btn" id="optB">
+            <span class="choice-badge">Opzione B · Finta severità</span><br/>
+            Assumi postura marziale e rimproveri rigidamente Flavio sul rispetto delle istituzioni e del calcio.
+          </button>
+          <button class="choice-btn" id="optC">
+            <span class="choice-badge">Opzione C · Freddura gastronomica</span><br/>
+            Buttala sul ridere facendo una battuta sulla pregiata tradizione dei salumi laziali.
+          </button>
+        `;
+
+        const triggerCanon = () => {
+          clearBandersnatchTimer();
+          activeSequence = CANON_FOLLOWUP;
+          lineIndex = 0;
+          btnNext.style.display = "inline-flex";
+          renderStep();
+        };
+
+        document.getElementById("optA").addEventListener("click", triggerCanon);
+
+        document.getElementById("optB").addEventListener("click", () => {
+          clearBandersnatchTimer();
+          setPresciuttoMood("pale");
+          feedbackBanner.style.display = "block";
+          feedbackBanner.innerHTML =
+            "<strong>Presciutto:</strong> «Bene, apprezzo il rigore... ma resta il fatto che quella foto è sacra! Riprovi con più diplomazia, maresciallo.»";
+        });
+
+        document.getElementById("optC").addEventListener("click", () => {
+          clearBandersnatchTimer();
+          setPresciuttoMood("red");
+          feedbackBanner.style.display = "block";
+          feedbackBanner.innerHTML =
+            "<strong>Presciutto:</strong> «Maresciallo, la prego! Di prosciutto qui non voglio sentir parlare. Riprovi prima che chiami il provveditore!»";
+        });
+
+        startBandersnatchTimer(8000, triggerCanon);
+        return;
+      }
+
+      if (step.branchKey === "ferie_bivio") {
+        btnNext.style.display = "none";
+        choicesContainer.style.display = "flex";
+        choicesContainer.innerHTML = `
+          <div class="b-timer-wrap">
+            <span class="b-timer-label">Bivio telefonico · Decidi al volo</span>
+            <div class="b-timer-track"><div class="b-timer-fill" id="bTimerFill"></div></div>
+            <span class="b-timer-label" id="bTimerSec">6s</span>
+          </div>
+          <button class="choice-btn canon" id="ferieA">
+            <span class="choice-badge">Sputa il rospo</span><br/>
+            «Spara, Alighieri: che è successo stavolta?»
+          </button>
+          <button class="choice-btn" id="ferieB">
+            <span class="choice-badge">Difendi le ferie</span><br/>
+            «Ferie sono ferie, Alighieri: c'è la Capitana in servizio!»
+          </button>
+        `;
+
+        const advanceCall = (extraLines) => {
+          clearBandersnatchTimer();
+          const rest = activeSequence.slice(lineIndex + 1);
+          activeSequence = [...extraLines, ...rest];
+          lineIndex = 0;
+          btnNext.style.display = "inline-flex";
+          renderStep();
+        };
+
+        document.getElementById("ferieA").addEventListener("click", () => advanceCall([]));
+        document.getElementById("ferieB").addEventListener("click", () => advanceCall(ALIGHIERI_FERIE_DEFENSE));
+        startBandersnatchTimer(6000, () => advanceCall([]));
+        return;
+      }
+
+      btnNext.style.display = "inline-flex";
+      if (step.isFinal) {
+        btnNext.textContent = "Concludi Atto 3 ✓";
+        btnNext.onclick = () => {
+          if (step.completeId) completed.add(step.completeId);
+          closeCutscene();
+          updateHotspotUI();
+        };
+      } else if (lineIndex < activeSequence.length - 1) {
+        btnNext.textContent = "Avanti ▸";
+        btnNext.onclick = () => {
+          lineIndex += 1;
+          renderStep();
+        };
+      } else {
+        btnNext.textContent = "Torna alla stanza ✓";
+        btnNext.onclick = () => {
+          if (step.completeId) completed.add(step.completeId);
+          closeCutscene();
+          updateHotspotUI();
+        };
+      }
+    }
+
+    function startHotspot(id) {
+      if (id > 1 && !completed.has(id - 1)) {
+        roomTag.textContent = "In attesa";
+        roomText.innerHTML = `Prima completa l'hotspot <strong>${id - 1}</strong> per proseguire!`;
+        return;
+      }
+      currentHotspot = id;
+      lineIndex = 0;
+      if (id === 1) activeSequence = SCRIPT_1;
+      else if (id === 2) activeSequence = SCRIPT_2;
+      else activeSequence = SCRIPT_3;
+      renderStep();
+    }
+
+    function resetGame() {
+      closeCutscene();
+      completed.clear();
+      currentHotspot = null;
+      lineIndex = 0;
+      activeSequence = [];
+      setPresciuttoMood("normal");
+      callerBubbleGroup.classList.remove("active-call");
+      updateHotspotUI();
+    }
+
+    /* Eventi click su hotspot e chip */
+    [1, 2, 3].forEach((id) => {
+      document.getElementById(`hs-${id}`).addEventListener("click", () => startHotspot(id));
+      document.getElementById(`chip-${id}`).addEventListener("click", () => startHotspot(id));
+    });
+
+    vnClose.addEventListener("click", closeCutscene);
+    btnReplay.addEventListener("click", resetGame);
+
+    updateHotspotUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mistero al Circolo Colonna — Atto 1/4: L'Ultima Brindata</title>
+  <style>
+    :root {
+      --bg-outer: #0c191d;
+      --wood-dark: #281812;
+      --paper: #f6efe0;
+      --paper-card: #fffaf0;
+      --ink: #162e34;
+      --ink-soft: #4e6368;
+      --emerald-deep: #0f3028;
+      --emerald: #194a3f;
+      --gold: #c99738;
+      --gold-light: #f2d283;
+      --crimson: #b53a2a;
+      --crimson-dark: #872518;
+      --navy: #132938;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(201, 151, 56, 0.18), transparent 44%),
+        radial-gradient(circle at 80% 88%, rgba(181, 58, 42, 0.18), transparent 44%),
+        var(--bg-outer);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 480px;
+      min-height: 760px;
+      max-height: 95vh;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--shadow), 0 0 0 2px rgba(201, 151, 56, 0.42);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* HUD superiore sottile */
+    .hud {
+      background: var(--navy);
+      color: #fffaf0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+      z-index: 6;
+    }
+
+    .hud-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill {
+      background: rgba(255, 250, 240, 0.12);
+      border: 1px solid rgba(255, 250, 240, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #e06d3b);
+      transition: width 0.35s ease;
+    }
+
+    /* Schermate */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: rgba(181, 58, 42, 0.09);
+      border: 1px solid rgba(181, 58, 42, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* SCHERMATA TITOLO */
+    .hero-screen {
+      justify-content: space-between;
+      text-align: center;
+      padding: 20px 18px 22px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 151, 56, 0.22), transparent 55%),
+        var(--paper);
+    }
+
+    .hero-art {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      box-shadow: 0 12px 26px rgba(15, 48, 40, 0.24);
+      margin-bottom: 14px;
+      background: var(--navy);
+    }
+
+    .hero-title {
+      font-size: 29px;
+      line-height: 1.08;
+      color: var(--navy);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      background: var(--paper-card);
+      border: 1px solid rgba(19, 41, 56, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .hero-note {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      margin-top: 10px;
+    }
+
+    /* Pulsanti */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fffaf0;
+      box-shadow: 0 8px 18px rgba(181, 58, 42, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--emerald);
+      color: #fffaf0;
+      box-shadow: 0 6px 14px rgba(25, 74, 63, 0.26);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #a6761e);
+      color: #132227;
+      box-shadow: 0 8px 18px rgba(201, 151, 56, 0.34);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-soft);
+      border: 1.5px solid rgba(19, 41, 56, 0.22);
+      padding: 11px 14px;
+      font-size: 12px;
+    }
+
+    /* STANZA VIVA */
+    .scene-screen {
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .scene-head h2 {
+      font-size: 20px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .scene-head p {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      box-shadow: 0 12px 28px rgba(15, 48, 40, 0.26);
+      flex-shrink: 0;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Respiro sagome stazionarie */
+    .puppet-idle {
+      transform-origin: center bottom;
+      animation: idleBob 3.6s ease-in-out infinite;
+    }
+    .puppet-idle.d1 { animation-delay: 0.9s; }
+    .puppet-idle.d2 { animation-delay: 1.7s; }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    /* Franco Urbino che cammina nella stanza */
+    .franco-walker {
+      position: absolute;
+      bottom: 8%;
+      left: 20%;
+      width: 68px;
+      transform: translateX(-50%);
+      transition: left 2.1s ease-in-out;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .franco-sprite {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: center bottom;
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    .franco-walker.facing-left .franco-sprite {
+      transform: scaleX(-1);
+    }
+
+    .franco-walker.walking .franco-sprite {
+      animation: walkStep 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes walkStep {
+      from { transform: translateY(0px) rotate(-1.6deg) scaleX(var(--dir, 1)); }
+      to { transform: translateY(-4px) rotate(1.6deg) scaleX(var(--dir, 1)); }
+    }
+
+    /* Indicatori sulle 3 zone */
+    .zone-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      min-width: 96px;
+    }
+
+    .zone-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid #fffaf0;
+      background: rgba(19, 41, 56, 0.88);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .zone-hotspot.franco-here .zone-dot {
+      background: var(--crimson);
+      color: #fffaf0;
+      animation: goldPulse 1.6s infinite;
+    }
+
+    .zone-hotspot.done .zone-dot {
+      background: var(--emerald);
+      border-color: #d6f3e8;
+      color: #fffaf0;
+      animation: none;
+    }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0.9), 0 5px 14px rgba(0, 0, 0, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(242, 210, 131, 0), 0 5px 14px rgba(0, 0, 0, 0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 210, 131, 0), 0 5px 14px rgba(0, 0, 0, 0.4); }
+    }
+
+    .franco-badge {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--gold-light);
+      color: #162e34;
+      padding: 2px 7px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .zone-hotspot.franco-here .franco-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chatter-bubble {
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(255, 250, 240, 0.9);
+      color: var(--navy);
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 41, 56, 0.2);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+
+    .zone-hotspot.franco-here .chatter-bubble {
+      opacity: 0;
+      display: none;
+    }
+
+    /* Spotlight dorato sotto la zona attiva */
+    .spotlight {
+      position: absolute;
+      bottom: 4%;
+      width: 120px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(242, 210, 131, 0.52) 0%, rgba(242, 210, 131, 0) 72%);
+      transform: translateX(-50%);
+      transition: left 2.1s ease-in-out, opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.9;
+    }
+
+    /* Schede rapide delle 3 zone */
+    .clue-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .clue-card {
+      width: 100%;
+      background: var(--paper-card);
+      border: 1.5px solid rgba(19, 41, 56, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .clue-card.franco-here {
+      border-color: var(--gold);
+      background: #fff6de;
+    }
+
+    .clue-card.done {
+      background: #e9f5ef;
+      border-color: rgba(25, 74, 63, 0.45);
+    }
+
+    .clue-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clue-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clue-card.franco-here .clue-badge {
+      background: var(--crimson);
+      color: #fffaf0;
+    }
+
+    .clue-card.done .clue-badge {
+      background: var(--emerald);
+      color: #fffaf0;
+    }
+
+    .clue-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .clue-meta {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
+    .clue-status {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(19, 41, 56, 0.08);
+      color: var(--ink-soft);
+    }
+
+    .clue-card.franco-here .clue-status {
+      background: var(--gold-light);
+      color: #162e34;
+    }
+
+    .clue-card.done .clue-status {
+      background: #c8e8da;
+      color: var(--emerald-deep);
+    }
+
+    /* OVERLAY VISUAL NOVEL (CON FRANCO) */
+    .vn-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 36, 44, 0.9) 0%, rgba(11, 24, 30, 0.96) 100%);
+      backdrop-filter: blur(5px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 30;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .vn-overlay.open {
+      display: flex;
+    }
+
+    .vn-topbar {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(242, 210, 131, 0.25);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vn-close {
+      background: rgba(255, 250, 240, 0.14);
+      border: 1px solid rgba(255, 250, 240, 0.24);
+      color: #fffaf0;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .vn-stage {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 10px 10px 0;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .portrait-slot {
+      width: 48%;
+      max-width: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.26s ease, filter 0.26s ease, transform 0.28s ease;
+      opacity: 0.45;
+      filter: brightness(0.7) saturate(0.8);
+      transform: translateY(6px) scale(0.94);
+    }
+
+    .portrait-slot.speaking {
+      opacity: 1;
+      filter: brightness(1.06) saturate(1.08);
+      transform: translateY(0) scale(1.02);
+      z-index: 2;
+    }
+
+    .portrait-slot.enter-left { animation: slideInLeft 0.34s ease both; }
+    .portrait-slot.enter-right { animation: slideInRight 0.34s ease both; }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-32px) translateY(8px); opacity: 0; }
+      to { transform: translateX(0) translateY(0); }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(32px) translateY(8px); opacity: 0; }
+      to { transform: translateX(0) translateY(0); }
+    }
+
+    .portrait-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+    }
+
+    .vn-box-wrap {
+      padding: 10px 12px 16px;
+      background: linear-gradient(180deg, rgba(11, 24, 30, 0) 0%, rgba(11, 24, 30, 0.94) 30%);
+    }
+
+    .vn-dialogue-box {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .vn-speaker-tag {
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+    }
+
+    .vn-text {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      min-height: 62px;
+      margin-top: 6px;
+    }
+
+    .vn-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .vn-step {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .vn-next-btn {
+      background: var(--navy);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MINI-OVERLAY PETTEGOLEZZO / BRUSIO (SENZA FRANCO) */
+    .gossip-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 25, 29, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 28;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .gossip-overlay.open {
+      display: flex;
+    }
+
+    .gossip-card {
+      width: 100%;
+      background: var(--paper-card);
+      border: 2px dashed var(--gold);
+      border-radius: var(--radius);
+      padding: 18px 16px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .gossip-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .gossip-title {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .gossip-lines {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #f5ecdc;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .gossip-hint {
+      font-size: 11.5px;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* QUIZ FINALE */
+    .quiz-screen {
+      justify-content: center;
+      gap: 14px;
+      padding: 20px 16px;
+    }
+
+    .quiz-card {
+      background: var(--paper-card);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(15, 48, 40, 0.12);
+    }
+
+    .quiz-question {
+      font-size: 19px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid rgba(19, 41, 56, 0.2);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .quiz-opt.selected {
+      background: #e9f5ef;
+      border-color: var(--emerald);
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 12px;
+      background: #fff7e6;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.44;
+      color: var(--ink);
+    }
+
+    .quiz-feedback.show { display: block; }
+
+    /* CHIUSURA */
+    .final-screen {
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 18px;
+    }
+
+    .final-hook {
+      background: var(--navy);
+      color: #fffaf0;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      box-shadow: 0 12px 26px rgba(15, 48, 40, 0.25);
+    }
+
+    .final-hook strong { color: var(--gold-light); }
+
+    .final-recap {
+      background: var(--paper-card);
+      border: 1px solid rgba(19, 41, 56, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .final-recap strong { color: var(--navy); }
+
+    .final-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast-note {
+      font-size: 11.5px;
+      text-align: center;
+      color: var(--emerald);
+      font-weight: 700;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" role="application" aria-label="Mistero al Circolo Colonna - Atto 1">
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud-title">Atto 1/4 · Bar Bello</div>
+      <div class="hud-pills">
+        <span class="pill">⏱ <span id="timerText">60s</span></span>
+        <span class="pill">🔎 <span id="clueCount">0/3</span></span>
+      </div>
+    </header>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- SCHERMATA 1: TITOLO -->
+    <section class="screen hero-screen active" id="screenHero">
+      <div>
+        <span class="eyebrow">Atto 1/4 • Bar Bello</span>
+        <div class="hero-art">
+          <svg viewBox="0 0 420 180" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132938"/>
+                <stop offset="60%" stop-color="#194a3f"/>
+                <stop offset="100%" stop-color="#c99738"/>
+              </linearGradient>
+              <radialGradient id="heroGlow" cx="50%" cy="14%" r="55%">
+                <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="420" height="180" fill="url(#heroBg)"/>
+            <rect width="420" height="180" fill="url(#heroGlow)"/>
+            <!-- Finestre ad arco -->
+            <path d="M34 180 V72 A56 56 0 0 1 146 72 V180 Z" fill="#10252c" stroke="#c99738" stroke-width="3"/>
+            <path d="M274 180 V72 A56 56 0 0 1 386 72 V180 Z" fill="#10252c" stroke="#c99738" stroke-width="3"/>
+            <rect x="36" y="124" width="108" height="56" fill="#0b1c22" opacity="0.72"/>
+            <rect x="276" y="124" width="108" height="56" fill="#0b1c22" opacity="0.72"/>
+            <line x1="54" y1="138" x2="122" y2="138" stroke="#f2d283" stroke-width="2" opacity="0.45"/>
+            <line x1="294" y1="146" x2="362" y2="146" stroke="#f2d283" stroke-width="2" opacity="0.45"/>
+            <!-- Lampadario -->
+            <line x1="210" y1="0" x2="210" y2="28" stroke="#c99738" stroke-width="3"/>
+            <circle cx="210" cy="36" r="10" fill="#ffe7a3"/>
+            <circle cx="185" cy="44" r="7" fill="#f2d283"/>
+            <circle cx="235" cy="44" r="7" fill="#f2d283"/>
+            <!-- Bancone in marmo -->
+            <path d="M0 144 Q210 120 420 144 L420 180 L0 180 Z" fill="#e9e1d2"/>
+            <path d="M0 151 Q210 128 420 151 L420 180 L0 180 Z" fill="#3a2319"/>
+            <path d="M0 144 Q210 120 420 144" fill="none" stroke="#c99738" stroke-width="3"/>
+            <!-- Whisky e sigaro -->
+            <rect x="182" y="118" width="18" height="20" rx="2" fill="#e0a23f" stroke="#fffaf0" stroke-width="1.2"/>
+            <line x1="214" y1="136" x2="248" y2="130" stroke="#6b3e26" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="249" cy="130" r="2.2" fill="#ff7338"/>
+            <path d="M250 126 Q258 116 250 106 Q244 98 254 88" fill="none" stroke="#fffaf0" stroke-width="2" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-title serif">L'Ultima Brindata</h1>
+        <div class="hero-sub">Mistero al Circolo Colonna • Giovedì 29 ottobre</div>
+        <p class="hero-desc">
+          Franco Urbino gira per il <strong>Bar Bello</strong> tra vecchi amici, rivali e segreti.
+          <strong>Aspetta che si fermi</strong> vicino a una zona per aprire la scena dialogata,
+          oppure clicca quando non c'è per origliare cosa dicono alle sue spalle.
+        </p>
+      </div>
+
+      <div>
+        <button class="btn btn-primary" id="btnStart">Inizia l'indagine →</button>
+        <p class="hero-note">Dal romanzo di <strong>Fabrizio e Roberto Costantini</strong> • Marsilio</p>
+      </div>
+    </section>
+
+    <!-- SCHERMATA 2: STANZA VIVA -->
+    <section class="screen scene-screen" id="screenRoom">
+      <div class="scene-head">
+        <h2 class="serif">Il Bar Bello · Stanza Viva</h2>
+        <p>Segui gli spostamenti di <strong>Franco Urbino</strong>. Clicca la zona dove è fermo per l'indizio, o un'altra per il brusio.</p>
+      </div>
+
+      <div class="stage-wrap">
+        <svg class="stage-svg" viewBox="0 0 440 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Il Bar Bello del Circolo Colonna">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#132938"/>
+              <stop offset="100%" stop-color="#194a3f"/>
+            </linearGradient>
+            <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10252f"/>
+              <stop offset="56%" stop-color="#2c5659"/>
+              <stop offset="100%" stop-color="#c97d42"/>
+            </linearGradient>
+            <radialGradient id="lampGrad" cx="50%" cy="14%" r="52%">
+              <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#ffe7a3" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Parete & boiserie -->
+          <rect width="440" height="285" fill="url(#wallGrad)"/>
+          <rect width="440" height="285" fill="url(#lampGrad)"/>
+          <path d="M0 0 H440 V48 Q220 12 0 48 Z" fill="#0d202c" stroke="#c99738" stroke-width="1.5"/>
+
+          <!-- Due grandi finestre ad arco sul fiume -->
+          <path d="M18 186 V80 A45 45 0 0 1 108 80 V186 Z" fill="url(#winGrad)" stroke="#c99738" stroke-width="3"/>
+          <path d="M332 186 V80 A45 45 0 0 1 422 80 V186 Z" fill="url(#winGrad)" stroke="#c99738" stroke-width="3"/>
+          <!-- Vetri colorati -->
+          <path d="M18 80 A45 45 0 0 1 108 80 Z" fill="#c99738" opacity="0.18"/>
+          <path d="M332 80 A45 45 0 0 1 422 80 Z" fill="#c99738" opacity="0.18"/>
+          <rect x="20" y="142" width="86" height="43" fill="#0b1d24" opacity="0.72"/>
+          <rect x="334" y="142" width="86" height="43" fill="#0b1d24" opacity="0.72"/>
+          <line x1="34" y1="156" x2="88" y2="156" stroke="#f2d283" stroke-width="1.5" opacity="0.45"/>
+          <line x1="348" y1="160" x2="404" y2="160" stroke="#f2d283" stroke-width="1.5" opacity="0.45"/>
+
+          <!-- Boiserie legno -->
+          <rect x="0" y="186" width="440" height="99" fill="#3a2319"/>
+          <line x1="0" y1="186" x2="440" y2="186" stroke="#c99738" stroke-width="2.5"/>
+          <!-- Parquet -->
+          <g stroke="#24140d" stroke-width="1.2" opacity="0.5">
+            <line x1="0" y1="214" x2="440" y2="214"/>
+            <line x1="0" y1="244" x2="440" y2="244"/>
+            <line x1="75" y1="186" x2="40" y2="285"/>
+            <line x1="175" y1="186" x2="158" y2="285"/>
+            <line x1="265" y1="186" x2="282" y2="285"/>
+            <line x1="365" y1="186" x2="400" y2="285"/>
+          </g>
+
+          <!-- Lampadario a sfere -->
+          <line x1="220" y1="0" x2="220" y2="28" stroke="#c99738" stroke-width="2.5"/>
+          <circle cx="220" cy="34" r="8" fill="#ffe7a3"/>
+          <circle cx="198" cy="40" r="6" fill="#f2d283"/>
+          <circle cx="242" cy="40" r="6" fill="#f2d283"/>
+
+          <!-- ZONA B: Foto della Squadra (parete centrale) -->
+          <g class="puppet-idle d2">
+            <rect x="172" y="72" width="96" height="62" rx="4" fill="#2c1d16" stroke="#c99738" stroke-width="3"/>
+            <rect x="179" y="79" width="82" height="48" fill="#e2d4b7"/>
+            <circle cx="193" cy="99" r="5" fill="#132938"/>
+            <circle cx="208" cy="96" r="5" fill="#132938"/>
+            <circle cx="223" cy="97" r="5" fill="#132938"/>
+            <circle cx="238" cy="99" r="5" fill="#b53a2a"/>
+            <circle cx="251" cy="100" r="4.5" fill="#194a3f"/>
+            <rect x="187" y="105" width="12" height="17" rx="2" fill="#132938"/>
+            <rect x="202" y="102" width="12" height="20" rx="2" fill="#132938"/>
+            <rect x="217" y="103" width="12" height="19" rx="2" fill="#132938"/>
+            <rect x="232" y="105" width="12" height="17" rx="2" fill="#b53a2a"/>
+          </g>
+
+          <!-- ZONA A: Tavolo del Consiglio (Catia e Luigi seduti) -->
+          <g class="puppet-idle">
+            <ellipse cx="82" cy="214" rx="58" ry="18" fill="#5b3727" stroke="#c99738" stroke-width="2"/>
+            <!-- Catia Denza -->
+            <circle cx="54" cy="170" r="10.5" fill="#ecc9a5"/>
+            <path d="M37 201 Q54 178 71 201 Z" fill="#8f2d21"/>
+            <!-- Luigi Stile -->
+            <circle cx="110" cy="171" r="10.5" fill="#ebd0b2"/>
+            <path d="M93 201 Q110 179 127 201 Z" fill="#214555"/>
+            <rect x="76" y="203" width="10" height="12" rx="2" fill="#e0a23f" stroke="#fffaf0" stroke-width="1"/>
+          </g>
+
+          <!-- ZONA C: Bancone curvo in marmo e Nicola Casini -->
+          <g class="puppet-idle d1">
+            <!-- Bancone in marmo -->
+            <path d="M294 206 Q362 190 432 206 L432 238 L294 238 Z" fill="#e9e1d2" stroke="#c99738" stroke-width="2"/>
+            <path d="M294 214 Q362 198 432 214 L432 246 L294 246 Z" fill="#4f3023"/>
+            <!-- Nicola Casini in piedi vicino al bar -->
+            <circle cx="364" cy="170" r="11" fill="#e4c29f"/>
+            <path d="M346 202 Q364 178 382 202 Z" fill="#3a4b52"/>
+            <!-- Bicchiere -->
+            <rect x="336" y="191" width="9" height="12" rx="2" fill="#e0a23f" stroke="#fffaf0" stroke-width="1"/>
+          </g>
+        </svg>
+
+        <!-- Spotlight dorato che segue Franco -->
+        <div class="spotlight" id="spotlight" style="left: 19%;"></div>
+
+        <!-- Marionetta mobile: Franco Urbino -->
+        <div class="franco-walker" id="francoWalker" style="left: 19%;">
+          <svg class="franco-sprite" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Ombra piedi -->
+            <ellipse cx="40" cy="112" rx="18" ry="5" fill="#000" opacity="0.35"/>
+            <!-- Gambe -->
+            <rect x="29" y="84" width="9" height="27" rx="4" fill="#1b262c"/>
+            <rect x="42" y="84" width="9" height="27" rx="4" fill="#131c21"/>
+            <!-- Giacca blu -->
+            <path d="M20 50 C22 42, 58 42, 60 50 L56 88 L24 88 Z" fill="#132938" stroke="#c99738" stroke-width="1.2"/>
+            <path d="M35 46 L40 62 L45 46 Z" fill="#fffaf0"/>
+            <!-- Testa -->
+            <circle cx="40" cy="30" r="14" fill="#e8c7a3"/>
+            <path d="M26 26 C26 12, 54 12, 54 26 C48 18, 32 18, 26 26 Z" fill="#6f7a7d"/>
+            <circle cx="45" cy="29" r="1.8" fill="#1a272b"/>
+            <!-- Sigaro e whisky -->
+            <line x1="48" y1="36" x2="62" y2="33" stroke="#6b3e26" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="63" cy="33" r="1.8" fill="#ff7338"/>
+            <rect x="57" y="64" width="11" height="12" rx="2" fill="#e0a23f" stroke="#fffaf0" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- 3 Hotspot stazionari -->
+        <button class="zone-hotspot franco-here" id="hs-tavolo" style="left: 19%; top: 56%;" aria-label="Tavolo del Consiglio">
+          <span class="chatter-bubble">...</span>
+          <span class="zone-dot" id="dot-tavolo">1</span>
+          <span class="franco-badge">FRANCO È QUI</span>
+        </button>
+
+        <button class="zone-hotspot" id="hs-foto" style="left: 50%; top: 34%;" aria-label="Foto della Squadra">
+          <span class="chatter-bubble">...</span>
+          <span class="zone-dot" id="dot-foto">2</span>
+          <span class="franco-badge">FRANCO È QUI</span>
+        </button>
+
+        <button class="zone-hotspot" id="hs-casini" style="left: 82%; top: 56%;" aria-label="Angolo del Direttore">
+          <span class="chatter-bubble">...</span>
+          <span class="zone-dot" id="dot-casini">3</span>
+          <span class="franco-badge">FRANCO È QUI</span>
+        </button>
+      </div>
+
+      <!-- Schede rapide alternative -->
+      <div class="clue-cards">
+        <button class="clue-card franco-here" id="card-tavolo">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-tavolo">1</span>
+            <div>
+              <div class="clue-name">Tavolo del Consiglio</div>
+              <div class="clue-meta">Catia Denza e Luigi Stile</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-tavolo">Franco qui</span>
+        </button>
+
+        <button class="clue-card" id="card-foto">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-foto">2</span>
+            <div>
+              <div class="clue-name">Foto della Squadra</div>
+              <div class="clue-meta">Parete centrale del Bar Bello</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-foto">Brusio</span>
+        </button>
+
+        <button class="clue-card" id="card-casini">
+          <div class="clue-left">
+            <span class="clue-badge" id="badge-casini">3</span>
+            <div>
+              <div class="clue-name">Angolo del Direttore</div>
+              <div class="clue-meta">Nicola Casini vicino al bancone</div>
+            </div>
+          </div>
+          <span class="clue-status" id="status-casini">Brusio</span>
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" id="btnToQuiz" style="display:none; margin-top:auto;">Vai alla domanda finale →</button>
+    </section>
+
+    <!-- SCHERMATA 3: MICRO-DOMANDA FINALE -->
+    <section class="screen quiz-screen" id="screenQuiz">
+      <div>
+        <span class="eyebrow">Tutti gli indizi scoperti · 3/3</span>
+        <div class="quiz-card">
+          <h2 class="quiz-question serif">Chi sembra più pronto a tradire dietro il bon ton?</h2>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-opt" data-key="stile">Luigi Stile — vuole vincere le elezioni e ribaltare il bilancio</button>
+            <button class="quiz-opt" data-key="casini">Nicola Casini — teme di perdere il posto se cambia presidente</button>
+            <button class="quiz-opt" data-key="tutti">Un po' tutti — nel Circolo nessuno è davvero senza macchia</button>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnToFinal" style="display:none;">Scopri cosa succede all'alba →</button>
+    </section>
+
+    <!-- SCHERMATA 4: CHIUSURA -->
+    <section class="screen final-screen" id="screenFinal">
+      <div>
+        <span class="eyebrow">Atto 1 Completato • Bar Bello</span>
+        <h2 class="serif" style="font-size:25px; color:var(--navy); margin-bottom:10px; line-height:1.15;">Hai letto la stanza.</h2>
+        <div class="final-hook">
+          All'alba di venerdì 30 ottobre, sul <strong>campo da tennis centrale</strong>, il presidente
+          <strong>Franco Urbino</strong> viene visto riverso a terra. Un attimo dopo, <strong>il campo è vuoto.</strong>
+        </div>
+      </div>
+
+      <div class="final-recap">
+        <strong>Riepilogo indizi raccolti (3/3):</strong><br />
+        • Le tensioni al tavolo con Catia Denza e Luigi Stile<br />
+        • La nostalgia davanti alla foto della Coppa dei Circoli<br />
+        • Il monito su Bruto e Cesare confidato a Nicola Casini
+      </div>
+
+      <div class="final-actions">
+        <a class="btn btn-primary" href="atto2.html" style="text-decoration:none;">Vai all'Atto 2 →</a>
+        <button class="btn btn-gold" id="btnCta">Leggi l'estratto gratuito / In libreria dal 20 ottobre • Marsilio</button>
+        <button class="btn btn-ghost" id="btnReplay">↺ Rigioca l'Atto 1</button>
+        <div class="toast-note" id="toastNote"></div>
+      </div>
+    </section>
+
+    <!-- OVERLAY VISUAL NOVEL (QUANDO FRANCO È PRESENTE) -->
+    <div class="vn-overlay" id="vnOverlay" role="dialog" aria-modal="true" aria-label="Scena dialogata">
+      <div class="vn-topbar">
+        <span id="vnSceneLabel">Scena</span>
+        <button class="vn-close" id="vnClose" aria-label="Chiudi scena">×</button>
+      </div>
+
+      <div class="vn-stage">
+        <div class="portrait-slot" id="slotLeft"></div>
+        <div class="portrait-slot" id="slotRight"></div>
+      </div>
+
+      <div class="vn-box-wrap">
+        <div class="vn-dialogue-box">
+          <div class="vn-speaker-tag" id="vnSpeaker">Nome</div>
+          <div class="vn-text" id="vnText"></div>
+          <div class="vn-controls">
+            <span class="vn-step" id="vnStep">1/3</span>
+            <button class="vn-next-btn" id="vnNext">Avanti ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI-OVERLAY PETTEGOLEZZO / BRUSIO (QUANDO FRANCO È ASSENTE) -->
+    <div class="gossip-overlay" id="gossipOverlay" role="dialog" aria-modal="true" aria-label="Brusio in sala">
+      <div class="gossip-card">
+        <span class="gossip-tag">Pettegolezzo • Franco non è qui</span>
+        <h3 class="gossip-title serif" id="gossipTitle">Brusio</h3>
+        <div class="gossip-lines" id="gossipLines"></div>
+        <div class="gossip-hint" id="gossipHint">Aspetta che Franco si fermi qui per sbloccare la scena completa.</div>
+        <button class="btn btn-secondary" id="gossipClose">Torna alla sala</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* --- RITRATTI SVG A BUSTO --- */
+    function portraitSVG(character) {
+      const svgs = {
+        urbino: `
+          <svg class="portrait-svg" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 230 C24 166, 52 146, 90 146 C128 146, 156 166, 158 230 Z" fill="#132938"/>
+            <path d="M72 146 L90 198 L108 146 Z" fill="#fffaf0"/>
+            <path d="M78 146 L90 176 L102 146 Z" fill="#c99738"/>
+            <rect x="76" y="124" width="28" height="28" rx="10" fill="#e4be97"/>
+            <ellipse cx="90" cy="86" rx="34" ry="42" fill="#e9c8a5"/>
+            <path d="M56 76 C56 40, 124 38, 124 76 C116 56, 72 56, 56 76 Z" fill="#6f7a7d"/>
+            <path d="M62 100 C66 122, 114 122, 118 100 C112 110, 68 110, 62 100 Z" fill="#6f7a7d" opacity="0.7"/>
+            <circle cx="77" cy="84" r="3.4" fill="#1b2c32"/>
+            <circle cx="103" cy="84" r="3.4" fill="#1b2c32"/>
+            <path d="M69 75 Q77 71 84 74" stroke="#4f595c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M96 74 Q103 71 111 75" stroke="#4f595c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M79 107 Q90 113 102 106" stroke="#7d4f38" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="100" y1="109" x2="128" y2="114" stroke="#6b3e26" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="129" cy="114" r="2.2" fill="#ff7338"/>
+          </svg>
+        `,
+        catia: `
+          <svg class="portrait-svg" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 230 C28 168, 56 150, 90 150 C124 150, 152 168, 154 230 Z" fill="#8f2d21"/>
+            <path d="M74 150 L90 186 L106 150 Z" fill="#f6efe0"/>
+            <circle cx="90" cy="158" r="3" fill="#c99738"/>
+            <rect x="78" y="124" width="24" height="30" rx="9" fill="#ebcaa7"/>
+            <ellipse cx="90" cy="84" rx="31" ry="39" fill="#f0d2b2"/>
+            <path d="M54 88 C52 38, 128 38, 126 88 C122 64, 110 54, 90 54 C70 54, 58 64, 54 88 Z" fill="#a88b63"/>
+            <path d="M54 84 C52 108, 60 120, 68 124" stroke="#a88b63" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M126 84 C128 108, 120 120, 112 124" stroke="#a88b63" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <circle cx="78" cy="84" r="3.1" fill="#1f3136"/>
+            <circle cx="102" cy="84" r="3.1" fill="#1f3136"/>
+            <path d="M71 75 Q78 72 85 75" stroke="#6e573b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M95 75 Q102 72 109 75" stroke="#6e573b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M81 106 Q90 103 99 106" stroke="#9e3e34" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        stile: `
+          <svg class="portrait-svg" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 230 C24 166, 52 148, 90 148 C128 148, 156 166, 158 230 Z" fill="#1e3c4c"/>
+            <path d="M74 148 L90 198 L106 148 Z" fill="#cfe4f0"/>
+            <path d="M86 148 L90 190 L94 148 Z" fill="#132938"/>
+            <rect x="77" y="124" width="26" height="28" rx="9" fill="#e6c6a4"/>
+            <ellipse cx="90" cy="85" rx="32" ry="40" fill="#ebd0b3"/>
+            <path d="M58 76 C58 44, 122 44, 122 76 C116 58, 66 58, 58 76 Z" fill="#3a332d"/>
+            <rect x="65" y="76" width="22" height="14" rx="4" fill="none" stroke="#c99738" stroke-width="2"/>
+            <rect x="93" y="76" width="22" height="14" rx="4" fill="none" stroke="#c99738" stroke-width="2"/>
+            <line x1="87" y1="83" x2="93" y2="83" stroke="#c99738" stroke-width="2"/>
+            <circle cx="76" cy="83" r="2.8" fill="#1c2c32"/>
+            <circle cx="104" cy="83" r="2.8" fill="#1c2c32"/>
+            <path d="M80 107 Q90 104 101 108" stroke="#6d4b3a" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        casini: `
+          <svg class="portrait-svg" viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 230 C30 170, 56 152, 90 152 C124 152, 150 170, 152 230 Z" fill="#384950"/>
+            <path d="M74 152 L90 192 L106 152 Z" fill="#f2ead9"/>
+            <rect x="78" y="126" width="24" height="28" rx="9" fill="#e1be9a"/>
+            <ellipse cx="90" cy="86" rx="31" ry="39" fill="#e6c6a4"/>
+            <path d="M60 76 C60 54, 120 54, 120 76" fill="none" stroke="#5d544c" stroke-width="3" opacity="0.35"/>
+            <circle cx="78" cy="84" r="3" fill="#1f2e33"/>
+            <circle cx="102" cy="84" r="3" fill="#1f2e33"/>
+            <path d="M71 76 Q78 73 84 76" stroke="#544b43" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M96 76 Q102 73 109 76" stroke="#544b43" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M82 108 Q90 116 98 108" fill="#63584f" opacity="0.8"/>
+          </svg>
+        `,
+        foto: `
+          <svg class="portrait-svg" viewBox="0 0 180 210" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="24" width="152" height="118" rx="8" fill="#2c1d16" stroke="#c99738" stroke-width="5"/>
+            <rect x="24" y="34" width="132" height="98" fill="#e3d5b8"/>
+            <text x="90" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#5a432d">COPPA DEI CIRCOLI</text>
+            <circle cx="48" cy="80" r="10" fill="#132938"/>
+            <circle cx="76" cy="76" r="10" fill="#132938"/>
+            <circle cx="104" cy="78" r="10" fill="#132938"/>
+            <circle cx="132" cy="82" r="10" fill="#b53a2a"/>
+            <rect x="37" y="92" width="22" height="28" rx="4" fill="#132938"/>
+            <rect x="65" y="88" width="22" height="32" rx="4" fill="#132938"/>
+            <rect x="93" y="90" width="22" height="30" rx="4" fill="#132938"/>
+            <rect x="121" y="94" width="22" height="26" rx="4" fill="#b53a2a"/>
+          </svg>
+        `
+      };
+      return svgs[character] || "";
+    }
+
+    /* --- SCENE COMPLETE (QUANDO FRANCO È PRESENTE) --- */
+    const FULL_SCENES = {
+      tavolo: {
+        label: "Scena 1 · Tavolo del Consiglio",
+        lines: [
+          {
+            speaker: "Catia Denza",
+            left: "catia",
+            right: "urbino",
+            active: "left",
+            text: "«Ci sono due denunce contro il Circolo, Franco: la cuffia in piscina e il comunicato sugli ospiti della domenica.»"
+          },
+          {
+            speaker: "Franco Urbino",
+            left: "catia",
+            right: "urbino",
+            active: "right",
+            text: "«Che rottura! Vedetevela voi... Dite la verità: voi due volete che non mi ricandidi col bilancio in ordine?»"
+          },
+          {
+            speaker: "Luigi Stile",
+            left: "stile",
+            right: "urbino",
+            active: "left",
+            text: "«È in ordine solo grazie alle quote sempre più alte e agli appalti gonfiati. Stavolta vinco io.»"
+          }
+        ]
+      },
+      foto: {
+        label: "Scena 2 · Foto della Squadra",
+        lines: [
+          {
+            speaker: "Franco Urbino",
+            left: "urbino",
+            right: "foto",
+            active: "left",
+            text: "«Dino in porta, Sergio, Luigi, io e Catia... La Coppa dei Circoli di calcetto. Bei tempi.»"
+          },
+          {
+            speaker: "Franco Urbino",
+            left: "urbino",
+            right: "foto",
+            active: "left",
+            text: "«Ma erano finiti. Il Circolo, però, sopravvive a tutto. E a tutti.»"
+          }
+        ]
+      },
+      casini: {
+        label: "Scena 3 · Angolo del Direttore",
+        lines: [
+          {
+            speaker: "Franco Urbino",
+            left: "urbino",
+            right: "casini",
+            active: "left",
+            text: "«Anche Bruto era calvo, proprio come te, Nicola... Sei preoccupato che Luigi vinca e ti faccia fuori?»"
+          },
+          {
+            speaker: "Nicola Casini",
+            left: "urbino",
+            right: "casini",
+            active: "right",
+            text: "«Ma no, Franco, vinci sempre te!»"
+          },
+          {
+            speaker: "Franco Urbino",
+            left: "urbino",
+            right: "casini",
+            active: "left",
+            text: "«Come diceva don Vito Corleone: gli amici tieniteli stretti, e i nemici ancora di più... Qui nessuno ammazzerebbe un altro socio. Dico bene?»"
+          }
+        ]
+      }
+    };
+
+    /* --- PETTEGOLEZZI / BRUSIO (QUANDO FRANCO È LONTANO) --- */
+    const GOSSIP = {
+      tavolo: {
+        title: "Catia Denza e Luigi Stile a bassa voce",
+        lines: "«Questo Bar Bello è costato una fortuna al Circolo...» mormora Catia. Luigi si aggiusta gli occhialetti e sospira: «Stasera il consiglio è stato uno sfinimento.»"
+      },
+      foto: {
+        title: "Parete della Coppa dei Circoli",
+        lines: "Sembra una vecchia foto di famiglia, un po' sbiadita dal tempo... Aspetta che passi Franco per sentire la sua versione."
+      },
+      casini: {
+        title: "Nicola Casini al bancone",
+        lines: "Casini controlla nervoso l'accendino e sussurra tra sé: «Se Luigi Stile vince le elezioni, io finisco dritto fuori dal Circolo...»"
+      }
+    };
+
+    const QUIZ_FEEDBACK = {
+      stile: "Luigi ha il dente avvelenato sulle quote e vuole lo scettro, certo... ma al Circolo Colonna i veleni viaggiano spesso sottobanco.",
+      casini: "Nicola sembra più spaventato che spietato — e proprio per questo conosce bene tutti i segreti del presidente.",
+      tutti: "Ottimo fiuto! È esattamente lo spirito del romanzo: un ambiente chiuso dove tutti si conoscono da decenni e nessuno è senza macchia."
+    };
+
+    /* --- CONFIGURAZIONE PERCORSO DI FRANCO --- */
+    const ZONES = ["tavolo", "foto", "casini"];
+    const ZONE_POS = { tavolo: 19, foto: 50, casini: 82 };
+
+    let francoZoneIdx = 0; // indice attuale (0,1,2)
+    let francoDir = 1; // +1 destra, -1 sinistra
+    let francoMoving = false;
+    let patrolTimer = null;
+    let timeLeft = 60;
+    let rhythmTimer = null;
+
+    const discovered = new Set();
+    let activeSceneKey = null;
+    let currentLineIdx = 0;
+
+    /* --- ELEMENTI DOM --- */
+    const screenHero = document.getElementById("screenHero");
+    const screenRoom = document.getElementById("screenRoom");
+    const screenQuiz = document.getElementById("screenQuiz");
+    const screenFinal = document.getElementById("screenFinal");
+    const timerText = document.getElementById("timerText");
+    const clueCount = document.getElementById("clueCount");
+    const progressFill = document.getElementById("progressFill");
+    const btnToQuiz = document.getElementById("btnToQuiz");
+
+    const francoWalker = document.getElementById("francoWalker");
+    const spotlight = document.getElementById("spotlight");
+
+    const vnOverlay = document.getElementById("vnOverlay");
+    const vnSceneLabel = document.getElementById("vnSceneLabel");
+    const slotLeft = document.getElementById("slotLeft");
+    const slotRight = document.getElementById("slotRight");
+    const vnSpeaker = document.getElementById("vnSpeaker");
+    const vnText = document.getElementById("vnText");
+    const vnStep = document.getElementById("vnStep");
+    const vnNext = document.getElementById("vnNext");
+
+    const gossipOverlay = document.getElementById("gossipOverlay");
+    const gossipTitle = document.getElementById("gossipTitle");
+    const gossipLines = document.getElementById("gossipLines");
+
+    function showScreen(el) {
+      [screenHero, screenRoom, screenQuiz, screenFinal].forEach((s) => s.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function currentFrancoZone() {
+      return ZONES[francoZoneIdx];
+    }
+
+    function updateZoneVisuals() {
+      const fZone = currentFrancoZone();
+      ZONES.forEach((z, idx) => {
+        const hs = document.getElementById(`hs-${z}`);
+        const card = document.getElementById(`card-${z}`);
+        const dot = document.getElementById(`dot-${z}`);
+        const badge = document.getElementById(`badge-${z}`);
+        const status = document.getElementById(`status-${z}`);
+        const isHere = z === fZone && !francoMoving;
+        const isDone = discovered.has(z);
+
+        hs.classList.toggle("franco-here", isHere);
+        hs.classList.toggle("done", isDone);
+        dot.textContent = isDone ? "✓" : String(idx + 1);
+
+        card.classList.toggle("franco-here", isHere);
+        card.classList.toggle("done", isDone);
+        badge.textContent = isDone ? "✓" : String(idx + 1);
+
+        if (isDone) {
+          status.textContent = "Scoperto";
+        } else if (isHere) {
+          status.textContent = "Franco qui";
+        } else {
+          status.textContent = "Brusio";
+        }
+      });
+
+      clueCount.textContent = `${discovered.size}/3`;
+      progressFill.style.width = `${(discovered.size / 3) * 100}%`;
+      btnToQuiz.style.display = discovered.size === 3 ? "inline-flex" : "none";
+    }
+
+    /* --- MOVIMENTO DI FRANCO NELLA STANZA --- */
+    function startPatrol() {
+      stopPatrol();
+      updateZoneVisuals();
+      patrolTimer = setTimeout(stepFranco, 4500);
+    }
+
+    function stopPatrol() {
+      if (patrolTimer) {
+        clearTimeout(patrolTimer);
+        patrolTimer = null;
+      }
+    }
+
+    function stepFranco() {
+      if (vnOverlay.classList.contains("open") || gossipOverlay.classList.contains("open")) {
+        patrolTimer = setTimeout(stepFranco, 2000);
+        return;
+      }
+
+      if (francoZoneIdx === ZONES.length - 1) francoDir = -1;
+      if (francoZoneIdx === 0) francoDir = 1;
+
+      const nextIdx = francoZoneIdx + francoDir;
+      francoMoving = true;
+      francoWalker.classList.toggle("facing-left", francoDir < 0);
+      francoWalker.style.setProperty("--dir", francoDir < 0 ? -1 : 1);
+      francoWalker.classList.add("walking");
+      updateZoneVisuals();
+
+      const nextPos = ZONE_POS[ZONES[nextIdx]];
+      francoWalker.style.left = `${nextPos}%`;
+      spotlight.style.left = `${nextPos}%`;
+
+      setTimeout(() => {
+        francoZoneIdx = nextIdx;
+        francoMoving = false;
+        francoWalker.classList.remove("walking");
+        updateZoneVisuals();
+        patrolTimer = setTimeout(stepFranco, 4500);
+      }, 2100);
+    }
+
+    function startRhythmTimer() {
+      if (rhythmTimer) clearInterval(rhythmTimer);
+      timeLeft = 60;
+      timerText.textContent = "60s";
+      rhythmTimer = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft -= 1;
+          timerText.textContent = `${timeLeft}s`;
+        } else {
+          clearInterval(rhythmTimer);
+          rhythmTimer = null;
+        }
+      }, 1000);
+    }
+
+    /* --- INTERAZIONE DOPPIA (CON FRANCO / SENZA FRANCO) --- */
+    function handleZoneClick(zoneKey) {
+      if (discovered.has(zoneKey) || (zoneKey === currentFrancoZone() && !francoMoving)) {
+        openFullScene(zoneKey);
+      } else {
+        openGossip(zoneKey);
+      }
+    }
+
+    function openGossip(zoneKey) {
+      const g = GOSSIP[zoneKey];
+      gossipTitle.textContent = g.title;
+      gossipLines.textContent = g.lines;
+      gossipOverlay.classList.add("open");
+    }
+
+    function openFullScene(zoneKey) {
+      activeSceneKey = zoneKey;
+      currentLineIdx = 0;
+      vnSceneLabel.textContent = FULL_SCENES[zoneKey].label;
+      renderLine(true);
+      vnOverlay.classList.add("open");
+    }
+
+    function renderLine(isFirst) {
+      const scene = FULL_SCENES[activeSceneKey];
+      const line = scene.lines[currentLineIdx];
+
+      if (isFirst || slotLeft.dataset.char !== line.left) {
+        slotLeft.innerHTML = portraitSVG(line.left);
+        slotLeft.dataset.char = line.left;
+        slotLeft.classList.remove("enter-left");
+        void slotLeft.offsetWidth;
+        slotLeft.classList.add("enter-left");
+      }
+
+      if (isFirst || slotRight.dataset.char !== line.right) {
+        slotRight.innerHTML = portraitSVG(line.right);
+        slotRight.dataset.char = line.right;
+        slotRight.classList.remove("enter-right");
+        void slotRight.offsetWidth;
+        slotRight.classList.add("enter-right");
+      }
+
+      slotLeft.classList.toggle("speaking", line.active === "left");
+      slotRight.classList.toggle("speaking", line.active === "right");
+
+      vnSpeaker.textContent = line.speaker;
+      vnText.textContent = line.text;
+      vnStep.textContent = `${currentLineIdx + 1}/${scene.lines.length}`;
+      vnNext.textContent =
+        currentLineIdx < scene.lines.length - 1 ? "Avanti ▸" : "Torna al Bar ✓";
+    }
+
+    function nextLine() {
+      const scene = FULL_SCENES[activeSceneKey];
+      if (currentLineIdx < scene.lines.length - 1) {
+        currentLineIdx += 1;
+        renderLine(false);
+      } else {
+        discovered.add(activeSceneKey);
+        vnOverlay.classList.remove("open");
+        updateZoneVisuals();
+        if (discovered.size === 3) {
+          stopPatrol();
+          setTimeout(() => showScreen(screenQuiz), 320);
+        }
+      }
+    }
+
+    function resetGame() {
+      discovered.clear();
+      francoZoneIdx = 0;
+      francoDir = 1;
+      francoMoving = false;
+      francoWalker.classList.remove("facing-left", "walking");
+      francoWalker.style.setProperty("--dir", 1);
+      francoWalker.style.left = `${ZONE_POS.tavolo}%`;
+      spotlight.style.left = `${ZONE_POS.tavolo}%`;
+
+      document.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("selected"));
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("show");
+      fb.textContent = "";
+      document.getElementById("btnToFinal").style.display = "none";
+      document.getElementById("toastNote").textContent = "";
+
+      updateZoneVisuals();
+      startRhythmTimer();
+      showScreen(screenRoom);
+      startPatrol();
+    }
+
+    /* --- EVENTI --- */
+    document.getElementById("btnStart").addEventListener("click", () => {
+      updateZoneVisuals();
+      startRhythmTimer();
+      showScreen(screenRoom);
+      startPatrol();
+    });
+
+    ZONES.forEach((z) => {
+      document.getElementById(`hs-${z}`).addEventListener("click", () => handleZoneClick(z));
+      document.getElementById(`card-${z}`).addEventListener("click", () => handleZoneClick(z));
+    });
+
+    vnNext.addEventListener("click", nextLine);
+    document.getElementById("vnClose").addEventListener("click", () => vnOverlay.classList.remove("open"));
+    document.getElementById("gossipClose").addEventListener("click", () => gossipOverlay.classList.remove("open"));
+    btnToQuiz.addEventListener("click", () => {
+      stopPatrol();
+      showScreen(screenQuiz);
+    });
+
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        const fb = document.getElementById("quizFeedback");
+        fb.textContent = QUIZ_FEEDBACK[btn.dataset.key];
+        fb.classList.add("show");
+        document.getElementById("btnToFinal").style.display = "inline-flex";
+      });
+    });
+
+    document.getElementById("btnToFinal").addEventListener("click", () => {
+      if (rhythmTimer) {
+        clearInterval(rhythmTimer);
+        rhythmTimer = null;
+      }
+      showScreen(screenFinal);
+    });
+
+    document.getElementById("btnReplay").addEventListener("click", resetGame);
+    document.getElementById("btnCta").addEventListener("click", () => {
+      document.getElementById("toastNote").textContent =
+        "Qui si aprirà il link all'estratto gratuito Marsilio!";
+    });
+  </script>
+</body>
+</html>

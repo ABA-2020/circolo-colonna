@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mistero al Circolo Colonna — Il gioco in 4 atti</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #0c191d;
+      color: #162e34;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: #f6efe0;
+      border-radius: 22px;
+      box-shadow: 0 0 0 2px rgba(201, 151, 56, 0.44);
+      padding: 26px 18px 20px;
+    }
+    h1, .titolo { font-family: Georgia, "Times New Roman", serif; color: #132938; }
+    h1 { font-size: 30px; line-height: 1.1; margin-bottom: 8px; }
+    p { font-size: 14px; line-height: 1.45; color: #4e6368; }
+    ol { list-style: none; display: grid; gap: 9px; margin: 18px 0; }
+    li a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      background: #fffaf0;
+      border: 1.5px solid rgba(19, 41, 56, 0.16);
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    li a:hover, li a:focus-visible { border-color: #c99738; background: #fff6df; }
+    .numero {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #132938;
+      color: #f2d283;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .titolo { font-size: 17px; font-weight: 700; line-height: 1.2; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mistero al Circolo Colonna</h1>
+    <p>Un presidente, un campo da tennis e un cadavere che scompare. Gioca i quattro atti in ordine.</p>
+    <ol>
+      <li><a href="atto1.html"><span class="numero">1</span><span class="titolo">L'ultima brindata al Bar Bello</span></a></li>
+      <li><a href="atto2.html"><span class="numero">2</span><span class="titolo">Il campo è vuoto</span></a></li>
+      <li><a href="atto3.html"><span class="numero">3</span><span class="titolo">Il maresciallo in ferie</span></a></li>
+      <li><a href="atto4.html"><span class="numero">4</span><span class="titolo">La capitana arriva in scena</span></a></li>
+    </ol>
+    <p>Dal romanzo di <strong>Fabrizio e Roberto Costantini</strong> • Marsilio</p>
+  </main>
+</body>
+</html>
